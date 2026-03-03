@@ -1,0 +1,65 @@
+GitHub Availability Report: September 2023
+Source: GitHub Engineering Blog (public)
+
+SUMMARY
+
+GitHub experienced two significant incidents in September 2023 affecting multiple core services. Both incidents involved partial host failures with different root causes and recovery paths.
+
+---
+
+INCIDENT 1: September 5, 2023
+Duration: 16:24–16:43 UTC (19 minutes)
+
+IMPACT
+Multiple services degraded or unavailable including SAML login, GitHub Actions, Issues, pull requests, Pages, API, Webhooks, Codespaces, and Packages.
+
+ROOT CAUSE
+A primary database host experienced a file system write error affecting a shared datastore. The disk storage for the operating system became unreachable, triggering a partial host failure that automatic failover systems could not detect.
+
+The failure mode was subtle: the host remained responsive to health checks (which did not probe file system write capability) while write operations to the affected datastore failed silently at the application layer. This is a class of anomaly where the observable symptoms (health check passing) did not accurately reflect the actual system state (writes failing).
+
+DETECTION AND RESOLUTION
+Monitoring systems detected the regression in write error rates 17 minutes after the initial failure. Manual failover to a healthy host was initiated and completed within 2 minutes of detection.
+
+Total time to detection: 17 minutes — representing a gap in monitoring coverage for file system write errors specifically.
+Total time to recovery: 2 minutes after root cause identification.
+
+PREVENTIVE ACTIONS
+Enhanced failover automation to detect partial host failures, specifically probing write capability rather than only connectivity. Identified and patched resource contention issues reducing likelihood of recurrence.
+
+---
+
+INCIDENT 2: September 19, 2023
+Duration: 20:36 UTC – 04:28 UTC next day (7 hours 52 minutes total)
+Peak impact: 20:36–00:06 UTC (3 hours 30 minutes — 95% of GitHub Projects data unavailable)
+Secondary impact: 21:48–23:00 UTC (1 hour 12 minutes — Git Operations, APIs, Issues degraded)
+
+IMPACT
+95% of GitHub Projects data unavailable for 3.5 hours. Secondary cascading degradation of Git Operations, APIs, and Issues for approximately 75 minutes.
+
+ROOT CAUSE
+A misconfigured index constraint on the primary GitHub Projects database table caused the constraint to be applied incorrectly during a schema migration. This produced a failure mode where queries that previously succeeded began failing immediately after the migration completed.
+
+The root cause was a coupling between the migration validation process and the constraint evaluation logic: the constraint was evaluated in a test environment where table statistics differed from production, producing a false positive validation result that allowed the migration to proceed.
+
+TIMELINE OF CASCADE
+
+20:36 UTC: Migration applied; GitHub Projects queries begin failing
+20:52 UTC: Database replication interrupted as part of remediation attempt
+21:48 UTC: Replication interruption causes cascading degradation into Git Operations, APIs, Issues
+23:00 UTC: Secondary cascade resolved; primary GitHub Projects instability continues
+00:06 UTC: Data restored to incident start state; GitHub Projects recovery complete
+04:28 UTC: User-created data during incident window fully recovered
+
+The secondary cascade from the remediation attempt is an example of how incident response actions can introduce additional failure modes if they involve changes to shared infrastructure dependencies.
+
+CONTRIBUTING FACTORS
+
+This incident reflects technical debt in the migration validation pipeline: constraints were evaluated against test data that did not accurately reproduce production table statistics. The regression from test to production behavior was not observable until the migration completed in production.
+
+PREVENTIVE ACTIONS
+
+1. Improved migration validation in testing environments, specifically reproducing production table statistics.
+2. Enhanced constraint evaluation to catch configuration errors before production application.
+3. Expedited data restoration and replication recovery procedures to reduce time-to-recovery for future similar incidents.
+4. Added pre-migration checks specifically validating index constraints against a production-size data sample.

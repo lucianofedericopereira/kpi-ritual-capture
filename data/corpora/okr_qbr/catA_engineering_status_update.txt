@@ -1,0 +1,89 @@
+Engineering Status Update — Week 38
+Source: Synthetic — representative engineering weekly status format (public register)
+
+TO: Engineering Leadership, Product Management, CTO
+FROM: VP Engineering
+RE: Engineering Status Update — Week 38
+
+SUMMARY
+
+Velocity is on track. Points delivered this sprint met the 42-point benchmark. The dashboard shows we are aligned with OKR status across 7 of 9 tracked key results. Two key results (deployment frequency and inner loop time) remain below target and are discussed in detail below.
+
+---
+
+DELIVERY STATUS
+
+Sprint 48 (in progress):
+- Points committed: 45 | Points delivered to date: 31 | Days remaining: 4
+- Delivery rate trajectory: on track to meet the sprint goal
+- Blockers: none active (one resolved: identity provider dependency cleared Monday)
+- OKR contribution this sprint: primary contribution to KR1.1 (deployment frequency) and KR1.3 (coverage)
+
+Sprint 47 (completed):
+- Points delivered: 43/46 (93% delivery rate — target met)
+- Key deliverables: auth service v2 (staging), API error rate reduced to 0.7%
+- As reported in sprint review: all acceptance criteria met; production deployment approved for Sprint 48
+
+---
+
+KEY METRIC STATUS
+
+Metric | This Week | Target | Status
+Deployment frequency | 3.1/week | 4/week | YELLOW (77% of target)
+Lead time for changes | 25h | 24h | GREEN (within threshold)
+Change failure rate | 3.5% | <5% | GREEN
+MTTR | 48min | 60min | GREEN
+Coverage threshold | 88% | 90% | YELLOW (2% gap)
+Sprint velocity | 43 pts | 42 pts avg | GREEN
+DVI percentile | 62nd | 75th | YELLOW (improvement plan in progress)
+
+The dashboard shows three YELLOW indicators, down from five in Week 34. Consistent with targets on the GREEN metrics; the YELLOW items all have active improvement plans.
+
+---
+
+HIGHLIGHTS
+
+Authentication Service v2 (Sprint 48 priority):
+- Production deployment approved; scheduled for Thursday
+- As per our KPIs, this is the highest-value delivery of Q4
+- Coverage threshold: 91% (above team minimum, at organizational target)
+
+CI/CD Pipeline Refactor (ongoing):
+- 3-team engineering initiative underway
+- Target: reduce build time from 32min to 20min (CI cycle time KR)
+- Current trajectory: 28min average this week (improving 1-2min per sprint)
+- Meeting our SLAs for pipeline reliability throughout refactor
+
+Developer Experience Initiative:
+- Inner loop time survey results: 59% (was 58% in Q3; 1-point improvement)
+- Target: 70% — still a significant gap; tooling improvements expected to have most impact
+- Per our tracking, the top three outer loop time sinks: CI wait time (38%), code review wait (29%), deployment process (18%)
+
+---
+
+RISKS AND CONCERNS
+
+1. Deployment frequency (KR1.1): currently at 3.1/week vs 4/week target. The CI/CD refactor is the primary lever; if build times reach 20min by Week 10, deployment frequency should follow to 4+/week. If refactor slips, the OKR score will be approximately 0.5 at quarter end.
+
+2. Coverage threshold (KR1.3): legacy payment service coverage at 72% is pulling the platform-wide average below the 90% target. A dedicated 10-point remediation sprint has been scoped but not yet scheduled due to competing priorities.
+
+3. DVI benchmark: survey results from Q4 will be used to recalculate the percentile ranking. If satisfaction improves as expected from the inner loop initiative, the DVI may reach 68th percentile — still below the 75th percentile target.
+
+---
+
+METRICS REQUIRING ATTENTION
+
+Deployment frequency is the single metric most directly under our control this quarter. As per our OKRs, this is Company KR1.1 and a primary contribution to the "ship faster" company objective. The pipeline refactor is on the critical path. Recommend escalating resource allocation for this initiative if current velocity is insufficient to close the gap by Week 10.
+
+Inner loop time is the metric with the largest gap to target (59% vs 70% target). Numbers show that the primary cause is CI wait time, which the pipeline refactor addresses. However, even with CI improvements, reaching 70% inner loop requires reducing code review latency (currently 6.2h) and improving deployment process efficiency. These require process and tooling changes beyond the pipeline refactor.
+
+---
+
+ACTION ITEMS
+
+1. [Platform Lead] Pipeline refactor: target 24-minute build time by end of Week 40
+2. [Engineering Managers] Code review SLA: implement 4-hour review SLA for all PRs (aligned with OKR KR target)
+3. [VP Engineering] Escalate legacy payment service coverage remediation to Q4 backlog committee
+4. [SRE Lead] MTTR runbook automation: complete runbook coverage for top 5 incident categories by Week 42
+
+Per our indicators, we remain on track for a strong Q4 OKR close. The two YELLOW items are on improvement trajectories; no RED metrics at this time.

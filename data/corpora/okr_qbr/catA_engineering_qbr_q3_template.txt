@@ -1,0 +1,113 @@
+Engineering QBR: Q3 Performance Review
+Source: Synthetic — representative engineering QBR format (public register)
+
+ENGINEERING QUARTERLY BUSINESS REVIEW
+Q3 2024 — Engineering Organization
+Presented to: CTO, VP Engineering, Product Leadership
+
+---
+
+EXECUTIVE SUMMARY
+
+Q3 performance is on track across our primary velocity and reliability metrics. The dashboard shows green status for 7 of 10 tracked KPIs. Three metrics are below target and require attention in Q4 planning.
+
+Overall OKR completion rate: 68% (consistent with targets for an ambitious OKR cycle)
+
+---
+
+SECTION 1: VELOCITY METRICS
+
+Sprint Velocity
+- Q3 average velocity: 47 points delivered per sprint (Q2 baseline: 41)
+- Target: 45 points (target met; Q3 exceeded target by 4.4%)
+- As per our KPIs, velocity has shown consistent quarter-over-quarter improvement
+- Burn rate: 94% of sprint capacity utilized (aligned with planned workload)
+
+Delivery Rate
+- Feature delivery rate: 84% of committed features shipped on schedule
+- Q2 baseline: 79% | Target: 85% | Current score: 0.8 (on track)
+- The dashboard shows a positive trajectory toward the 85% target
+
+Lead Time for Changes
+- Current P50 lead time: 26 hours
+- Target: 24 hours (change failure rate within 2 hours of target)
+- Cadence: measured weekly; reported as reported to product leadership in sprint review
+
+---
+
+SECTION 2: QUALITY METRICS
+
+Test Coverage Threshold
+- Current coverage: 87% (target: 90%)
+- Coverage threshold compliance is reported at 87% — below target but improving (Q2: 81%)
+- Q4 OKR: KR2 targets 90% coverage by end of Q4
+- Per our tracking, three service teams are below the 85% minimum floor threshold
+
+Change Failure Rate
+- Current: 3.8% (target: <5%)
+- Status: target met
+- As the data shows, this is our most improved metric versus Q2 (Q2: 6.2%)
+
+Mean Time to Recovery (MTTR)
+- Current: 52 minutes (target: <60 minutes)
+- Status: target met; consistent with targets established in Q1 planning
+
+---
+
+SECTION 3: OKR STATUS REVIEW
+
+Company OKR | Engineering Contribution
+"Improve developer velocity" | Score: 0.65
+- KR1 (deployment frequency 4/week): current 2.8/week, score 0.45 — below target
+- KR2 (lead time <24h): current 26h, score 0.72 — on track
+- KR3 (90% test coverage): current 87%, score 0.7 — on track
+
+"Reduce operational burden" | Score: 0.72
+- KR1 (reduce alert volume 40%): reduced 31%, score 0.55
+- KR2 (automate 80% deployments): at 76%, score 0.75 — on track
+- KR3 (infrastructure spend within 5% of budget): at 3.2% variance, score 0.84
+
+Overall OKR completion tracking is visible in the dashboard at the team level. Numbers show improvement from Q2 to Q3 across all objectives.
+
+---
+
+SECTION 4: TEAM-LEVEL SCORECARD
+
+Team | Velocity | Coverage | On Track
+Platform Engineering | 51 pts/sprint | 91% | YES
+Mobile Engineering | 38 pts/sprint | 84% | PARTIAL
+Backend Services | 45 pts/sprint | 88% | YES
+Data Engineering | 29 pts/sprint | 79% | PARTIAL (data pipeline rewrite in progress)
+Security Engineering | 22 pts/sprint | 93% | YES
+
+As reported to leadership, Mobile and Data teams are below the sprint velocity benchmark due to planned technical debt reduction work. This aligns with the Q3 objective of reducing operational burden; the velocity dip is expected and in line with commitments made during Q3 planning.
+
+---
+
+SECTION 5: BENCHMARK COMPARISON
+
+Developer Velocity Index (DVI) percentile vs. industry benchmark:
+- Deployment frequency: 44th percentile (target: 60th) — below benchmark
+- Lead time: 51st percentile (target: 60th) — near benchmark
+- Change failure rate: 67th percentile — above benchmark
+- MTTR: 58th percentile — near benchmark
+
+Our metrics indicate that quality and recovery metrics are strong relative to benchmark peers, while deployment frequency and lead time remain areas for improvement. The scorecard indicates we are prioritizing stability over speed, which is aligned with our Q3 stated priorities following the H1 reliability incidents.
+
+---
+
+SECTION 6: Q4 PLAN
+
+Primary focus: Deployment frequency improvement
+- Target: 4 deployments/week by end of Q4
+- Initiative: CI/CD pipeline refactor (3-team effort)
+- OKR alignment: Company KR1 (currently at 0.45 — requires significant acceleration)
+
+Secondary focus: Coverage threshold compliance
+- Target: 90% platform-wide by end of Q4
+- Per our OKRs, this is the highest-priority engineering quality metric for Q4
+- Three teams with <85% coverage have committed to specific coverage improvement plans
+
+Budget and headcount:
+- Q3 burn rate consistent with annual budget; Q4 headcount plan submitted
+- Infrastructure spend aligned with capacity model; no budget deviation expected

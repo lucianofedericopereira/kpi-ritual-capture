@@ -1,0 +1,68 @@
+Cloudflare R2 Service Outage — February 6, 2025
+Source: Cloudflare Engineering Blog (public)
+
+SUMMARY
+
+Multiple Cloudflare services, including R2 object storage, were unavailable for 59 minutes on February 6, 2025. The root cause was human error during a routine abuse remediation task. An operator inadvertently disabled the production R2 Gateway service rather than targeting the specific phishing endpoint that was the subject of the abuse report.
+
+INCIDENT TIMELINE
+
+08:12 UTC: R2 Gateway service inadvertently disabled by operator action
+08:14 UTC: Impact begins; R2 requests start failing
+08:15 UTC: Service degradation observable in error rate metrics
+08:17 UTC: Critical R2 alerts fire across multiple dependent services
+08:25 UTC: Internal P0 incident declared
+08:42 UTC: Root cause identified through deployment history review
+09:09 UTC: Gateway service redeployment triggered
+09:13 UTC: Primary impact ends; R2 recovers to SLO
+
+Secondary incident window: 09:13–09:36 UTC
+Durable Objects experienced 0.09% elevated error rates as reconnecting clients created load spikes on R2's metadata layer during recovery.
+
+ROOT CAUSE ANALYSIS
+
+The incident resulted from the convergence of three contributing factors, each independently insufficient to cause the outage:
+
+1. Inadequate account tagging: Internal production accounts lacked explicit identification in the abuse processing tooling. This meant the tooling could not automatically distinguish between customer accounts and Cloudflare's own production infrastructure accounts.
+
+2. Insufficient validation: The product disablement action that targeted R2 Gateway passed through the abuse review workflow without safeguards capable of blocking disablement of production services. The workflow was designed for customer-account actions; production infrastructure accounts were not modeled as requiring different handling.
+
+3. Recovery tooling dependency: The administrator tooling for reverting a service disablement action relied on R2 itself to function. This circular dependency meant that once R2 was disabled, the standard recovery path was unavailable, requiring escalation to teams with lower-level infrastructure access.
+
+IMPACT ANALYSIS
+
+The scope of impact extended far beyond R2 itself because of R2's position as a shared dependency in the Cloudflare service graph:
+
+Service | Impact Severity
+R2 | 100% failure (all operations)
+Stream | 100% upload and delivery failure
+Images | 100% upload failure; 97% delivery (fallback to origin)
+Cache Reserve | Increased origin load; <0.05% cacheable requests affected
+Log Delivery | 4.5–13.6% data loss depending on destination type
+Vectorize | 75% query failure; 100% write failure
+Durable Objects | 0.09% error rate increase during recovery
+Workers & Pages | 0.002% deployment failure (R2-bound services only)
+
+The cascading failure pattern confirms that R2 is a high-coupling dependency in the Cloudflare service architecture. A single-point disablement of R2 Gateway propagates immediately to all services with synchronous R2 dependencies.
+
+ARCHITECTURAL ANALYSIS
+
+The incident reveals a fragile coupling between the abuse remediation tooling and production infrastructure management. These two concerns — customer account management and production service management — share tooling infrastructure but have fundamentally different risk profiles. The failure to segregate them in the tooling design is the root cause of the failure mode existing at all.
+
+R2's architecture correctly separates the Gateway, metadata store, and storage subsystem. However, the architecture did not model the scenario where a control-plane action could disable the Gateway for all customers simultaneously. This is a gap between the resilience of the data plane and the resilience of the control plane.
+
+CORRECTIVE ACTIONS
+
+Immediate (completed):
+- Deployed additional guardrails in Admin API to prevent service disablement of internal accounts
+- Disabled product disablement in abuse review UI pending safeguards implementation
+
+In-flight:
+- Restructuring internal account provisioning to ensure correct organizational placement and tagging
+- Restricting product disablement access to senior operators; implementing two-party approval requirement
+- Migrating R2 production account to Organizations model with protective controls
+- Removing tooling circular dependencies so recovery procedures do not depend on the service being recovered
+
+LESSONS LEARNED
+
+This incident demonstrates that resilience architecture must model human error as a failure mode alongside hardware and software failures. The instability was introduced by a human operator performing a legitimate task using a tool that provided insufficient validation. The remediation focuses on building system-level safeguards rather than process-level controls, recognizing that process controls dependent on human behavior are inherently less reliable than system-level constraints.

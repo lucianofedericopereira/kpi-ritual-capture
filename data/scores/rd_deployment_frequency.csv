@@ -1,0 +1,6 @@
+document,metric,period,category,system_referential_tokens,metric_referential_tokens,ritual_signal_tokens,rd_raw,r_normalized
+catC_agile_retrospective_guide.txt,deployment_frequency,t1,C_mixed,39,23,3,0.6666495730878695,0.3999938462485193
+catC_metric_reform_retrospective.txt,deployment_frequency,t1,C_mixed,53,35,1,0.6792324673119375,0.4044898371928405
+catC_sre_team_retrospective.txt,deployment_frequency,t1,C_mixed,63,16,8,0.38094633418517165,0.2758588981735842
+catC_stackoverflow_kpi_discussion.txt,deployment_frequency,t1,C_mixed,37,19,1,0.5405259317315748,0.35087103735022185
+catC_velocity_trap_hacker_news.txt,deployment_frequency,t1,C_mixed,31,42,8,1.6128511983484404,0.6172763299218529

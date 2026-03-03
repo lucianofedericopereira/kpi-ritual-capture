@@ -1,0 +1,121 @@
+Engineering Retrospective Facilitation Guide: Bridging Metric and System Registers
+Source: Synthesized from public retrospective facilitation resources (public register)
+
+This guide is Category C — a facilitation document that explicitly works at the boundary between metric-referential and system-referential organizational discourse.
+
+---
+
+INTRODUCTION
+
+Most engineering retrospectives fall into one of two failure modes:
+
+1. Pure metric review: "velocity is on track, coverage threshold met, OKR status green, burn rate consistent with targets." This tells you what the numbers say but nothing about what the system is doing.
+
+2. Pure process review: "we need better communication, the standups are too long, we need clearer requirements." This talks about team dynamics but avoids both the metrics and the system.
+
+An effective retrospective requires both the metric register AND the system register. This guide provides a facilitation structure that maintains both.
+
+---
+
+FORMAT: FOUR-QUADRANT RETROSPECTIVE
+
+Duration: 60-90 minutes
+Participants: Full engineering team + optional SRE/platform representation
+Frequency: End of each sprint; extended format at end of each quarter
+
+QUADRANT 1: METRIC STATUS (15 minutes)
+"What do the numbers say?"
+
+Review current OKR scores, sprint velocity, DORA metrics, and coverage threshold. Report the dashboard status honestly. This is the metric register and it is not optional — the numbers matter.
+
+Facilitation questions:
+- What key results moved this sprint? By how much?
+- Which metrics are green, yellow, red?
+- Is our velocity on track relative to the sprint goal?
+- As per our OKRs, what is our current score trajectory?
+
+Expected output: a shared understanding of metric status. Not analysis, not interpretation — just the numbers.
+
+QUADRANT 2: SYSTEM SIGNALS (20 minutes)
+"What did we observe about the system that the metrics don't show?"
+
+This is the system register. It requires a deliberate cognitive shift from the metric vocabulary to the technical vocabulary.
+
+Facilitation questions:
+- What anomalies did you observe this sprint that didn't generate an incident?
+- Where do you see fragile coupling in the current architecture?
+- What regressions have you seen? Are they reproducible?
+- Where is latency degrading below alert threshold?
+- What technical debt is slowing you down right now?
+- What failure mode worries you most that you haven't told anyone about?
+
+The last question is the most important. Practitioners routinely carry system-referential knowledge (instability conditions, coupling concerns, technical debt) that never enters the metric register because the organizational language doesn't create space for it.
+
+Expected output: a list of system signals, ranked by urgency. No analysis yet — just surfacing.
+
+QUADRANT 3: TENSION ANALYSIS (15 minutes)
+"Where is there a gap between what the metrics say and what the system shows?"
+
+This is the diagnostic heart of the retrospective. Metric-register statements and system-register observations should be placed in explicit dialogue:
+
+- "Velocity is on track [metric] + the authentication service has a latency anomaly we've been watching [system] = what does this mean for next sprint?"
+- "Change failure rate is green [metric] + we deployed a change three weeks ago that we suspect introduced instability [system] = should we investigate before deploying more on top of it?"
+- "OKR score for deployment frequency is 0.7 [metric] + we know the CI pipeline is fragile and any new dependency could cause cascading build failures [system] = is our deployment frequency actually resilient or is it one regression away from collapsing?"
+
+The tension analysis forces the metric register to confront the system register in the same conversation, with the same people, in the same meeting.
+
+Expected output: 2-3 tension points that require a planning decision.
+
+QUADRANT 4: ACTION ITEMS (10-20 minutes)
+"What will we do about it?"
+
+Every system signal that was surfaced in Quadrant 2 needs a disposition:
+- Investigate further (who, by when, what question needs to be answered?)
+- Add to backlog (with priority, not just acknowledgment)
+- Add as an OKR key result (if the system signal indicates a gap in current OKRs)
+- Accept and monitor (if the signal is below current risk threshold but should be tracked)
+- No action (if investigation confirms the signal is a false positive)
+
+The critical discipline: "we'll keep an eye on it" is not an action item. If it's worth mentioning, it's worth assigning to someone.
+
+---
+
+COMMON FACILITATION PITFALLS
+
+Pitfall 1: The metric register takes over
+If the retrospective spends 40 of 60 minutes on OKR scores and velocity, the system register won't get adequate attention. Timebox the metric section hard. The numbers are available in the dashboard; the retrospective should add what the dashboard can't show.
+
+Pitfall 2: System signals are vague
+"The architecture feels messy" is not a system signal. "The coupling between the payment service and notification service has created three incidents in the past eight weeks, and the root cause in each case was the shared transaction state" is a system signal. Require specificity: what specifically, when specifically, what failure mode specifically?
+
+Pitfall 3: The dashboard validates the retrospective
+"The dashboard shows green, so we must be doing well." A green dashboard is necessary but not sufficient. If the system register is showing instability signals, the retrospective should surface that tension — not use the metric-green status to close the conversation.
+
+Pitfall 4: OKR status prevents honest retrospection
+Teams that know their OKR scores will be shared with leadership sometimes self-censor system-register observations that would imply the OKR targets are wrong or the KR scoring is gaming. Create a psychological safety norm: the system register section is for engineering, not for leadership reporting. It is the internal diagnostic layer.
+
+---
+
+SAMPLE OUTPUT: RETROSPECTIVE FINDINGS
+
+Metric register summary:
+- Sprint 48 velocity: 43/46 (93%); OKR contribution to KR1.1: +0.06; coverage at 88% (2% below target)
+- Change failure rate: 3.5% (green); MTTR: 48min (green); deployment frequency: 3.1/week (yellow)
+
+System register observations:
+1. Authentication service P99 latency spiked >2000ms three times this sprint; self-resolved each time; root cause not yet identified (race condition suspected)
+2. Data pipeline has 7 downstream dependencies (was 4 in Q2); no dependency review performed on Q3 additions
+3. Notification service error rate: 0.78% and growing at ~0.08%/week (alert threshold: 1.0%)
+4. 19 runbooks out of date; on-call engineer followed stale runbook in last incident
+
+Tension points identified:
+1. MTTR is green, but runbook staleness added 22 minutes to last incident. MTTR improvement may be masking a growing runbook debt risk.
+2. Deployment frequency is yellow (3.1/week vs 4/week OKR), but three of last four deployments involved the authentication service that has an unresolved latency anomaly. Should we be deploying to it more frequently while the anomaly is unresolved?
+3. OKR KR3 (coverage 90%) is close to target (88%), but the legacy payment service is at 72% and excluded from the aggregate. If it's excluded, the metric is not representing full system coverage.
+
+Action items:
+1. [SRE Lead] Authentication service latency investigation: root cause by Sprint 49 mid-point
+2. [Platform Lead] Dependency review process: proposal by Sprint 49 sprint planning
+3. [Backend Lead] Notification service memory leak investigation: begin this sprint
+4. [SRE Team] Runbook refresh for top 5 incident-frequency services: complete by end of Sprint 49
+5. [VP Engineering] Legacy payment service coverage: add to Q4 backlog with explicit priority

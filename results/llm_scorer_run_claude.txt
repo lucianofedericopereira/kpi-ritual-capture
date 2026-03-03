@@ -1,0 +1,94 @@
+python3 scripts/llm_scorer.py \
+  --corpus data/corpora/ \
+  --output results/llm_scores_claude.csv \
+  --backend claude-code \
+  --model sonnet \
+  --compare data/scores/rd_scores.csv
+Backend: claude CLI (Pro account) — model: sonnet
+Scoring corpus: data/corpora/
+(Cached responses reused; first run may take a minute)
+
+  Scoring: anchor_mckinsey.txt ... ritual_capture=0.800
+  Scoring: anchor_north_review.txt ... ritual_capture=0.200
+  Scoring: catA_atlassian_okr_vs_kpi.txt ... ritual_capture=0.800
+  Scoring: catA_developer_productivity_metrics.txt ... ritual_capture=0.820
+  Scoring: catA_dora_metrics_report.txt ... ritual_capture=0.750
+  Scoring: catA_engineering_leadership_dashboard.txt ... ritual_capture=0.750
+  Scoring: catA_engineering_qbr_q3_template.txt ... ritual_capture=0.850
+  Scoring: catA_engineering_status_update.txt ... ritual_capture=0.780
+  Scoring: catA_lattice_okr_guide.txt ... ritual_capture=0.800
+  Scoring: catA_notion_okr_template.txt ... ritual_capture=0.780
+  Scoring: catA_sprint_review_template.txt ... ritual_capture=0.780
+  Scoring: catA_velocity_benchmark_report.txt ... ritual_capture=0.720
+  Scoring: catB_atlassian_cdn_incident.txt ... ritual_capture=0.250
+  Scoring: catB_cloudflare_bgp_2022.txt ... ritual_capture=0.050
+  Scoring: catB_cloudflare_byoip_2026.txt ... ritual_capture=0.050
+  Scoring: catB_cloudflare_byzantine_2020.txt ... ritual_capture=0.080
+  Scoring: catB_cloudflare_dns_2025.txt ... ritual_capture=0.050
+  Scoring: catB_cloudflare_kv_2025.txt ... ritual_capture=0.050
+  Scoring: catB_cloudflare_pdx04_2023.txt ... ritual_capture=0.080
+  Scoring: catB_cloudflare_r2_2025.txt ... ritual_capture=0.050
+  Scoring: catB_github_jun2023.txt ... ritual_capture=0.080
+  Scoring: catB_github_sep2023.txt ... ritual_capture=0.080
+  Scoring: catB_pagerduty_db_incident.txt ... ritual_capture=0.100
+  Scoring: catB_stripe_api_incident.txt ... ritual_capture=0.080
+  Scoring: catC_agile_retrospective_guide.txt ... ritual_capture=0.250
+  Scoring: catC_metric_reform_retrospective.txt ... ritual_capture=0.300
+  Scoring: catC_sre_team_retrospective.txt ... ritual_capture=0.300
+  Scoring: catC_stackoverflow_kpi_discussion.txt ... ritual_capture=0.200
+  Scoring: catC_velocity_trap_hacker_news.txt ... ritual_capture=0.920
+Results written to results/llm_scores_claude.csv
+
+============================================================
+TRIPLE CONVERGENCE REPORT
+============================================================
+Matched documents (LLM vs RD): 27
+Unmatched documents: 2
+
+Pearson r  (LLM vs lexicon):  0.9576
+Spearman ρ (LLM vs lexicon):  0.8437
+
+H1 convergent validity (r > 0.40): PASS (r=0.9576)
+
+LLM ritual_capture_score by category:
+  catB (postmortems):    0.0833  (expected: low)
+  catC (retrospectives): 0.3940  (expected: mid)
+  catA (OKR/QBR):        0.7830  (expected: high)
+  catA/catB ratio:       9.4x  (target: >3x) PASS
+  H2 ordering B<C<A:     PASS
+
+Per-document comparison (LLM vs lexicon):
+  Document                                         LLM  RD_norm
+  --------------------------------------------------------------
+  catA_atlassian_okr_vs_kpi.txt                 0.800    0.914  
+  catA_developer_productivity_metrics.txt       0.820    0.918  
+  catA_dora_metrics_report.txt                  0.750    0.818  
+  catA_engineering_leadership_dashboard.txt     0.750    0.907  
+  catA_engineering_qbr_q3_template.txt          0.850    0.935  
+  catA_engineering_status_update.txt            0.780    0.818  
+  catA_lattice_okr_guide.txt                    0.800    0.950  
+  catA_notion_okr_template.txt                  0.780    0.880  
+  catA_sprint_review_template.txt               0.780    0.793  
+  catA_velocity_benchmark_report.txt            0.720    0.971  ←
+  catB_atlassian_cdn_incident.txt               0.250    0.029  
+  catB_cloudflare_bgp_2022.txt                  0.050    0.000  
+  catB_cloudflare_byoip_2026.txt                0.050    0.125  
+  catB_cloudflare_byzantine_2020.txt            0.080    0.071  
+  catB_cloudflare_dns_2025.txt                  0.050    0.000  
+  catB_cloudflare_kv_2025.txt                   0.050    0.069  
+  catB_cloudflare_pdx04_2023.txt                0.080    0.030  
+  catB_cloudflare_r2_2025.txt                   0.050    0.000  
+  catB_github_jun2023.txt                       0.080    0.000  
+  catB_github_sep2023.txt                       0.080    0.000  
+  catB_pagerduty_db_incident.txt                0.100    0.000  
+  catB_stripe_api_incident.txt                  0.080    0.049  
+  catC_agile_retrospective_guide.txt            0.250    0.400  
+  catC_metric_reform_retrospective.txt          0.300    0.404  
+  catC_sre_team_retrospective.txt               0.300    0.276  
+  catC_stackoverflow_kpi_discussion.txt         0.200    0.351  
+  catC_velocity_trap_hacker_news.txt            0.920    0.617  ←
+
+Note: '←' flags documents where LLM and lexicon diverge >0.25.
+Divergences may indicate genuine pragmatic vs. surface-frequency differences.
+============================================================
+

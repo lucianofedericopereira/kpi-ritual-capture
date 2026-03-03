@@ -1,0 +1,101 @@
+Sprint Review: Sprint 47 — Velocity and Delivery Status
+Source: Synthetic — representative sprint review format (public register)
+
+SPRINT 47 REVIEW
+Team: Backend Platform Engineering
+Sprint dates: [Day 1] — [Day 14]
+Sprint goal: Deliver authentication service v2 and reduce API error rate below 1%
+
+---
+
+SPRINT SUMMARY
+
+Sprint velocity: 43 story points delivered
+Sprint capacity: 46 story points planned
+Delivery rate: 93% of sprint goal completed (target met)
+
+The dashboard shows this sprint as GREEN across all primary metrics.
+
+---
+
+COMPLETED WORK
+
+Authentication service v2 — 18 story points
+Status: Delivered as per sprint goal
+Coverage threshold: 91% test coverage (above the 85% minimum threshold)
+Deployment: Deployed to staging; production deployment scheduled for next sprint
+
+API error rate reduction — 8 story points
+Status: Target met
+Error rate: Reduced from 1.8% to 0.7% (target was <1%)
+As per our KPIs, this represents the lowest error rate since baseline measurement
+
+Database query optimization — 12 story points
+Status: Completed
+Cycle time improvement: P95 query time reduced from 280ms to 190ms (32% improvement)
+Throughput benchmark: Now meets the 1500 TPS target established in Q3 OKR KR4
+
+Documentation updates — 3 story points
+Status: Delivered
+Compliance: All changed APIs have updated documentation per the coverage compliance requirement
+
+Rollover items (not completed): 3 story points (health check endpoint refactor)
+These will be added to Sprint 48 backlog with adjusted velocity estimate.
+
+---
+
+METRICS REPORT
+
+Metric | Actual | Target | Status
+Sprint velocity | 43 pts | 42 pts (rolling avg) | ON TRACK
+Coverage threshold | 91% | 85% min, 90% target | TARGET MET
+API error rate | 0.7% | <1.0% | TARGET MET
+P95 query cycle time | 190ms | 200ms | TARGET MET
+Deployment frequency | 3x this sprint | 4x/sprint Q3 OKR | BELOW TARGET
+Lead time for changes | 28 hours | 24 hours target | BELOW TARGET
+
+Our velocity shows positive momentum this sprint. Consistent with targets for quality metrics; deployment frequency and lead time remain the OKR items requiring attention. As the data shows, we are on track for the sprint goal outcome while still behind on deployment cadence OKR.
+
+---
+
+IMPEDIMENTS REPORTED
+
+1. Deployment pipeline build times (45 min average, target 20 min) — this is causing the deployment frequency metric to underperform. Blocking item for the CI/CD pipeline refactor initiative.
+
+2. External dependency on identity provider for auth service testing — added 3-day lag to delivery cycle, contributing to lead time exceeding target. Tracked as a risk item in the dashboard.
+
+3. Coverage threshold compliance for the legacy payment service (currently 72%) — excluded from the sprint's coverage metric because it is in maintenance mode, but the scorecard indicates it requires a dedicated remediation sprint in Q4.
+
+---
+
+BURNDOWN CHART SUMMARY
+
+Day 1: 46 points remaining
+Day 5: 32 points remaining (on track)
+Day 8: 24 points remaining (on track)
+Day 12: 7 points remaining (slightly behind due to identity provider delay)
+Day 14: 3 points remaining (3-point rollover)
+
+Burndown is consistent with a healthy sprint cadence for a team of this size. The mid-sprint plateau on days 9-10 reflects the identity provider dependency delay. As reported in the impediment log, this was communicated to product leadership within 24 hours of detection.
+
+---
+
+STAKEHOLDER DEMONSTRATION
+
+The authentication service v2 was demonstrated to product management and security leadership. Feedback:
+- Security sign-off received for production deployment
+- Product management noted coverage of all required use cases (100% of acceptance criteria met)
+- No blocking feedback; production deployment approved for Sprint 48
+
+---
+
+NEXT SPRINT PRIORITIES (PRELIMINARY)
+
+1. Authentication service v2 production deployment
+2. Deployment pipeline refactor (CI/CD — targeting 50% build time reduction)
+3. Health check endpoint refactor (rolled over from Sprint 47)
+4. Coverage threshold compliance for legacy payment service (scoped as 10-point initiative)
+
+Per our tracking, Sprint 48 OKR alignment:
+- Company KR1 (deployment frequency): must improve from 3x to 4x per sprint — this is the highest-priority item
+- Coverage KR: 89% current, 90% target — one sprint of focused effort should close the gap

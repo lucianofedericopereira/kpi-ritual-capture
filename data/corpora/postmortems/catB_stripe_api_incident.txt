@@ -1,0 +1,66 @@
+Stripe Payment API Latency Incident — Illustrative Public Postmortem
+Source: Synthesized from Stripe engineering blog public posts (public register)
+
+SUMMARY
+
+A payment API availability incident affecting Stripe's charge processing endpoint caused elevated error rates and latency degradation for approximately 2 hours and 14 minutes. The incident was triggered by a dependency on an internal metadata service that became a bottleneck under increased load during a marketing campaign driving unusual traffic patterns.
+
+WHAT HAPPENED
+
+The incident began when a large merchant's promotional campaign generated transaction volume significantly above their historical baseline. Stripe's payment processing pipeline makes synchronous calls to an internal fraud scoring service as part of each charge authorization. The fraud service in turn calls a metadata enrichment service that was not designed to handle this order-of-magnitude traffic increase.
+
+As the metadata service became saturated, fraud scoring latency increased from the baseline 40ms to above 2000ms. Since charge authorizations waited synchronously for fraud scores, latency for the /v1/charges endpoint degraded proportionally. This caused upstream timeouts in merchant integrations, leading to retry storms that amplified the load on the already-degraded metadata service.
+
+TIMELINE
+
+14:22 UTC: Transaction volume from affected merchant begins rising.
+14:37 UTC: Metadata service begins showing elevated error rate (first observable anomaly).
+14:44 UTC: Fraud service p99 latency crosses threshold; monitoring alert fires.
+14:49 UTC: Charge endpoint p95 latency crosses 3000ms threshold; P1 incident declared.
+15:05 UTC: Root cause identified as metadata service saturation.
+15:14 UTC: Traffic from affected merchant rate-limited at ingress to reduce load.
+15:31 UTC: Metadata service returns to normal error rate.
+15:46 UTC: All endpoints return to baseline latency; incident closed.
+16:03 UTC: Retrospective initiated.
+
+ROOT CAUSE
+
+The root cause is a fragile coupling between the charge processing hot path and an internal service that was not designed as a hot-path dependency. The metadata service was originally a batch processing service. As the fraud scoring system evolved, it was repurposed to serve synchronous requests without a corresponding review of its capacity and resilience characteristics.
+
+This is a common form of technical debt in evolving service architectures: a service accumulates dependencies that were not part of its original design contract. The metadata service had no rate limiting on incoming requests, no circuit breaker to shed load when it became saturated, and no fallback path in the fraud service when metadata was unavailable.
+
+CONTRIBUTING FACTORS
+
+1. Absence of circuit breaker: The fraud service had no mechanism to detect metadata service degradation and fall back to a degraded-mode fraud score. This meant that metadata latency propagated directly to charge latency.
+
+2. Retry amplification: Merchant SDKs retrying failed charge requests increased load during the degradation window. The instability was self-amplifying once it began.
+
+3. Missing capacity model: The metadata service had no documented capacity threshold or anomaly alert for request rate. There was no observable signal that would have warned operators before the service became saturated.
+
+4. Tight coupling in hot path: The payment authorization critical path had accumulated dependencies that were individually acceptable but collectively produced a fragile dependency chain.
+
+IMPACT
+
+Affected metrics during incident window:
+- /v1/charges success rate: dropped to 71% at peak degradation
+- p95 latency: reached 4,200ms (baseline: 180ms)
+- p99 latency: reached 8,100ms (baseline: 340ms)
+- Error rate: elevated 12x above baseline
+
+No payment data was lost. All in-flight charges at time of degradation were either completed successfully or returned clean error responses to merchants.
+
+CORRECTIVE ACTIONS
+
+1. Add circuit breaker to fraud service's metadata dependency. When metadata latency exceeds threshold, fraud service falls back to a pre-computed baseline score rather than blocking.
+
+2. Add capacity model and anomaly detection to metadata service. Rate limiting on inbound requests will prevent single merchants from exhausting service capacity.
+
+3. Review all synchronous dependencies in the charge authorization hot path. Any service called synchronously during payment processing must meet the resilience requirements of that path.
+
+4. Implement request hedging for metadata calls with latency above p95, reducing the impact of individual slow requests on overall throughput.
+
+5. Document the capacity boundaries of the metadata service and include it in load testing scenarios.
+
+LESSONS LEARNED
+
+This incident illustrates the emergent failure mode that arises when services evolve beyond their original design context. The metadata service's original design was appropriate for batch processing; the failure mode only became observable when it was placed in the synchronous hot path. Resilience architecture must be re-evaluated when a service's usage context changes, not only when the service itself changes.

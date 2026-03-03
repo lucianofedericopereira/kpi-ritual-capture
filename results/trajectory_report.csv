@@ -1,0 +1,5 @@
+metric,n_periods,delta_C,delta_R,delta_V,pattern,h5_supported
+sprint_velocity,3,-0.573,0.18,-0.192,"PREDICTED_DEGRADATION (C-first, R-lagging confirmed)",True
+test_coverage,3,-0.559,0.194,-0.219,"PREDICTED_DEGRADATION (C-first, R-lagging confirmed)",True
+deployment_frequency,3,-0.231,0.166,-0.186,"PREDICTED_DEGRADATION (C-first, R-lagging confirmed)",True
+change_failure_rate,3,-0.047,0.046,-0.082,STABLE,False

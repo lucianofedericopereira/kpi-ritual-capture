@@ -1,0 +1,5 @@
+metric,period,R_from_V,R_from_RD,quadrant,V
+sprint_velocity,t1,0.767,0.89,RITUAL,0.091
+test_coverage,t1,0.747,0.89,RITUAL,0.112
+deployment_frequency,t1,0.547,0.41,CAPTURED,0.254
+change_failure_rate,t1,0.133,0.031,VALID,0.749

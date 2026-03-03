@@ -1,0 +1,91 @@
+SRE Team Quarterly Retrospective — Q3 2024
+Source: Synthetic — representative SRE retrospective format (public register)
+
+SITE RELIABILITY ENGINEERING TEAM
+Q3 2024 RETROSPECTIVE
+Format: Mixed — includes both OKR status review and system signal analysis
+
+---
+
+SECTION 1: OKR STATUS (METRIC REGISTER)
+
+OKR performance against Q3 targets:
+
+KR1: MTTR target <60 minutes
+Result: 52 minutes average. Score: 0.87. Target met.
+As per our KPIs, this is the third consecutive quarter of MTTR improvement.
+The dashboard shows a clear downward trend: 118 min (Q1) → 74 min (Q2) → 52 min (Q3).
+
+KR2: Alert volume reduction 40%
+Result: 31% reduction. Score: 0.55. Below target.
+Per our tracking, the alert volume reduction was constrained by three services that remained above their alert rate threshold through the quarter.
+
+KR3: On-call burden <8 hours/week per engineer
+Result: 6.2 hours/week average. Score: 0.9. Target met.
+Consistent with targets; improvement from 9.4 hours/week in Q2.
+
+KR4: Deployment success rate >99%
+Result: 99.3%. Score: 0.8. Near target.
+The scorecard indicates two deployment categories (database migrations, infrastructure changes) remain below 99%; application deployments are at 99.7%.
+
+Overall Q3 SRE OKR score: 0.78 (above the 0.7 target for an ambitious OKR cycle).
+
+---
+
+SECTION 2: SYSTEM SIGNALS (SYSTEM REGISTER)
+
+What we observed about the system this quarter that is NOT captured in the metrics:
+
+Signal 1: Latency anomaly in the authentication service
+The authentication service showed periodic latency spikes (P99 > 2000ms, 3-5x per week) that did not trigger any SEV-1/SEV-2 incidents and therefore did not appear in the MTTR metric. Investigation revealed an intermittent contention issue between the session cache and the database read replica. The anomaly is reproducible under specific load patterns but has not caused an incident because it self-resolves within 90 seconds.
+
+This is a fragile condition: it looks healthy in the metrics because it hasn't caused a measured incident, but the root cause is a race condition that could produce a larger failure under higher load. It is not visible in the OKR dashboard.
+
+Signal 2: Dependency graph instability in the data pipeline
+Three new service dependencies were added to the data pipeline in Q3 without formal dependency review. The pipeline now has 7 downstream dependencies where it had 4 at the start of Q3. Each new dependency is technically sound in isolation, but the coupling pattern is creating emergent failure modes: when any two dependencies are degraded simultaneously, the pipeline fails catastrophically rather than degrading gracefully.
+
+This pattern is consistent with the coupling that preceded the Q2 data pipeline incident. It is not visible in the current monitoring configuration because each dependency is monitored individually, not as a dependency graph.
+
+Signal 3: Error rate growth in the notification service
+The notification service error rate has been growing at approximately 0.08% per week for the past six weeks, from a baseline of 0.3% to 0.78%. The growth rate is below the alert threshold (1.0%). If the trend continues linearly, it will cross the threshold in approximately three weeks.
+
+Root cause investigation is in progress. Current hypothesis: memory leak introduced in a deployment eight weeks ago that was not caught in testing because the regression manifests only over long-running process lifetimes (>72 hours). The instability has not caused an incident because the process is restarted by the deployment cadence before it reaches a critical state.
+
+Signal 4: Technical debt accumulation in the on-call runbooks
+Of the 43 runbooks in the SRE repository, 19 have not been reviewed in more than 180 days. Seven of these 19 cover services that have been significantly changed since the last review. During the Q3 data pipeline incident, the on-call engineer followed a runbook that referenced a service endpoint that was decommissioned six months ago, adding 22 minutes to the incident recovery time.
+
+Runbook staleness is a form of technical debt that is invisible in all current metrics. MTTR improvement may be partly masked by this debt: we are getting faster at recovery despite outdated runbooks, not because the runbooks are accurate.
+
+---
+
+SECTION 3: SYNTHESIS
+
+The Q3 OKR picture is positive: 0.78 overall score, MTTR improving, on-call burden reduced. The dashboard shows we are hitting our numbers and consistent with targets.
+
+The system signal picture is more cautious: we have three active instability conditions (authentication latency, data pipeline coupling, notification error rate growth) and one passive technical debt condition (runbook staleness) that are not captured in any current metric. None of these conditions caused a measured incident in Q3. One or more of them may cause a measured incident in Q4.
+
+This is the characteristic pattern of a system that is performing well in the metric register while accumulating fragility in the system register. The metrics measure outcomes (incidents, MTTR, alert volume). The system signals describe conditions (coupling, instability trends, technical debt) that precede those outcomes.
+
+---
+
+SECTION 4: Q4 PRIORITIES INFORMED BY SYSTEM SIGNALS
+
+Priority 1: Authentication service race condition
+Resolve the session cache contention anomaly before it escalates. This is not on any current OKR. It should be added as a KR: "Resolve authentication service P99 latency anomaly — 0 recurrence in final 6 weeks of Q4."
+
+Priority 2: Data pipeline dependency graph audit
+Review all Q3 dependency additions for failure mode implications. Introduce dependency review process for Q4. This is partially addressed by the existing coupling-reduction initiative but needs explicit ownership.
+
+Priority 3: Notification service memory leak investigation
+Complete root cause analysis within 2 sprints. If memory leak confirmed, add to Sprint 49 as priority fix. The error rate trajectory suggests this will become an incident if unaddressed.
+
+Priority 4: Runbook refresh initiative
+Review and update all 19 stale runbooks. Estimate: 15 engineering-hours total. This is a maintenance item with high incident-prevention leverage that has not been prioritized because it produces no visible output in the OKR dashboard.
+
+---
+
+RETROSPECTIVE OBSERVATION
+
+This retrospective format deliberately combines the metric register (OKR scores, dashboard status) with the system register (instability signals, coupling observations, technical debt inventory). The goal is to keep both registers visible in the same document, in the same meeting, to the same audience.
+
+The four Q4 priorities identified in this retrospective are all invisible in the metric register. None of them would appear in a standard sprint review or QBR. They are visible only through the system register — through incident signals, architecture review, and active monitoring of conditions that have not yet become metrics.

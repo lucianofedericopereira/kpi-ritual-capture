@@ -1,0 +1,96 @@
+Database Failover Incident — PagerDuty-Style Postmortem Template (Public Register)
+Source: Synthesized from PagerDuty postmortem library patterns (public register)
+
+INCIDENT TITLE: Primary Database Failover — Notification Delivery Degradation
+
+DATE: [anonymized]
+STATUS: Resolved
+SEVERITY: SEV-1
+DURATION: 1 hour 22 minutes
+
+AUTHORS: On-call SRE, Database Platform Team, Incident Commander
+
+---
+
+EXECUTIVE SUMMARY
+
+The primary database replica serving the notification delivery system failed to complete a routine failover, causing notification delivery latency to increase from a baseline of 180ms to over 45 seconds during the incident window. Approximately 23% of notifications during the degradation period were delivered with delay beyond our SLA threshold. No notifications were lost.
+
+---
+
+IMPACT
+
+Duration: 1 hour 22 minutes
+Affected system: Notification delivery pipeline
+User impact: 23% of notifications delayed >30s (SLA threshold)
+Error rate: Delivery timeout rate elevated from 0.1% to 11.4% at peak
+Data loss: None
+
+---
+
+TIMELINE
+
+T+0:00: Automated replica promotion triggered by health check detecting primary unavailability
+T+0:02: Notification delivery service begins logging connection errors to database
+T+0:04: Error rate threshold alert fires; on-call SRE paged
+T+0:09: First responder acknowledges incident; begins investigation
+T+0:14: Root cause identified as failed replica promotion — replica in inconsistent state
+T+0:23: Manual failover to secondary region initiated
+T+0:31: Secondary region database becomes primary; latency begins recovering
+T+0:48: Error rates return to baseline
+T+1:22: Incident closed; retrospective scheduled
+
+---
+
+ROOT CAUSE
+
+The replica promotion failed because the replica had accumulated replication lag of 8 minutes due to a long-running batch job on the primary that held a table lock. When the primary became unavailable, the automated failover system promoted the lagging replica without verifying that replication was current.
+
+The notification delivery service's connection pool had no awareness of the failover in progress, causing all in-flight requests to fail rather than wait for the new primary to become ready. The absence of a circuit breaker meant that the service continued attempting database connections during the promotion window, generating cascading connection errors that elevated load on the newly promoted replica.
+
+Root cause chain:
+1. Long-running batch job creates table lock → replication lag accumulates
+2. Primary failure triggers automatic promotion of lagging replica
+3. Automated promotion does not verify replication currency — missing validation step
+4. Connection pool has no failover awareness — fragile coupling
+5. Continued connection attempts amplify load — contention on new primary
+6. Recovery takes 31 minutes instead of estimated 5 minutes
+
+The technical debt here is in the interaction between the batch processing system and the replication topology: the batch system was given elevated lock priority for performance reasons without modeling the effect on replication lag thresholds.
+
+---
+
+CONTRIBUTING FACTORS
+
+Replication monitoring: The replication lag threshold alert was set to 15 minutes. The replica reached 8 minutes of lag without triggering any alert. The threshold was set based on historical batch job durations, but a recent change to the batch job processing model increased its duration without a corresponding threshold update.
+
+Failover validation: The automated failover procedure validates primary availability but does not validate replica replication currency before promotion. This is a known gap in the failover logic that had been documented but not prioritized.
+
+Connection pool behavior: The connection pool implementation retries connections immediately on failure rather than implementing exponential backoff. This is appropriate behavior during transient network anomalies but harmful during failover windows where the new primary needs time to process the backlog of uncommitted transactions.
+
+---
+
+CORRECTIVE ACTIONS
+
+Immediate:
+1. Add replication lag validation step to automated failover procedure. Failover should not proceed if replica lag exceeds [threshold] unless operator explicitly overrides.
+2. Add exponential backoff to connection pool reconnection logic.
+
+Short-term:
+3. Lower replication lag alert threshold from 15 minutes to 3 minutes to provide earlier warning.
+4. Document the table locking behavior of the batch job and add it to the runbook for on-call SREs.
+5. Add monitoring for replication lag during batch job execution windows.
+
+Medium-term:
+6. Evaluate whether the batch job's table lock scope can be reduced. The over-engineering of the current locking strategy was necessary for data consistency but the bottleneck it creates is now a systemic risk.
+7. Implement distributed tracing through the notification delivery pipeline to reduce root cause identification time from 14 minutes to under 5 minutes.
+
+---
+
+LESSONS LEARNED
+
+1. Automation that acts on partial information can produce worse outcomes than a manual failover that takes longer but starts from a known state.
+
+2. Technical debt in the interaction between systems (batch vs. replication vs. failover vs. connection pool) can produce failure modes that are invisible when each system is examined individually.
+
+3. The incident demonstrates that resilience requires modeling the emergent behavior of multiple systems under concurrent stress, not only the resilience of individual components.

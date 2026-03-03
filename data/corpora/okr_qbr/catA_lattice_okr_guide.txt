@@ -1,0 +1,89 @@
+Setting Effective Engineering OKRs: A Practical Guide
+Source: Synthetic — representative engineering OKR guide format (public register)
+
+INTRODUCTION
+
+OKRs (Objectives and Key Results) provide a structured framework for aligning engineering work with organizational priorities. When set correctly, they create visibility, alignment, and a shared understanding of what success looks like. This guide covers how to write effective engineering OKRs, how to score them, and how to connect them to the metrics dashboard.
+
+WRITING ENGINEERING OBJECTIVES
+
+An objective answers: what are we trying to achieve? It should be aspirational but achievable, qualitative but directional, and meaningful to both engineering and product leadership.
+
+Effective engineering objectives:
+- "Deliver a platform that enables the product team to ship 2x faster"
+- "Become the most reliable service in our competitive set"
+- "Build the operational foundation for next year's growth targets"
+
+Ineffective (task-based) objectives:
+- "Complete the authentication service refactor" (this is a project, not an objective)
+- "Achieve 90% test coverage" (this is a key result, not an objective)
+
+WRITING KEY RESULTS
+
+Key results answer: how will we know we achieved the objective? They must be measurable, verifiable, and time-bound. Each objective should have 3–5 key results.
+
+Scoring scale: 0.0 (no progress) to 1.0 (fully achieved). Target score is 0.7 — not 1.0. Consistent achievement of 1.0 scores indicates objectives are not ambitious enough relative to the benchmark.
+
+Examples for the objective "Deliver a platform that enables the product team to ship 2x faster":
+
+KR1: Reduce lead time for changes from 40 hours to 20 hours
+- 0.7 score = 23 hours lead time
+- 1.0 score = 20 hours or below
+- Current score: 0.4 (31 hours — below target but improving)
+
+KR2: Achieve 4 deployments per week per team (from current 2.1/week baseline)
+- 0.7 score = 3.5 deployments/week
+- 1.0 score = 4.0+ deployments/week
+- Current score: 0.3 (2.8/week — below trajectory)
+
+KR3: Reduce CI build cycle time from 45 minutes to 20 minutes
+- 0.7 score = 27 minutes
+- 1.0 score = 20 minutes or below
+- Current score: 0.5 (32 minutes — on track)
+
+KR4: Coverage threshold compliance across all services to 90%
+- 0.7 score = 87% coverage platform-wide
+- 1.0 score = 90%+
+- Current score: 0.65 (87% — on track)
+
+CONNECTING OKRs TO THE DASHBOARD
+
+Key results should map directly to measurable metrics that can be tracked continuously, not only at quarter-end. The best key results are already visible on an existing dashboard, with the OKR score automatically computable from the metric value.
+
+Dashboard → KR mapping examples:
+- Deployment frequency dashboard widget → KR2 score (linear interpolation from 2.1 to 4.0)
+- P95 lead time metric → KR1 score
+- CI build time graph → KR3 score
+- Coverage report summary → KR4 score
+
+When OKR scores are automatically derived from dashboard metrics, reporting becomes a function of monitoring rather than a separate effort. Per our tracking, teams that automate their OKR scoring from dashboard data report higher alignment and less score gaming.
+
+SPRINT-LEVEL OKR ALIGNMENT
+
+OKRs should cascade to sprint goals. Each sprint should have at least one deliverable that moves at least one key result. Sprint review should include an explicit OKR contribution statement:
+
+"This sprint's work contributes to KR2 (deployment frequency). We delivered 4 deployments this sprint, improving the trailing 4-sprint average from 2.8 to 3.1. Score impact: +0.08 on KR2."
+
+COMMON OKR MISTAKES IN ENGINEERING
+
+1. Treating velocity as an OKR metric
+Story points per sprint (velocity) is a team-internal throughput measure. It should not be a company-level OKR key result. Velocity as a key result creates perverse incentives: teams can improve velocity by inflating story point estimates rather than by working faster. The dashboard shows velocity as a leading indicator of team health, not as a success criterion.
+
+2. Setting coverage threshold as an OKR without understanding the baseline
+A coverage OKR requires a meaningful baseline. Coverage threshold compliance at 60% is not comparable to coverage at 90% — the marginal difficulty of improving coverage increases as you approach 100%. OKR scoring should be calibrated to the difficulty of improvement at the current level.
+
+3. Disconnecting OKR scoring from objective achievement
+If a team scores 0.7 on all key results but the objective was not actually achieved, the key results were poorly written. Key results must be necessary and sufficient conditions for objective achievement. As per our OKRs, each key result should be independently verifiable and collectively sufficient.
+
+4. Reporting OKR status as binary (hit/miss) rather than scored
+OKR scores provide more information than hit/miss reporting. A score of 0.65 on a 0.7 target is a different situation than a score of 0.2 on the same target. The scorecard should show scores, not just RAG status.
+
+QUARTERLY REVIEW CADENCE
+
+OKRs are reviewed at three levels:
+- Weekly: team OKR check-in (10 minutes in sprint planning); scores updated in dashboard
+- Sprint review: team-level OKR contribution statement; trajectory assessment
+- Monthly: leadership review of organizational OKR portfolio; alignment with company objectives
+- QBR: full scoring, retrospective, and objective-setting for next quarter
+
+As the data shows, teams with weekly check-ins average 0.68 completion rate on ambitious OKRs; teams without regular check-ins average 0.41. Cadence of review is the single highest-correlation factor with OKR completion in the benchmark dataset.

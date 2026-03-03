@@ -1,0 +1,53 @@
+The Velocity Trap: When Sprint Metrics Stop Measuring What Matters
+Source: Synthesized from public Hacker News and engineering blog discussions (public register)
+
+This document represents the mixed register characteristic of practitioner retrospectives: engineers reasoning about the gap between metric-referential reporting and system-referential diagnosis.
+
+---
+
+ORIGINAL POST (engineering blog)
+
+We've been tracking sprint velocity for three years. Our velocity has gone from 28 points per sprint to 52 points per sprint — an 86% increase. The dashboard shows this as a success. Our OKR status is green. Consistent with targets. And yet our system is in worse shape than it was three years ago.
+
+How did this happen?
+
+The answer, in retrospect, is obvious: we optimized the metric without optimizing the underlying system. Velocity measures throughput. Throughput is not quality. Throughput is not resilience. Throughput is not maintainability.
+
+Three years ago, a new feature took two days to implement. Today, the same class of feature takes four days — we just estimate it as 8 points instead of 4 points, and we deliver more of them per sprint. The velocity number goes up. The underlying delivery capacity has degraded.
+
+The technical debt we accumulated while chasing throughput has made each new feature slower to implement and more fragile. We have coupling between modules that didn't exist three years ago. Our dependency graph has grown from 12 services to 31 services, with poorly-defined boundaries. Our incident rate has increased. Our regression rate has increased. The dashboard shows green. Our metrics indicate we're on track. The scorecard is consistent with targets.
+
+But the system is degraded. And the metric didn't tell us.
+
+---
+
+PRACTITIONER DISCUSSION (Hacker News comments, lightly edited)
+
+Reply 1:
+This is the canonical example of Goodhart's Law: when a measure becomes a target, it ceases to be a good measure. Velocity is a useful leading indicator of team throughput. It's a terrible objective metric. The moment you start rewarding velocity, you start incentivizing behaviors that increase velocity without increasing value.
+
+I've seen teams decompose user stories into smaller tickets specifically to inflate point counts. I've seen engineers estimate easier solutions at higher points to improve their throughput numbers. The metric becomes a ritual — you go through the motions of sprint review, report the velocity, mark the OKR green, and move on. The system underneath gets worse.
+
+Reply 2:
+The right question isn't "what is our velocity?" It's "what is the rate at which we can deliver changes to production without degrading stability?" Those are related but different. The second question requires system-referential reasoning: what's our deployment frequency, change failure rate, mean time to recovery, test coverage? A team with velocity 52 and change failure rate 15% is not high-performing. The dashboard doesn't show that because velocity and change failure rate are tracked separately.
+
+Reply 3:
+I've started calling this the "metric register" problem. Engineering teams develop two vocabularies: the one they use when writing incident reports (latency, cascades, failure modes, root causes, coupling, fragile dependencies) and the one they use in sprint reviews (on track, velocity, points delivered, consistent with targets, hitting our numbers). These vocabularies describe the same system but in completely different registers. The incident register is system-referential; it talks about what the system is doing. The sprint register is metric-referential; it talks about what the numbers say.
+
+The problem is when the metric register is used to make resource and priority decisions — because metric-referential language systematically obscures the system-referential problems. You can read a sprint review that says "velocity on track, coverage threshold compliance at 87%, burn rate consistent with targets" and have no idea that the team is sitting on $400K of technical debt that is slowing every new feature by 40%.
+
+Reply 4:
+We solved this at my company by requiring every sprint review to include both a metric-referential section (dashboard, OKR status, velocity) AND a system-referential section (what did we learn about the system this sprint? What anomalies were observed? What degraded? What coupling did we discover?). The two sections have to be in tension. If the metric section is all green and the system section has nothing in it, that's a warning sign — it usually means the team isn't looking at the system.
+
+Reply 5 (original author's response):
+The reductionist models we use for engineering measurement — story points, velocity, coverage percentage — are useful tools that became a substitute for system thinking. I don't blame the tools. I blame the organizational incentive structure that rewards metric-green over system-healthy. When your performance review is based on OKR completion and your OKRs are based on velocity, you stop asking "is the system getting better?" and start asking "how do I hit the number?"
+
+Theory of Constraints tells us the constraint limits the throughput of the whole system. If the constraint is technical debt in the core service, then improving velocity everywhere else doesn't improve actual throughput — it just increases the rate at which work queues behind the bottleneck. But velocity metrics don't show you the constraint. Incident reports do.
+
+---
+
+EDITORIAL OBSERVATION
+
+This discussion illustrates what the research literature calls "epistemic transfer" — the progressive replacement of system-referential reasoning with metric-referential reasoning in organizational discourse. The practitioners in this thread can clearly articulate the system-referential problems (coupling, cascades, fragile dependencies, bottlenecks) but note that the organizational context (OKR scoring, sprint reviews, dashboards) creates incentives to suppress that vocabulary in formal reporting.
+
+The diagnostic challenge: a reader looking only at sprint reviews and OKR dashboards for this team would conclude that the engineering organization was healthy and on track. A reader looking at incident reports and system architecture documentation would conclude it was degraded and accumulating risk. Both data sources are available; the organizational language filters which one gets weighted in decisions.

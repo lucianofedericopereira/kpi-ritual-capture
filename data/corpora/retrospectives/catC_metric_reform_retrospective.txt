@@ -1,0 +1,94 @@
+From Dashboard Green to System Healthy: A Metric Reform Retrospective
+Source: Synthesized from public engineering blog posts on metric reform (public register)
+
+This document is representative of Category C: mixed-register writing in which practitioners describe the transition from metric-ritual to diagnostic use. Both vocabulary registers are present.
+
+---
+
+BACKGROUND
+
+In Q2 2023, our engineering organization completed a six-month project to redesign how we measure engineering effectiveness. This is an account of what we learned.
+
+The trigger was a painful incident: our deployment frequency was 5.2/week (Elite DORA band), our OKR status was green, our sprint velocity was on track — and we had just experienced our fourth major production outage in eight weeks. The dashboard showed success. The system was degraded.
+
+---
+
+WHAT THE DASHBOARD SHOWED (METRIC REGISTER)
+
+At the time of the reform decision:
+- Deployment frequency: 5.2/week (Elite — above benchmark)
+- Lead time for changes: 16 hours (Elite)
+- Sprint velocity: 58 points/sprint (highest in company history)
+- Test coverage threshold: 91% (above target)
+- Change failure rate: 12.4% (LOW performer — Red on dashboard)
+- MTTR: 2.4 hours (LOW performer — Red on dashboard)
+- OKR status: 7 of 9 key results GREEN
+
+The dashboard was showing us two conflicting stories. The speed metrics were at Elite. The quality metrics were at Low. A reductionist reading of the dashboard — looking at the majority-green status — would conclude "performing well with two areas to improve." But that reading misses the system-level dynamics.
+
+---
+
+WHAT THE INCIDENT REPORTS SHOWED (SYSTEM REGISTER)
+
+The incident reports told a different story:
+
+- Four incidents in eight weeks, all with root causes in the same module
+- Root cause analysis for each incident identified coupling between the payment service and the notification service as a contributing factor
+- Three of the four incidents had the same failure mode: a race condition between payment state updates and notification triggers
+- The regression introducing this coupling was deployed eight months ago
+- It was deployed in a sprint that hit its velocity target, met coverage threshold, and was marked GREEN on the OKR dashboard
+
+The system was fragile. The coupling was observable in the incident reports, in the architecture documentation, in the on-call runbooks. It was not observable in the OKR dashboard, the sprint review, or the velocity metrics.
+
+The instability had a root cause that was eight months old and had generated four incidents — but the metric register had no mechanism for propagating this information into the planning and prioritization process.
+
+---
+
+THE REFORM PROCESS
+
+We hired an external consultant to audit the gap between our metric register and our system register. The finding: our organizational language for engineering had bifurcated. In engineering planning meetings, the vocabulary was metric-referential: on track, velocity, points delivered, OKR status, the dashboard shows. In post-incident reviews, the vocabulary was system-referential: coupling, cascades, failure mode, root cause, bottleneck, fragile dependency.
+
+The two vocabularies were never in the same room. Engineering leadership received sprint reviews (metric register). SRE received incident reports (system register). There was no process for translating system-register findings into planning-register priorities.
+
+The reform had three components:
+
+1. System health section in sprint planning
+Every sprint retrospective now includes a mandatory "system signals" section. The question is: what did we observe about the system this sprint that is not captured in the metrics? Common categories: coupling we discovered, instability we observed, regression patterns, technical debt accumulation. This information feeds directly into the next sprint's backlog.
+
+2. Incident-to-OKR translation
+After every SEV-1/SEV-2 incident, the retrospective team is required to identify which current OKRs are implicated in the root cause and whether any OKR needs to be added or modified as a result. The payment-notification coupling incident would have generated an OKR: "Decouple payment and notification services — KR: zero shared state between services."
+
+3. Dual-register reporting
+Leadership dashboards now show both registers side by side: metric status (deployment frequency, change failure rate, velocity, coverage) AND system status (incident trend, age of oldest known architectural debt, unresolved coupling count, regression rate by module). Green metric status alongside rising incident trend is an explicit flag for investigation.
+
+---
+
+RESULTS (SIX MONTHS POST-REFORM)
+
+Metric changes:
+- Change failure rate: 12.4% → 4.1% (67% improvement)
+- MTTR: 2.4 hours → 38 minutes
+- Deployment frequency: 5.2/week → 4.8/week (slight decrease — intentional)
+- Sprint velocity: 58 pts → 49 pts (intentional decrease; technical debt work reduced throughput temporarily)
+- OKR completion rate: similar to pre-reform, but the OKRs themselves changed
+
+System changes:
+- Payment-notification coupling resolved (three-sprint initiative)
+- Race condition eliminated; zero recurrence in four months
+- Incident rate: 4 in 8 weeks → 0 in subsequent 16 weeks
+- Architecture documentation coverage: 40% → 85% of services
+- Known coupling count: 34 → 11 (actively tracked)
+
+The velocity decrease and deployment frequency decrease during the reform period looked bad in the dashboard. Both metrics went from green to yellow during the technical debt remediation sprints. The OKR score for deployment frequency dropped from 0.9 to 0.7. By the metric register, we had gotten worse. By the system register, we had gotten significantly better — and the subsequent incident record confirmed it.
+
+---
+
+LESSONS
+
+1. Metrics that measure outputs without measuring system state will eventually decouple from the outcomes they are supposed to represent. High velocity with poor change failure rate is a diagnostic signal, not two independent data points.
+
+2. Organizational language shapes what problems are visible. If the vocabulary of planning meetings is entirely metric-referential, system-referential problems cannot be stated clearly — they can only appear later as incidents.
+
+3. The most dangerous condition is not a red dashboard. It is a green dashboard combined with a degraded system. The metrics are designed to detect the first; only system-referential reasoning detects the second.
+
+4. Technical debt is not a metric. You cannot put it on a dashboard or score it in an OKR without reducing it to a proxy that is immediately gameable. The only way to make it visible is to maintain a parallel system register that is not subject to the gamification pressure of the metric register.

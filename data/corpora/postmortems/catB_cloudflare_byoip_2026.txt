@@ -1,0 +1,66 @@
+Cloudflare Outage on February 20, 2026 — BYOIP Prefix Withdrawal Incident
+Source: Cloudflare Engineering Blog (public)
+
+SUMMARY
+
+On February 20, 2026, at 17:56 UTC, approximately 1,100 BYOIP (Bring Your Own IP) prefixes were unintentionally withdrawn from the Cloudflare network. The incident lasted 6 hours and 7 minutes and was caused by an automation bug that misinterpreted an API parameter, causing a cleanup task to target all customer prefixes rather than only those marked for deletion.
+
+ROOT CAUSE
+
+The root cause was a bug in an automation task designed to remove BYOIP prefixes marked with a pending_delete status. The client code contained a subtle error:
+
+    resp, err := d.doRequest(ctx, http.MethodGet, "/v1/prefixes?pending_delete", nil)
+
+The parameter was passed with no value (empty string), rather than with the intended value true. The API implementation treated an empty string as a wildcard match, interpreting the query as requesting all BYOIP prefixes rather than only those pending deletion.
+
+This is a class of failure mode where API contract assumptions are not enforced at the interface boundary. The automation code assumed the API would require an explicit value; the API assumed any non-null value had semantic meaning.
+
+TIMELINE
+
+2026-02-05 21:53 UTC: Buggy code merged into automation system
+2026-02-20 17:46 UTC: Broken Addressing API deployed to production
+2026-02-20 17:56 UTC: Impact begins; automation starts withdrawing prefixes from BGP announcements
+2026-02-20 18:13 UTC: Cloudflare engineering engaged after monitoring alerts on prefix count anomaly
+2026-02-20 18:46 UTC: Root cause identified through deployment history analysis; broken process terminated
+2026-02-20 19:19 UTC: Customers enabled to self-remediate via dashboard (for intact bindings)
+2026-02-20 20:30 UTC: Engineers begin database recovery for fully removed bindings
+2026-02-20 23:03 UTC: Complete restoration of all prefixes
+
+IMPACT
+
+Approximately 25% of total BYOIP prefixes (1,100 of 4,306) were withdrawn during the 50-minute active window.
+
+Affected services:
+- Core CDN and Security Services: traffic attraction failures for affected prefixes
+- Spectrum applications: failed to proxy traffic
+- Dedicated Egress customers: outbound routing failures
+- Magic Transit: connection timeouts
+- 1.1.1.1 website: HTTP 403 errors (DNS resolution itself unaffected)
+
+DETECTION FAILURE ANALYSIS
+
+The bug was merged on February 5 but did not execute until February 20 when the API was deployed. The 15-day gap between code merge and execution means the standard code review and CI validation pipeline had to catch the error — and did not.
+
+Testing coverage for the automation scenario was incomplete: the test suite validated the customer-facing API journey but did not include scenarios where background automation tasks independently modified customer data without explicit customer-initiated requests. This is a systematic gap in the testing model: automated background processes have a different risk profile than user-initiated operations and require their own test coverage category.
+
+RECOVERY COMPLEXITY
+
+Three recovery paths were required based on how far prefix deletion had progressed:
+
+1. Prefixes withdrawn with bindings intact: customer self-service via dashboard
+2. Prefixes withdrawn with partial binding removal: partial self-service plus engineering assistance
+3. Prefixes withdrawn with complete binding removal: required global configuration rollout across all edge servers
+
+The differentiated recovery paths extended total resolution time because the system lacked a single rollback mechanism capable of reversing all three states atomically.
+
+CORRECTIVE ACTIONS
+
+API improvements: Standardizing the pending_delete parameter schema to enforce explicit boolean values, preventing empty-string interpretation.
+
+Operational state management: Separating operational state (which prefixes are advertised) from customer configuration (which prefixes are provisioned). This enables rollback via health-mediated deployment rather than manual database intervention.
+
+Circuit breaker implementation: Adding anomaly detection to identify rapid, large-scale withdrawal events and automatically halt the process when the rate of change exceeds a threshold. This addresses the root cause of why 1,100 prefixes could be withdrawn before any alert fired.
+
+LESSONS LEARNED
+
+Automating manual processes reduces human error but requires enhanced safeguards at the automation boundary. The instability in this incident was introduced by automation code that lacked the validation constraints a human operator would apply intuitively. The regression from manual to automated operation requires explicit modeling of the new failure modes introduced by removing human judgment from the loop.

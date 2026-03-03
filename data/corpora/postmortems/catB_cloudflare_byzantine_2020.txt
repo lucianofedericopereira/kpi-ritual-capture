@@ -1,0 +1,60 @@
+A Byzantine Failure in the Real World — Cloudflare API Availability Incident, November 2020
+Source: Cloudflare Engineering Blog (public)
+
+SUMMARY
+
+A network switch partial failure triggered a cascading series of failures in Cloudflare's control plane systems, impacting API and dashboard availability for 6 hours and 33 minutes. This incident demonstrates how redundancy alone does not prevent failures when systems experience degraded rather than complete outages — a class of failure mode known as Byzantine fault.
+
+WHAT MADE THIS FAILURE UNUSUAL
+
+Standard redundancy engineering assumes components fail completely or function correctly. This incident involved a partial failure: the network switch entered a degraded state where control plane protocols (LACP, BGP) remained operational, but the data plane ceased processing all packets from connected devices. The switch appeared healthy to monitoring systems while producing failures observable only at the application layer.
+
+This created a Byzantine fault condition: different parts of the system had inconsistent views of network state. Node 1 repeatedly initiated leader elections while Node 2 repeatedly voted for Node 3, producing election ties that blocked writes and made the cluster effectively read-only despite all nodes appearing individually healthy.
+
+INCIDENT TIMELINE
+
+14:43 UTC: Network switch entered degraded state. Partial failure created selective traffic loss rather than complete connectivity failure.
+14:44 UTC: The affected rack's etcd cluster member began experiencing Byzantine fault symptoms. Inconsistent network views across cluster members caused election ties.
+14:45 UTC: When etcd became read-only, cluster management systems could not confirm healthy primary databases and triggered automatic replica promotion.
+14:45 UTC onwards: A defect in the replica promotion process required complete replica rebuilds rather than incremental replication, creating unavailable replicas for extended periods.
+21:20 UTC: First database replica rebuild completion restored normal performance.
+
+The recovery duration was determined by the bottleneck of full replica rebuild time, not by the speed of incident diagnosis.
+
+ROOT CAUSE ANALYSIS
+
+Root cause 1: Partial switch failure creating Byzantine fault conditions. The switch vendor confirmed this was a known failure mode in a specific hardware revision, but the failure mode was not included in our failure modeling.
+
+Root cause 2: etcd consensus protocol vulnerability to omission faults. The Raft consensus protocol that etcd implements assumes crash-stop failures (a node either works or stops completely). It does not handle omission faults (a node works but selectively drops messages) correctly. This is a fundamental limitation of the protocol under Byzantine conditions, not a defect in our configuration.
+
+Root cause 3: Defect in replica rebuild logic. The cluster management system required full replica rebuilds upon primary promotion, creating an unnecessarily long recovery path. This represented accumulated technical debt in the database management layer: the defect was known but had not been prioritized because the failure scenario was considered improbable.
+
+Root cause 4: Cross-datacenter session system limitation. The dashboard authentication system could not operate across multiple data centers simultaneously, preventing traffic diversion to secondary sites as a mitigation.
+
+CASCADING FAILURE SEQUENCE
+
+The incident demonstrates a classic cascading failure pattern:
+
+1. Component anomaly (switch partial failure) → undetectable through standard monitoring
+2. Network partition (Byzantine network conditions) → consensus protocol enters error state
+3. Data unavailability (etcd read-only) → cluster management misdiagnoses situation
+4. Automated recovery triggered incorrectly → creates additional contention on database resources
+5. Long recovery path (replica rebuild) → extends impact duration far beyond root cause resolution
+
+The fragile coupling between network state, consensus protocol behavior, and automated recovery logic transformed a 6-minute hardware anomaly into a 6-hour service degradation.
+
+IMPACT
+
+API success rate dropped to as low as 75% at peak degradation. Dashboard experienced 80x slowness regression. Authentication database became overloaded as requests queued without available replicas to serve them. Error rate climbed progressively as the dependency chain between authentication, database availability, and API response exhausted available capacity.
+
+CORRECTIVE ACTIONS
+
+1. Fixed cluster management system replica rebuild defect, enabling incremental replication on promotion.
+2. Adjusted database promotion automation trigger sensitivity to reduce false positive promotions.
+3. Enhanced system resilience to dependency failures, including graceful degradation paths when etcd is read-only.
+4. Pursued Byzantine Fault Tolerance research for future consensus protocol implementations.
+5. Added hardware health monitoring capable of detecting partial failures, not only binary up/down states.
+
+THEORETICAL NOTE
+
+This incident is documented in academic Byzantine fault tolerance literature as an example of how production systems can be affected by failure modes that formal protocol specifications explicitly exclude. The Raft consensus algorithm's assumption of crash-stop failures is a known limitation. Our resilience architecture had not modeled this class of instability, which represents a gap between theoretical resilience guarantees and emergent real-world failure modes.

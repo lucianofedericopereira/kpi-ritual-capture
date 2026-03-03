@@ -1,0 +1,51 @@
+Cloudflare Outage on June 21, 2022
+Source: Cloudflare Engineering Blog (public)
+
+SUMMARY
+
+On June 21, 2022, Cloudflare experienced an outage that affected traffic in 19 of our data centers. Although these locations represent only 4% of our global network, they handle a significant proportion of total requests, making the impact disproportionately severe.
+
+WHAT HAPPENED
+
+A configuration change intended to optimize our network for long-standing issues with congestion caused an outage that affected those 19 locations. Our network backbone connects these locations and allows us to control traffic between them. To mitigate issues we saw in some backbone links, we made a change that began propagating at 06:27 UTC. Within minutes of the rollout reaching our multi-colo PoP locations, we began seeing connectivity failures across multiple systems.
+
+ROOT CAUSE
+
+The root cause was a change to our BGP (Border Gateway Protocol) communities configuration. The goal was to standardize how we tag BGP advertisements across our network backbone. However, the change inadvertently reordered policy statement terms on our network spine routers. Specifically, two site-local advertisement terms moved behind a REJECT-THE-REST statement. This term explicitly rejects all routes matching that point in the policy chain, causing the router to reject our site-local prefixes, which are used for internal load balancing and direct data center access.
+
+The failure mode was not immediately obvious because control plane protocols (LACP, BGP) continued to function, while only data plane routing of site-local traffic was broken. This made the anomaly difficult to detect through standard monitoring.
+
+DETECTION AND TIMELINE
+
+06:17 UTC: Change deployed to non-MCP busier locations (no incident)
+06:27 UTC: Rollout reached Multi-Colo PoP (MCP) locations; incident begins
+06:32 UTC: Internal incident declared after monitoring alerts fire
+06:51 UTC: Root cause verification through network trace analysis
+06:58 UTC: First data center restored; reverting commenced across all affected locations
+07:42 UTC: All 19 data centers restored; incident closed
+
+The regression introduced instability in our internal load balancing which cascades through multiple dependent services. The bottleneck created by routing failures caused latency spikes observable across all dependent workloads.
+
+IMPACT
+
+The affected 19 locations handle approximately 50% of total requests during peak traffic periods. Users experienced connection timeouts, increased latency, and service unavailability. While the data centers remained technically operational, the inability to route traffic to them from our backbone effectively created cascading service degradation for affected regions.
+
+RESOLUTION
+
+The team reverted the BGP communities configuration change, restoring site-local prefix advertisements. Full restoration was confirmed by 07:42 UTC. The revert resolved the dependency between backbone configuration and site-local routing, eliminating the race condition between policy statement evaluation order and traffic routing.
+
+LESSONS LEARNED AND CORRECTIVE ACTIONS
+
+1. Process: Implement MCP-specific testing procedures before any backbone configuration changes reach production. The existing change management process did not model the interaction between policy statement ordering and the REJECT-THE-REST statement.
+
+2. Architecture: Redesign the BGP policy statement structure to prevent unintentional reordering. The fragile coupling between policy term order and routing outcomes represents a systemic failure mode requiring architectural remediation.
+
+3. Automation: Enhance rollout stagger policies with automated commit-confirm rollback mechanisms. Any configuration change that cannot be automatically verified should require manual confirmation at each stage.
+
+4. Monitoring: The existing anomaly detection did not identify the partial failure because data plane failures are less observable than control plane failures. We will expand monitoring coverage to distinguish between these failure modes.
+
+CONTRIBUTING FACTORS
+
+The incident reveals a deeper technical debt in our backbone configuration management: BGP policy statements have grown organically over years without formal structure, creating implicit ordering dependencies. The over-engineering of policy statement chains without corresponding documentation or validation tooling made this class of error possible.
+
+The Theory of Constraints analysis of this incident identifies the backbone configuration management process as a critical constraint: changes to it can produce non-obvious emergent failures with large blast radii.

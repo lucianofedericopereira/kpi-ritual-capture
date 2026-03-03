@@ -1,0 +1,61 @@
+Cloudflare 1.1.1.1 DNS Resolver Outage — July 14, 2025
+Source: Cloudflare Engineering Blog (public)
+
+SUMMARY
+
+On July 14, 2025, Cloudflare's 1.1.1.1 public DNS Resolver service experienced a global outage lasting 62 minutes (21:52–22:54 UTC). The incident was caused by an internal configuration error, not an external attack. A configuration change made on June 6 lay dormant for 38 days before being triggered by an unrelated configuration update on July 14.
+
+WHAT HAPPENED
+
+On June 6, an engineer preparing a new Data Localization Suite (DLS) service inadvertently linked the 1.1.1.1 Resolver's IP prefixes to the pre-production DLS service during configuration. Since the DLS service was not yet active, this misconfiguration had no immediate effect and was not observable.
+
+On July 14, when a separate engineer added a test location to that DLS service, it triggered a global configuration refresh. The refresh evaluated the linked prefixes and reduced the 1.1.1.1 Resolver's service topology from all production locations down to a single, offline test location. This caused immediate, global withdrawal of all 1.1.1.1 BGP route announcements.
+
+TIMELINE
+
+2025-06-06: Configuration error introduced — 1.1.1.1 prefixes inadvertently linked to pre-production DLS service. No impact; error dormant.
+2025-07-14 21:48 UTC: Second configuration change triggers global refresh of DLS service topology.
+2025-07-14 21:52 UTC: DNS traffic to 1.1.1.1 begins dropping globally across all protocols.
+2025-07-14 21:54 UTC: Unrelated BGP hijack of 1.1.1.0/24 by third-party observed; initially suspected as cause (not causal).
+2025-07-14 22:01 UTC: Internal alerts fire; incident declared.
+2025-07-14 22:20 UTC: Configuration reverted; BGP prefix re-announcement begins.
+2025-07-14 22:54 UTC: Full service restoration confirmed; normal traffic levels restored.
+
+ROOT CAUSE
+
+The root cause is the legacy configuration architecture's approach of hard-coding explicit lists of data center locations for service topology. This approach is error-prone because:
+
+1. It allows associations between unrelated services to be created without validation of the association's logical correctness.
+2. Changes to one service can trigger cascading topology updates for associated services without explicit operator awareness.
+3. There is no staging mechanism to evaluate the downstream effects of topology changes before they apply globally.
+
+The specific regression was that 1.1.1.1 Resolver prefixes became silently associated with a service that could receive configuration updates by other teams. This coupling was not visible, observable, or audited.
+
+IMPACT
+
+All major 1.1.1.1 IP prefixes were withdrawn globally:
+- 1.1.1.0/24, 1.0.0.0/24
+- IPv6 ranges: 2606:4700:4700::/48, 2a06:98c1:54::/48
+- Additional anycast ranges: 162.159.36.0/24, 172.64.36.0/24
+
+DNS over UDP, TCP, and TLS (DoT) protocols were all affected. DNS over HTTPS (DoH) via cloudflare-dns.com was relatively unaffected because most DoH clients use the hostname rather than direct IP addresses, which continued to resolve.
+
+Approximately 23% of edge servers were automatically reconfigured to remove required IP bindings during the outage, extending the recovery timeline even after the configuration was reverted.
+
+DETECTION CHALLENGES
+
+The incident was initially attributed to the concurrent BGP hijack event, which delayed correct root cause identification by several minutes. This illustrates the difficulty of diagnosing cascading failures when multiple anomalies occur simultaneously — a known challenge in complex distributed systems where emergent interactions between independent events can appear causal.
+
+CORRECTIVE ACTIONS
+
+1. Staged deployments: Modernizing legacy configuration systems to support gradual, staged deployment methodology with health monitoring at each stage. A staged rollout would have reduced the blast radius of the July 14 change to a subset of locations.
+
+2. Legacy system deprecation: Accelerating migration away from hardcoded location list architecture toward systems with explicit dependency modeling, validation, and audit trails.
+
+3. Cross-service association audit: Reviewing all service topology configurations for unintended associations between production and pre-production services.
+
+LESSONS LEARNED
+
+This incident demonstrates a class of failure introduced by dormant configuration errors: bugs that cannot be detected until a specific triggering condition occurs. Standard monitoring and alerting is designed to detect active anomalies; dormant configuration errors require validation at the time of configuration change, not at the time of execution. The 38-day gap between error introduction and manifestation means that standard post-deployment monitoring provided no signal.
+
+The resilience of a system depends not only on its current state but on the validity of its configuration assumptions. A configuration that appears correct can contain hidden dependencies that become failure modes under specific conditions.

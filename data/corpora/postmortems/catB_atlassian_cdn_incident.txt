@@ -1,0 +1,89 @@
+CDN Configuration Regression Postmortem — Atlassian-Style Template (Public Register)
+Source: Synthesized from Atlassian engineering blog postmortem patterns (public register)
+
+INCIDENT TITLE: CDN Cache Invalidation Regression — Static Asset Serving Failure
+
+DATE: [anonymized]
+STATUS: Resolved
+SEVERITY: SEV-2
+DURATION: 47 minutes
+
+---
+
+SUMMARY
+
+A configuration change to CDN cache invalidation rules caused static assets (JavaScript bundles, CSS files) for the web application to return stale content from cache. Users loading the application after the change received a mix of new HTML and old JavaScript assets, producing runtime errors across multiple product areas. The incident was resolved by reverting the cache invalidation configuration.
+
+---
+
+TIMELINE
+
+14:33 UTC: Cache invalidation configuration deployed as part of routine CDN performance optimization
+14:33 UTC: Cache invalidation rules begin taking effect; new asset versions fail to propagate
+14:36 UTC: First error reports in customer support channels
+14:41 UTC: Error monitoring dashboard shows anomaly — JavaScript runtime errors elevated 40x above baseline
+14:44 UTC: On-call engineer investigates; observes cache-busting parameters not working
+14:51 UTC: Root cause identified: cache invalidation configuration regression
+14:55 UTC: Configuration revert initiated
+15:02 UTC: New assets begin propagating through CDN edge nodes
+15:20 UTC: Error rate returns to baseline; incident closed
+
+---
+
+ROOT CAUSE
+
+The cache invalidation optimization changed how the CDN evaluates cache-busting query parameters in asset URLs. The application uses content-addressed filenames (hashed filenames) for long-term caching but also includes a version query parameter as a fallback invalidation mechanism. The configuration change deprioritized query parameter invalidation in favor of header-based invalidation, assuming all assets would use header-based cache control.
+
+The assumption was incorrect: a subset of assets (third-party vendor scripts) used query parameter invalidation rather than header-based invalidation. These assets cached successfully under the old configuration and became stale under the new one.
+
+The coupling between the CDN configuration change and the vendor script integration was not visible in the change review because vendor integration documentation was maintained separately from CDN configuration documentation.
+
+ROOT CAUSE CHAIN
+
+1. CDN optimization changes cache invalidation priority (header > query parameter)
+2. Vendor scripts depend on query parameter invalidation
+3. Vendor scripts serve stale version from CDN cache
+4. Application HTML loads new code that depends on new vendor script APIs
+5. Mismatch between new HTML and stale vendor scripts produces JavaScript runtime errors
+6. Runtime errors appear as application failure from user perspective
+
+DETECTION
+
+The anomaly was first detected through customer support reports rather than monitoring systems. The JavaScript error monitoring alerting threshold was configured based on error rate rather than absolute count, and the absolute error count did not cross the threshold until 8 minutes after incident onset.
+
+The latency in detection represents a threshold configuration issue: the relative rate threshold (percentage) was insensitive to the absolute magnitude of the regression.
+
+IMPACT
+
+- JavaScript runtime errors elevated 40x above baseline
+- Users loading the application during the incident window received a broken experience
+- Approximately 15% of active sessions during the 47-minute window were affected
+- No data loss; no authentication issues; no backend systems affected
+- New user onboarding completion rate degraded during incident window (exact percentage under analysis)
+
+CONTRIBUTING FACTORS
+
+1. Documentation fragmentation: CDN configuration and vendor integration documentation maintained in separate systems with no explicit cross-reference
+2. Change review scope: The CDN optimization change review did not include a step to verify all asset invalidation mechanisms used in production
+3. Monitoring threshold configuration: Error rate threshold did not detect absolute-magnitude regressions quickly enough
+4. No staged rollout: CDN configuration changes were applied globally rather than gradually, maximizing blast radius
+
+CORRECTIVE ACTIONS
+
+1. Implement staged rollout for CDN configuration changes (10% → 50% → 100%), with automatic rollback on error rate anomaly detection
+2. Create and maintain an asset inventory documenting cache invalidation mechanism for each asset category
+3. Add absolute-magnitude error monitoring alongside relative-rate monitoring
+4. Add CDN configuration to pre-deployment checklist for frontend dependency changes
+5. Introduce cross-reference requirement between CDN configuration documentation and vendor integration documentation
+
+---
+
+FIVE WHYS ANALYSIS
+
+Why did users see errors? → Stale vendor scripts were returned from CDN cache
+Why were scripts stale? → Cache invalidation configuration change broke query-parameter-based invalidation
+Why was this not caught in testing? → Test environment does not use the production CDN configuration
+Why does the test environment differ? → CDN configuration is not version-controlled alongside application code
+Why is CDN configuration not version-controlled? → Technical debt: CDN was managed separately from application infrastructure
+
+The root cause chain terminates in an infrastructure management technical debt item that has been on the backlog for 14 months.

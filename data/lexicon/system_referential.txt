@@ -1,0 +1,25 @@
+degraded
+latency
+cascades
+fragile
+coupling
+observable
+reproduces
+incident
+regression
+bottleneck
+technical debt
+dependency
+threshold
+failure mode
+root cause
+anomaly
+instability
+error rate
+contention
+race condition
+reductionist
+resilience
+Theory of Constraints
+over-engineering
+emergent

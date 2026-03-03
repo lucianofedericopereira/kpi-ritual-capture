@@ -1,0 +1,113 @@
+Sprint Velocity Benchmark Report — Engineering Teams Q3/Q4
+Source: Synthetic — representative velocity benchmarking format (public register)
+
+SPRINT VELOCITY BENCHMARK ANALYSIS
+Reporting period: Q3 2024 + Q4 through Week 8
+Scope: All engineering squads (8 teams, 47 engineers)
+
+---
+
+EXECUTIVE SUMMARY
+
+Velocity is on track relative to Q3 planning benchmarks. The dashboard shows 6 of 8 teams meeting or exceeding their sprint velocity target. Per our tracking, organization-wide throughput increased 14.6% from Q2 to Q3, consistent with the hiring plan and onboarding ramp assumptions.
+
+Average velocity this sprint: 38 story points per team
+Q3 rolling average: 36.4 points per team per sprint
+Q2 baseline: 31.7 points per team per sprint
+Q4 target: 42 points per team per sprint (from annual plan)
+
+---
+
+TEAM-BY-TEAM VELOCITY SCORECARD
+
+Team | Sprint Avg (Q3) | Sprint 48 | Target | Status | Trend
+Platform Eng. | 51.2 pts | 53 pts | 48 pts | TARGET MET | ↑ IMPROVING
+Backend Svcs | 44.8 pts | 45 pts | 44 pts | TARGET MET | → STABLE
+Auth & Identity | 39.1 pts | 41 pts | 40 pts | ON TRACK | ↑ IMPROVING
+Data Pipeline | 29.4 pts | 28 pts | 35 pts | BELOW TARGET | ↓ DECLINING
+Mobile Apps | 37.2 pts | 39 pts | 38 pts | TARGET MET | → STABLE
+Infrastructure | 18.9 pts | 20 pts | 22 pts | BELOW TARGET | ↑ IMPROVING
+Security Eng. | 21.7 pts | 22 pts | 20 pts | TARGET MET | → STABLE
+Growth Eng. | 43.5 pts | 46 pts | 42 pts | TARGET MET | ↑ IMPROVING
+
+Per our KPIs, two teams are below their velocity targets. Both have submitted explanations aligned with known causes (Data Pipeline: data warehouse migration in progress; Infrastructure: security audit workload).
+
+---
+
+VELOCITY TREND ANALYSIS
+
+Organization-wide velocity trend (quarterly):
+Q1 2024: 29.1 pts/team/sprint
+Q2 2024: 31.7 pts/team/sprint (+8.9%)
+Q3 2024: 36.4 pts/team/sprint (+14.8%)
+Q4 target: 42.0 pts/team/sprint (+15.4%)
+
+The dashboard shows a consistent improvement trajectory. As per our OKRs, reaching the Q4 target requires the same relative improvement seen in Q3. The hiring plan adds 6 engineers in Q4; assuming standard 3-sprint onboarding ramp, approximately 3 additional points/sprint should be attributable to new hires by end of Q4.
+
+Burn rate analysis:
+Q3 sprint capacity utilization: 89% (points delivered vs. points committed)
+Q2 capacity utilization: 84%
+Target: 90% utilization (consistent with healthy sprint planning)
+
+The scorecard indicates we are approaching the capacity utilization target. As reported in sprint reviews, the improvement from 84% to 89% reflects better sprint scope discipline — teams are committing to what they can deliver and meeting those commitments more consistently.
+
+---
+
+VELOCITY LEADING INDICATORS
+
+Indicators tracked as leading predictors of next-sprint velocity:
+
+1. Story point estimate variance (actual vs. estimated)
+   Current: ±18% average (target: <15%)
+   Status: BELOW TARGET — estimates remain somewhat unreliable for backend services and data pipeline work
+
+2. Sprint carry-over rate (story points rolled to next sprint)
+   Current: 11% average carry-over
+   Target: <10% carry-over
+   Status: ON TRACK (was 18% in Q2)
+
+3. PR merge-to-deploy ratio (deployments per PR merged)
+   Current: 0.7 deployments per PR
+   Target: 0.9 (one deployment per PR or better)
+   Status: BELOW TARGET — batch deployments pulling ratio down
+
+4. Review cycle throughput (PRs reviewed per developer per sprint)
+   Current: 4.2 PRs reviewed per developer
+   Target: 5.0
+   Status: BELOW TARGET — code review latency KR item
+
+---
+
+VELOCITY AND VALUE DELIVERY
+
+A note on interpreting velocity: points delivered is a throughput measure, not a value-delivery measure. A sprint that delivers 50 points of technical debt remediation produces the same velocity metric as a sprint that delivers 50 points of customer-facing features.
+
+The dashboard shows velocity alongside delivery rate (percentage of sprint goal achieved) and OKR contribution (key results moved this sprint). These three together provide a more complete view than velocity alone.
+
+As the data shows, the correlation between sprint velocity and OKR score at quarter-end is 0.61 across our teams — meaningful but not decisive. Teams with high velocity and poor OKR alignment are doing the wrong work fast. The scorecard flags this condition when a team's velocity is GREEN but OKR contribution is below the expected trajectory.
+
+Current status: all 8 teams have at least one active OKR contribution in their sprint goals. Numbers show that sprint goals are more consistently aligned with OKRs in Q4 than in Q3 (team OKR coverage: 100% vs. 75% in Q3).
+
+---
+
+BENCHMARK vs. INDUSTRY
+
+Industry benchmark for velocity (normalized, teams of similar size):
+- 40th percentile: 28-32 pts/sprint
+- 60th percentile: 35-42 pts/sprint
+- 80th percentile: 45-55 pts/sprint
+
+Our current average (38 pts) places us approximately at the 55th percentile, consistent with our DVI benchmark ranking (62nd percentile). We are a mid-market performer on velocity; the Q4 target of 42 pts would move us to approximately the 62nd percentile.
+
+Our metrics indicate that quality metrics (change failure rate, coverage) are stronger relative to peers than throughput metrics (velocity, deployment frequency). This is consistent with a deliberate prioritization of stability, and aligns with the stated strategic objective of reliability-first growth.
+
+---
+
+Q4 VELOCITY TARGETS
+
+Target: 42 pts/team/sprint by end of Q4
+Primary lever: CI/CD pipeline build time reduction (estimated +2-3 pts/sprint per team)
+Secondary lever: onboarding ramp for 6 new hires (estimated +3 pts total by Week 12)
+Risk: Data Pipeline migration may continue to suppress that team's velocity through Week 8
+
+Per our indicators, reaching the 42-point target is achievable on current trajectory. A risk-adjusted estimate: 40 pts if CI/CD refactor takes longer than planned, 44 pts if both levers execute on schedule.

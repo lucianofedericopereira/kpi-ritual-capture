@@ -1,0 +1,123 @@
+Engineering OKR Template — Q4 Planning
+Source: Synthetic — representative Notion/Asana-style OKR template (public register)
+
+ENGINEERING ORG Q4 OKRs
+Status: PLANNING
+OKR cycle: Q4 2024 (October 1 — December 31)
+Dashboard: [link to OKR tracker]
+
+---
+
+HOW TO USE THIS TEMPLATE
+
+Each objective has 3-5 key results. Score each key result 0.0–1.0 at quarter end.
+Target score: 0.7 (ambitious but achievable; 1.0 means you aimed too low)
+Update scores weekly in the dashboard. Status shown in QBR and sprint reviews.
+
+---
+
+COMPANY OBJECTIVE 1
+"Ship faster without breaking things"
+Owner: VP Engineering | Cascade from: CEO
+
+ENGINEERING KRs:
+
+KR1.1 — Deployment frequency
+Target: 4 deployments/week (from current 2.8/week)
+Owner: Platform Team + All Teams
+Current score: 0.3 | Q4 target score: 0.7
+Dashboard metric: deploy_frequency_weekly (DORA)
+Update cadence: weekly
+
+KR1.2 — Lead time for changes
+Target: <24 hours (from current 26 hours)
+Owner: Platform Team (CI/CD pipeline)
+Current score: 0.72 | Q4 target score: 0.9
+Dashboard metric: lead_time_p50 (DORA)
+Note: within 8% of target; requires automated approval gate to close final gap
+
+KR1.3 — Test coverage threshold (platform-wide)
+Target: 90% (from current 87%)
+Owner: Engineering Leads (all teams)
+Current score: 0.65 | Q4 target score: 0.9
+Dashboard metric: coverage_threshold_pct
+Coverage threshold compliance is reported monthly; sprint reviews track team-level progress
+
+KR1.4 — CI build cycle time
+Target: 20 minutes (from current 32 minutes)
+Owner: Platform Team
+Current score: 0.5 | Q4 target score: 0.8
+Dashboard metric: ci_build_duration_p50
+Note: 10-point engineering initiative scoped for Q4; dependency on external CI provider SLA
+
+---
+
+COMPANY OBJECTIVE 2
+"Become a place where engineers can do their best work"
+Owner: VP Engineering + Head of People | Cascade from: CTO
+
+ENGINEERING KRs:
+
+KR2.1 — Developer satisfaction score
+Target: 7.5/10 (from current 7.2/10)
+Owner: Engineering Managers
+Current Q3 score: 7.2 | Target: 7.5
+As per our KPIs, satisfaction is tracked via quarterly survey; in-quarter leading indicator is interruption rate
+
+KR2.2 — Inner loop time percentage
+Target: 70% of developer time in direct coding work (from current 58%)
+Owner: Platform Team + Engineering Management
+Scoring: 0.7 score = 66%, 1.0 score = 70%+
+Dashboard metric: inner_loop_ratio (weekly survey + tooling data)
+This metric is the highest-priority improvement opportunity per the DVI benchmark analysis
+
+KR2.3 — On-call alert volume reduction
+Target: reduce SEV-3 alert volume by 40% (reducing on-call burden)
+Owner: SRE + Engineering Leads
+Current score: 0.55 (31% reduction achieved in Q3 vs 40% target)
+Q4 stretch: complete the remaining 9-point gap; requires runbook automation
+
+KR2.4 — Code review cycle time
+Target: <4 hours P50 (from current 6.2 hours)
+Owner: Engineering Leads
+Scoring: 0.7 score = 4.8h, 1.0 score = 4.0h or below
+As reported in the Q3 scorecard, code review latency is the highest-correlation factor with developer experience rating
+
+---
+
+COMPANY OBJECTIVE 3
+"Hit our reliability commitments to customers"
+Owner: VP Engineering + Head of SRE | Cascade from: CEO
+
+ENGINEERING KRs:
+
+KR3.1 — Change failure rate
+Target: maintain <5% (current: 3.8% — already Elite DORA band)
+Owner: All engineering teams
+Scoring: 0.9 (already achieved; Q4 target is maintenance and regression prevention)
+Dashboard: change_failure_rate (DORA); weekly report to leadership
+
+KR3.2 — Mean time to recovery
+Target: <30 minutes P50 (from current 52 minutes — stretch target for Q4)
+Owner: SRE
+Scoring: 0.7 score = 38 minutes, 1.0 score = 30 minutes or below
+Q3 status: 52 minutes; requires significant runbook automation to reach target
+Budget: 1 engineer-quarter allocated
+
+KR3.3 — SLA compliance rate
+Target: 99.9% uptime SLA met (current: 99.7% — below target)
+Owner: Infrastructure + SRE
+Dashboard: sla_compliance_monthly | Status: BELOW TARGET
+The scorecard indicates two service tiers are below the 99.9% SLA threshold; remediation plans submitted
+
+---
+
+SCORING SCHEDULE
+
+Week 4: First OKR check-in; preliminary scores in dashboard
+Sprint review: team OKR contribution statement for each sprint
+Week 8: Mid-quarter review with VP Engineering; trajectory assessment
+Week 13: Final scoring; QBR preparation
+QBR Day 1: OKR retrospective + Q1 2025 objective-setting session
+
+Per our OKRs, all scores are final at end of quarter and cannot be retroactively adjusted. The dashboard is the record of progress throughout the quarter; QBR scoring is derived from dashboard data, not estimated at quarter-end.

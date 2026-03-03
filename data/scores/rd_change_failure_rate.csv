@@ -1,0 +1,13 @@
+document,metric,period,category,system_referential_tokens,metric_referential_tokens,ritual_signal_tokens,rd_raw,r_normalized
+catB_atlassian_cdn_incident.txt,change_failure_rate,t1,B_system_reasoning,33,1,0,0.03030211205721039,0.029410899679421232
+catB_cloudflare_bgp_2022.txt,change_failure_rate,t1,B_system_reasoning,30,0,0,0.0,0.0
+catB_cloudflare_byoip_2026.txt,change_failure_rate,t1,B_system_reasoning,14,2,0,0.14284693950432112,0.12499218798825062
+catB_cloudflare_byzantine_2020.txt,change_failure_rate,t1,B_system_reasoning,39,3,0,0.07692110458706188,0.07142687078879073
+catB_cloudflare_dns_2025.txt,change_failure_rate,t1,B_system_reasoning,15,0,0,0.0,0.0
+catB_cloudflare_kv_2025.txt,change_failure_rate,t1,B_system_reasoning,27,2,0,0.07407133069145587,0.0689631392020964
+catB_cloudflare_pdx04_2023.txt,change_failure_rate,t1,B_system_reasoning,32,1,0,0.031249023468016626,0.03030211205721045
+catB_cloudflare_r2_2025.txt,change_failure_rate,t1,B_system_reasoning,27,0,0,0.0,0.0
+catB_github_jun2023.txt,change_failure_rate,t1,B_system_reasoning,28,0,0,0.0,0.0
+catB_github_sep2023.txt,change_failure_rate,t1,B_system_reasoning,26,0,0,0.0,0.0
+catB_pagerduty_db_incident.txt,change_failure_rate,t1,B_system_reasoning,35,0,0,0.0,0.0
+catB_stripe_api_incident.txt,change_failure_rate,t1,B_system_reasoning,58,3,0,0.05172324615092844,0.0491795216471862

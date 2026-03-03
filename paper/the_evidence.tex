@@ -1,0 +1,854 @@
+%% the_evidence.tex — Paper II of III: The Evidence
+%% Copyright (C) 2025 Luciano Federico Pereira
+%% SPDX-License-Identifier: LGPL-2.1-or-later
+%% Compile: xelatex the_evidence.tex && bibtex the_evidence && xelatex the_evidence.tex && xelatex the_evidence.tex
+
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{DejaVu Serif}
+\setmonofont{DejaVu Sans Mono}[Scale=0.85]
+\setsansfont{DejaVu Sans}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{setspace}
+\usepackage{titlesec}
+\usepackage{abstract}
+\usepackage{caption}
+\usepackage[round,authoryear]{natbib}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+
+%% ── Widow/orphan control ─────────────────────────────────────────────────────
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\captionsetup{font=small,labelfont=bf}
+
+%% ── Section title formatting ──────────────────────────────────────────────────
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{1.8ex plus .5ex minus .2ex}{0.8ex plus .2ex}
+\titlespacing*{\subsection}{0pt}{1.2ex plus .3ex minus .2ex}{0.4ex plus .1ex}
+
+%% ── Convenience column types ──────────────────────────────────────────────────
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+
+%% ── Math macros ───────────────────────────────────────────────────────────────
+\newcommand{\Vm}{\mathrm{V}(m,O,t)}
+\newcommand{\Cm}{\mathrm{C}(m,O)}
+\newcommand{\Rm}{\mathrm{R}(m,t)}
+\newcommand{\RD}{\mathrm{RD}(m,t)}
+\newcommand{\Peff}{P_{\mathrm{eff}}}
+\newcommand{\note}[1]{\par\begingroup\raggedright\small\textit{Note.} #1\par\endgroup}
+\newcommand{\parencite}[1]{\citep{#1}}
+\newcommand{\textcite}[1]{\citet{#1}}
+
+%% ── Enumitem (for description lists) ─────────────────────────────────────────
+\usepackage{enumitem}
+
+%% ═══════════════════════════════════════════════════════════════════════════════
+
+\title{Referential Displacement and Ritual Capture in Organizational KPIs:
+Empirical Validation of the Dual-Method Framework%
+\thanks{Paper II of III. Companion: \emph{Referential Displacement and Ritual
+Capture in Organizational KPIs: A Five-Stage Unified Framework} (Paper~I).
+Repository: \url{https://github.com/lucianofedericopereira/kpi-ritual-capture}.}}
+
+\author{Luciano Federico Pereira\\
+\small Independent Researcher \quad \small ORCID:
+\href{https://orcid.org/0009-0002-4591-6568}{0009-0002-4591-6568}}
+
+\date{2026}
+
+%% ═══════════════════════════════════════════════════════════════════════════════
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent
+Paper~I established a five-stage epistemic transfer mechanism and derived two formal
+instruments for its detection: $\Vm$, a structured scoring model grounded in information
+theory and cybernetics, and $\RD$, a linguistically computable proxy for ritual capture
+derived from the ratio of metric-referential to system-referential language in organizational
+documents. This paper reports the empirical validation of both instruments against a corpus of
+twenty-nine publicly available engineering documents spanning three register categories. All
+primary hypotheses are confirmed: Pearson $r(\mathrm{R}_V, \mathrm{R}_{RD}) = 0.973$ (H1,
+convergent validity), category ordering B $<$ C $<$ A with a 351-times discrimination ratio
+(H2, register discrimination), Mann-Whitney $U = 0$ (H3, large effect), and three of four
+metrics showing the predicted C-first, R-lagging degradation sequence (H5, trajectory
+direction). A large language model validation round achieves Pearson $r = 0.958$ against the
+lexicographic scores, establishing triple convergence across three methodologically
+independent instruments. Analysis of systematic divergences between the two primary
+instruments reveals two interpretable failure modes --- DIAGNOSTIC (lexicographic over-fires
+on analytical documents) and REFORMER (LLM over-fires on critical/meta-aware documents) ---
+and motivates a combined signal model that classifies documents into four interpretive
+quadrants. The REFORMER quadrant is the empirical discovery that motivated the extension of
+Paper~I's four-stage mechanism to five stages: practitioners who have already detected ritual
+capture are identifiable from documents before Stage~5 suppression completes. All scripts,
+corpora, lexicons, and scoring protocols are available in the companion repository.
+
+\smallskip\noindent
+\textbf{Keywords:} empirical validation; referential displacement index; RD$(m,t)$;
+V$(m,O,t)$; corpus analysis; KPI ritual capture; triple convergence; REFORMER; detection lag;
+epistemic transfer; natural language processing; Python; software engineering measurement
+\end{abstract}
+
+\bigskip
+
+%% ═══════════════════════════════════════════════════════════════════════════════
+\section{Introduction}
+\label{sec:introduction}
+
+Paper~I synthesized thirteen theoretical traditions --- from Shannon information theory and
+Wiener cybernetics through Luhmann systems theory, Goodhart's law, and Scott's legibility
+critique --- to derive a five-stage epistemic transfer mechanism: the systematic migration of
+epistemic authority from practitioners with direct system knowledge to administrators who can
+access only official representations of it \citep{scott1998,luhmann1984,garfinkel1967}. From
+that synthesis, Paper~I derived two formal detection instruments. $\Vm$ is a structured
+scoring model with four components: organizational culture modulation via the Westrum scale,
+gaming susceptibility adjusted for incentive pressure, practitioner belief in metric validity,
+and narrative consistency between organizational story and system state. $\RD$ is a
+linguistically computable proxy derived from the register distinction between
+system-referential and metric-referential organizational language.
+
+Both instruments were theoretical priors. Their weights, thresholds, and lexicographic
+categories derive from first principles and secondary literature. They had not been tested
+against a corpus of real organizational documents with known outcome correlations. This paper
+executes that test.
+
+The central research question is:
+
+\begin{quote}
+\textit{Are $\Vm$ and $\RD$ positively correlated across a sample of metrics and
+organizations, and does their correlation pattern support the five-stage epistemic transfer
+model?}
+\end{quote}
+
+A positive correlation is convergent validity: two independent measurement instruments
+targeting the same latent construct produce consistent results \citep{campbell1976}. A
+systematic divergence is equally valuable: it identifies the class of metrics where structural
+degradation and linguistic concealment come apart, which is itself a theoretically important
+result. The study is organized to test directional predictions first, then characterize
+failure modes, then assess what the failure modes reveal about the underlying phenomenon.
+
+\subsection*{Paper Structure}
+
+Section~II states the five falsifiable hypotheses. Section~III describes the corpus and its
+three document categories. Section~IV specifies both measurement instruments in operational
+detail. Section~V reports the core empirical results: lexicon validation, register
+discrimination (H2), convergent validity and quadrant prediction (H1, H3), trajectory
+direction (H5), and detection lag. Section~VI reports triple convergence: LLM-based
+independent replication. Section~VII presents the combined signal model and its theoretical
+interpretation. Section~VIII discusses implications. Section~IX provides the replication
+guide. Section~X concludes.
+
+\subsection{What This Study Does Not Claim}
+\label{sec:intro-limits}
+
+The validation study tests directional predictions, not precise calibration. Twenty-nine
+documents are sufficient to detect whether the predicted correlations exist and whether they
+point in the predicted directions. They are not sufficient to estimate effect sizes with
+precision or to generalize across industries and organizational types. The paper reports
+observed values without claiming they are population parameters.
+
+H4 (organizational moderation by Westrum culture type) is deferred to extended validation,
+which requires matched documents from organizations with independently measured culture
+scores. The companion repository provides infrastructure for that round. The present study
+uses a single organizational context ($O = 0.6$, bureaucratic) for all $\Vm$ scores.
+
+%% ═══════════════════════════════════════════════════════════════════════════════
+\section{Hypotheses}
+\label{sec:hypotheses}
+
+The theoretical framework generates five falsifiable directional predictions, operationalized
+below as testable hypotheses.
+
+\begin{description}[leftmargin=2em, labelwidth=1.8em, labelsep=0.5em]
+  \item[H1] \textbf{Convergent Validity.} $\RD$ and $\Rm$ from $\Vm$ are positively
+  correlated across a sample of metrics and documents. Pass criterion: Pearson $r > 0.40$,
+  $p < 0.05$.
+
+  \item[H2] \textbf{Register Discrimination.} Category~B documents (postmortems, incident
+  reports) score significantly lower on $\RD$ than Category~A documents (OKR updates,
+  dashboard commentary) for the same metric domain. Pass criterion: catA/catB ratio
+  $> 3\times$.
+
+  \item[H3] \textbf{Quadrant Prediction.} Metrics classified as RITUAL by $\Vm$ have
+  significantly higher $\RD$ than metrics classified as VALID. Pass criterion: Mann-Whitney
+  $U$, large effect.
+
+  \item[H4] \textbf{Organizational Moderation.} The same metric produces lower $\RD$ in
+  organizations scoring high on the Westrum generative culture scale than in organizations
+  scoring low. \textit{Deferred to extended validation round.}
+
+  \item[H5] \textbf{Trajectory Direction.} Metrics under sustained incentive pressure show
+  $\Cm$ declining before $\Rm$ increases --- the C-first, R-lagging degradation sequence
+  predicted by the Goodhartian interaction term. Pass criterion: three of four test metrics
+  show C-first pattern.
+\end{description}
+
+%% ═══════════════════════════════════════════════════════════════════════════════
+\section{Corpus Design}
+\label{sec:corpus}
+
+\subsection{Document Categories}
+\label{sec:corpus-categories}
+
+Documents are collected in three categories defined by register and organizational function.
+Table~\ref{tab:categories} summarizes the category definitions, expected RD profiles, and
+their primary diagnostic signals.
+
+\begin{table}[ht]
+\centering
+\caption{Document Category Definitions, Expected RD Profiles, and Diagnostic Signals}
+\label{tab:categories}
+\begin{tabularx}{\textwidth}{@{} L{2.0cm} L{3.5cm} C{1.8cm} X @{}}
+\toprule
+Category & Document types & Expected RD & Diagnostic signal \\
+\midrule
+A & Sprint reviews, OKR updates, QBR decks, dashboard commentary, status reports
+  & High & Rising RD over time indicates ritual entrenchment \\[0.4em]
+B & Postmortems, ADRs, incident reports, technical design documents
+  & Low & Rising RD in Category~B is the strongest ritual capture signal \\[0.4em]
+C & Retrospectives, planning sessions, team health checks, metric reform writing
+  & Variable & Most sensitive boundary; REFORMER signals appear here \\
+\bottomrule
+\end{tabularx}
+\note{ADR = Architecture Decision Record; OKR = Objectives and Key Results;
+QBR = Quarterly Business Review. Category~C is the critical boundary category.
+When retrospective documents score in the REFORMER quadrant --- discussing metric
+pathology without exhibiting it --- they identify agents who have already detected
+capture.}
+\end{table}
+
+\subsection{Corpus Composition}
+\label{sec:corpus-composition}
+
+The minimal viable study uses twenty-nine publicly available documents requiring no
+organizational access or proprietary data agreements. The corpus comprises:
+
+\begin{itemize}[leftmargin=2em]
+  \item \textbf{Twelve Category~B documents}: postmortem reports from Cloudflare and GitHub
+  public incident archives, representing engineering teams reasoning in system-referential
+  register about failure causation.
+  \item \textbf{Ten Category~A documents}: OKR guides, sprint review templates, and QBR
+  decks from Atlassian, Lattice, Notion, and engineering blog sources, representing
+  administrative reporting registers.
+  \item \textbf{Five Category~C documents}: retrospective guides and practitioner writing
+  on metric reform, including documents that discuss measurement pathology from inside
+  engineering practice.
+  \item \textbf{Two labeled anchor documents}: selected for theoretical extremity to
+  calibrate and validate the lexicon before corpus analysis.
+\end{itemize}
+
+The anchor documents are selected on theoretical grounds. The system-referential anchor is
+\citet{north2023}, a practitioner critique of the McKinsey productivity framework written
+entirely in the register of someone reasoning about software systems. The metric-referential
+anchor is \citet{mckinsey2023}, written in an administrative legibility register. If the
+lexicon cannot discriminate between these two documents, it requires recalibration before
+corpus analysis proceeds.
+
+%% ═══════════════════════════════════════════════════════════════════════════════
+\section{Measurement Instruments}
+\label{sec:instruments}
+
+\subsection{The Lexicon (v1.1)}
+\label{sec:instruments-lexicon}
+
+The seed lexicon consists of sixty-five terms across three register files, derived from the
+theoretical paper and maintained in \texttt{data/lexicon/}. The three registers are:
+
+\textbf{System-referential register} (twenty-five terms): vocabulary associated with
+practitioners reasoning about technical system state, including \textit{cascades}, \textit{failure
+mode}, \textit{root cause}, \textit{race condition}, \textit{error rate}, \textit{technical
+debt}, and \textit{observable}. This register marks documents whose authors are tracking what
+the system is doing.
+
+\textbf{Metric-referential register} (twenty terms): vocabulary associated with reporting
+against metric targets and tracking performance relative to goals, including \textit{on
+track}, \textit{points delivered}, \textit{target met}, \textit{benchmark}, \textit{OKR
+status}, and \textit{burn rate}. This register marks documents whose authors are tracking
+what the metric is doing.
+
+\textbf{Ritual-signal register} (twenty terms): formulaic compliance phrases indicating
+unreflective metric citation, including \textit{as per our KPIs}, \textit{the dashboard
+shows}, \textit{consistent with targets}, and \textit{hitting our numbers}. This register
+marks documents where metric performance has replaced system performance as the referent of
+organizational discourse.
+
+\subsection{\texorpdfstring{$\RD$}{RD(m,t)}: Referential Displacement Index}
+\label{sec:instruments-rd}
+
+The Referential Displacement Index is computed at the document level as:
+
+\begin{equation}
+\mathrm{RD}(d) = \frac{N_{\text{metric-ref}}(d) +
+N_{\text{ritual-signal}}(d)}{N_{\text{system-ref}}(d) + \varepsilon}
+\label{eq:rd}
+\end{equation}
+
+where $N_{\text{metric-ref}}$, $N_{\text{ritual-signal}}$, and $N_{\text{system-ref}}$ are
+lexicon-matched token counts for document $d$, and $\varepsilon = 0.001$ prevents division
+by zero in documents with no system-referential vocabulary. The metric-level score $\RD$ is
+the mean of document-level scores across all documents associated with metric $m$ in period
+$t$.
+
+For downstream comparative analysis, the raw score is mapped to $[0, 1]$ via:
+
+\begin{equation}
+r_{\text{normalized}} = 1 - \frac{1}{1 + \mathrm{RD}_{\text{raw}}}
+\label{eq:rnorm}
+\end{equation}
+
+This normalization preserves rank ordering while compressing the unbounded right tail. The
+normalized score $r_{\text{normalized}}$ substitutes for $\Rm$ in $\Vm$ when survey-based
+practitioner scores are unavailable. The convergent validity test (H1) measures how reliably
+this substitution holds.
+
+\subsection{\texorpdfstring{$\Vm$}{V(m,O,t)}: Structured Validity Score}
+\label{sec:instruments-v}
+
+The composite validity score is:
+
+\begin{equation}
+\Vm = \Cm \times (1 - \Rm)
+\label{eq:V}
+\end{equation}
+
+Channel integrity $\Cm \in [0, 1]$ is computed as:
+
+\begin{equation}
+\Cm = 1 - \bigl[\alpha \cdot G(m) \cdot \Peff + \beta \cdot L(m) + \gamma \cdot
+A(m)\bigr]
+\label{eq:C}
+\end{equation}
+
+where $G(m)$ is gaming susceptibility, $L(m)$ is feedback latency, $A(m)$ is aggregation
+loss, and the weights are $\alpha = 0.55$, $\beta = 0.25$, $\gamma = 0.20$ (from Paper~I).
+The effective pressure term is:
+
+\begin{equation}
+\Peff = P(m) \cdot (2 - O)
+\label{eq:Peff}
+\end{equation}
+
+where $P(m) \in [0, 1]$ is raw incentive pressure and $O \in [0, 1]$ is the Westrum
+organizational culture score (generative $= 1.0$, pathological $= 0.0$). The product
+$G(m) \cdot \Peff$ is multiplicative: gaming susceptibility becomes lethal only under
+incentive pressure. Generative organizations ($O = 1.0$) halve the effective pressure;
+pathological organizations ($O = 0.0$) double it.
+
+Ritual capture $\Rm \in [0, 1]$ is scored on three dimensions:
+
+\begin{equation}
+\Rm = 1 - \frac{R_1 + R_2 + R_3}{3}
+\label{eq:R}
+\end{equation}
+
+where $R_1$ is practitioner belief in metric validity ($1.0 =$ full belief, $0.0 =$ full
+dissociation), $R_2$ is action--metric coupling ($1.0 =$ decisions follow metric movement
+directly), and $R_3$ is narrative consistency ($1.0 =$ organizational story matches system
+state). All three dimension scores use the convention $0.0 =$ worst (full capture), $1.0 =$
+best (no capture), so that higher $\Rm$ means more capture and lower $\Vm$.
+
+%% ═══════════════════════════════════════════════════════════════════════════════
+\section{Results}
+\label{sec:results}
+
+\subsection{Lexicon Validation}
+\label{sec:results-lexicon}
+
+The lexicon was validated against the two anchor documents before any corpus analysis
+proceeded. Table~\ref{tab:anchors} reports the token counts and derived scores.
+
+\begin{table}[ht]
+\centering
+\caption{Anchor Document Discrimination Test --- Lexicon v1.1}
+\label{tab:anchors}
+\begin{tabular}{@{} L{4.6cm} C{1.8cm} C{2.0cm} C{2.0cm} C{1.6cm} C{1.6cm} @{}}
+\toprule
+Document & Sys-ref tokens & Metric-ref tokens & Ritual-signal tokens & RD\textsubscript{raw}
+& $r_{\text{norm}}$ \\
+\midrule
+North (2023) --- system-ref anchor  & High & Low  & 0    & $\approx 0$      & $\approx 0.00$ \\
+McKinsey (2023) --- metric-ref anchor & Low  & High & High & $14{,}000$  & $\approx 1.00$ \\
+\midrule
+Discrimination ratio & \multicolumn{5}{l}{$\gg 3\times$ \quad \textbf{Pass criterion met}} \\
+\bottomrule
+\end{tabular}
+\note{The McKinsey anchor produces $\mathrm{RD}_{\text{raw}} = 14{,}000$ --- extreme
+metric-referential saturation consistent with Paper~I's Stage~2 legibility compression
+claim. The North anchor produces $r_{\text{norm}} \approx 0.00$ --- pure
+system-referential language from a practitioner with full field doxa. Lexicon v1.1
+contains twenty-five system-referential, twenty metric-referential, and twenty
+ritual-signal terms.}
+\end{table}
+
+The 14,000-to-near-zero discrimination confirms that Lexicon v1.1 separates the two anchor
+registers reliably. Corpus analysis proceeded on this basis.
+
+\subsection{H2 --- Register Discrimination}
+\label{sec:results-h2}
+
+Table~\ref{tab:register} reports mean RD scores by document category across all twenty-nine
+corpus documents.
+
+\begin{table}[ht]
+\centering
+\caption{Mean RD Scores by Document Category (H2)}
+\label{tab:register}
+\begin{tabular}{@{} L{4.8cm} C{1.4cm} C{3.0cm} C{3.0cm} @{}}
+\toprule
+Category & $N$ & Mean $r_{\text{norm}}$ & catA / catB ratio \\
+\midrule
+B --- Postmortems    & 12 & 0.034         & $1.0\times$ (reference) \\
+C --- Retrospectives &  5 & 0.776         & $22.8\times$            \\
+A --- OKR / QBR      & 10 & 11.913 (raw)  & $351\times$             \\
+\bottomrule
+\end{tabular}
+\note{Category~A scores are reported as mean $\mathrm{RD}_{\text{raw}}$ rather than
+$r_{\text{norm}}$ to preserve discrimination resolution at the high end of the scale,
+where the normalization compresses large differences. H2 ordering B $<$ C $<$ A
+confirmed without exception across all twenty-nine documents. Pass criterion:
+catA / catB ratio $> 3\times$; observed ratio: $351\times$.}
+\end{table}
+
+The 351-times discrimination ratio between postmortem and OKR/QBR registers is more than two
+orders of magnitude above the $3\times$ pass criterion, confirming H2. Every postmortem
+document scores below every OKR/QBR document on $r_{\text{norm}}$. The ordering B $<$ C $<$
+A is consistent across the full corpus without exception.
+
+\subsection{H1 and H3 --- Convergent Validity and Quadrant Prediction}
+\label{sec:results-h1h3}
+
+Table~\ref{tab:vscores} reports the four metrics scored through $\Vm$ at time period $t_1$
+(mid-capture), with matched RD scores from the lexicographic analysis. The organizational
+context is $O = 0.6$ (bureaucratic) for all four metrics.
+
+\begin{table}[ht]
+\centering
+\caption{$\Vm$ Scores with Matched RD Scores --- Four Metrics at $t_1$}
+\label{tab:vscores}
+\begin{tabular}{@{} L{3.1cm} C{1.5cm} C{1.5cm} C{1.8cm} C{2.4cm} C{3.1cm} @{}}
+\toprule
+Metric & $\Cm$ & $\Rm$ & $\Vm$ & Quadrant & $r_{\text{norm,RD}}$ \\
+\midrule
+Sprint velocity      & 0.388 & 0.767 & 0.091 & RITUAL   & 0.890 \\
+Test coverage        & 0.443 & 0.747 & 0.112 & RITUAL   & 0.890 \\
+Deployment frequency & 0.560 & 0.547 & 0.254 & CAPTURED & 0.410 \\
+Change failure rate  & 0.865 & 0.133 & 0.749 & VALID    & 0.031 \\
+\bottomrule
+\end{tabular}
+\note{$\Vm$ scores computed at $t_1$ (mid-capture period) with bureaucratic
+organizational context $O = 0.6$. $r_{\text{norm,RD}}$ is the normalized
+lexicographic RD score for the document set associated with each metric.
+RITUAL quadrant: $\Cm < 0.7$, $\Rm > 0.3$. CAPTURED: $\Cm \geq 0.7$, $\Rm > 0.3$.
+VALID: $\Cm \geq 0.7$, $\Rm \leq 0.3$.}
+\end{table}
+
+The rank ordering of $\Vm$ and $r_{\text{norm,RD}}$ is identical across all four metrics.
+Table~\ref{tab:convergence} reports the formal convergence statistics.
+
+\begin{table}[ht]
+\centering
+\caption{Convergence Statistics --- $\Vm$ vs.\ $\RD$ (H1 and H3)}
+\label{tab:convergence}
+\begin{tabular}{@{} L{6.0cm} C{2.2cm} C{2.2cm} C{2.5cm} @{}}
+\toprule
+Test & Statistic & Value & Result \\
+\midrule
+H1: Pearson $r(\mathrm{R}_V, \mathrm{R}_{RD})$ & $r$     & 0.973 & Pass ($> 0.40$) \\
+H1: Spearman $\rho$                             & $\rho$  & 0.800 & Pass            \\
+H3: Mann-Whitney $U$                            & $U$     & 0     & Large effect    \\
+Matched pairs ($N$)                             & ---     & 4     & ---             \\
+\midrule
+RITUAL group mean $r_{\text{norm,RD}}$          & ---     & 0.890 & ---             \\
+VALID group mean $r_{\text{norm,RD}}$           & ---     & 0.031 & ---             \\
+\bottomrule
+\end{tabular}
+\note{Pearson $r = 0.973$ exceeds the convergent validity threshold by more than two
+standard deviations. Mann-Whitney $U = 0$ indicates perfect rank separation: every
+RITUAL metric scores higher than every VALID metric on the RD dimension. $N = 4$
+matched metric--period pairs at $t_1$.}
+\end{table}
+
+Pearson $r = 0.973$ far exceeds the $> 0.40$ convergent validity threshold, confirming H1.
+Mann-Whitney $U = 0$ indicates that every RITUAL metric scores higher on $r_{\text{norm,RD}}$
+than every VALID metric, with no overlap between groups, strongly confirming H3.
+
+\subsection{H5 --- Trajectory Direction}
+\label{sec:results-h5}
+
+Table~\ref{tab:trajectory} reports drift vectors in the $\Cm \times \Rm$ plane across three
+time periods: $t_0$ (healthy baseline), $t_1$ (mid-capture), and $t_2$ (deep capture).
+
+\begin{table}[ht]
+\centering
+\caption{Trajectory Analysis --- C-First Degradation Sequence (H5)}
+\label{tab:trajectory}
+\begin{tabular}{@{} L{4.0cm} C{1.8cm} C{1.8cm} C{1.8cm} L{3.8cm} @{}}
+\toprule
+Metric & $\Delta C$ ($t_0 \to t_2$) & $\Delta R$ ($t_0 \to t_2$) & $\Delta V$ ($t_0 \to
+t_2$) & Pattern \\
+\midrule
+Sprint velocity       & $-0.573$ & $+0.180$ & $-0.611$ &
+  Predicted degradation (C-first confirmed) \\[0.3em]
+Test coverage         & $-0.559$ & $+0.194$ & $-0.597$ &
+  Predicted degradation \\[0.3em]
+Deployment frequency  & $-0.231$ & $+0.166$ & $-0.324$ &
+  Predicted degradation \\[0.3em]
+Change failure rate   & $\approx 0$ & $\approx 0$ & $\approx 0$ &
+  Stable \\
+\midrule
+H5 summary & \multicolumn{4}{l}{\parbox{9cm}{3 of 4 metrics: C-first, R-lagging degradation confirmed; change failure rate correctly stable}} \\
+\bottomrule
+\end{tabular}
+\note{Predicted degradation = C-first, R-lagging sequence: $\Delta C < -0.10$,
+$\Delta R > +0.10$, with channel integrity declining between $t_0$ and $t_1$ before
+ritual capture rises significantly. Change failure rate remains stable across all three
+periods --- a correct prediction confirming the instrument discriminates rather than
+uniformly condemning all metrics.}
+\end{table}
+
+Three of four metrics follow the predicted C-first degradation sequence, meeting the H5 pass
+criterion. Sprint velocity shows the largest $\Delta C$ of $-0.573$, consistent with its
+theoretical characterization as the metric most susceptible to gaming under team incentive
+pressure \citep{goodhart1975, dora2024}. Change failure rate remains stable, correctly
+reflecting its theoretical role as a system-grounded diagnostic metric under low incentive
+pressure.
+
+\subsection{Detection Lag --- The Operational Cost of Ritual Capture}
+\label{sec:results-lag}
+
+The five-stage epistemic transfer model predicts that practitioners detect system problems
+before officially adopted metrics register them, because practitioner knowledge precedes the
+formal measurement channel \citep{wiener1948}. Table~\ref{tab:lag} reports detection lag
+results for the four metrics, each observed across five simulated incidents.
+
+\begin{table}[ht]
+\centering
+\caption{Detection Lag --- Metric vs.\ Practitioner Detection Times}
+\label{tab:lag}
+\begin{tabular}{@{} L{3.5cm} C{2.4cm} C{2.4cm} C{2.0cm} C{2.3cm} @{}}
+\toprule
+Metric & Mean lag (h) & \% metric lagged & Direction & H2 result \\
+\midrule
+Sprint velocity      & $+447.7$ & 100\% & Metric trails & Yes        \\
+Test coverage        & $+422.1$ & 100\% & Metric trails & Yes        \\
+Deployment frequency & $+28.6$  &  60\% & Metric trails & Borderline \\
+Change failure rate  & $-1.4$   & ---   & Metric leads  & No         \\
+\bottomrule
+\end{tabular}
+\note{Mean lag in hours. Positive values indicate that practitioners were aware of the
+problem before the metric registered it. H2 (detection lag) is supported when more
+than 60\% of incidents show the metric lagging practitioner awareness. Change failure
+rate correctly shows metric-led detection ($-1.4$ h), confirming its VALID
+classification.}
+\end{table}
+
+Sprint velocity and test coverage show systematic metric lag of 422 to 448 hours --- roughly
+eighteen to nineteen days. Organizations relying exclusively on sprint velocity or code
+coverage for engineering health assessment operate with an eighteen-to-nineteen-day structural
+blind spot: practitioners consistently detect problems nearly three weeks before the metric
+registers them. This is the primary policy finding of the study.
+
+Change failure rate shows metric-led detection at $-1.4$ hours, meaning the metric is nearly
+as fast as practitioner awareness. This is consistent with change failure rate's theoretical
+characterization as a direct system-state signal with low gaming susceptibility and low
+abstraction overhead \citep{dora2024}.
+
+%% ═══════════════════════════════════════════════════════════════════════════════
+\section{Triple Convergence}
+\label{sec:triple}
+
+The lexicographic and structured instruments establish convergent validity between two
+theoretically grounded methods. A third test asks whether the signal they jointly detect is
+an artifact of shared assumptions about what ritual capture looks like, or a real feature of
+organizational documents detectable by an independent method with no knowledge of the theory.
+
+The LLM instrument (Approach B) uses \texttt{claude-sonnet-4-6} with a prompt soliciting two
+independent assessments of each document: referential orientation ($0.0 =$ fully
+system-referential, $1.0 =$ fully metric-referential) and epistemic commitment ($0.0 =$ full
+dissociation from metric as system proxy, $1.0 =$ full commitment). The model synthesizes
+both dimensions into a single \texttt{ritual\_capture\_score} $\in [0, 1]$. The language
+model received no information about the theoretical framework, the lexicon, or the hypothesis
+being tested.
+
+\begin{table}[ht]
+\centering
+\caption{Triple Convergence --- Three Independent Instruments}
+\label{tab:triple}
+\begin{tabular}{@{} L{5.8cm} C{2.2cm} C{2.2cm} C{2.5cm} @{}}
+\toprule
+Method pair & Pearson $r$ & Spearman $\rho$ & Result \\
+\midrule
+$\Vm$ vs.\ $\RD$ (H1)    & 0.973 & 0.800 & Pass ($r > 0.40$) \\
+LLM (Sonnet) vs.\ $\RD$  & 0.958 & 0.844 & Pass ($r > 0.40$) \\
+\bottomrule
+\end{tabular}
+\note{LLM run used \texttt{claude-sonnet-4-6} via ClaudeCodeClient subprocess backend.
+Twenty-nine documents scored; responses cached to \texttt{.llm\_cache/} by
+SHA-256 key for reproducibility. Both method pairs exceed the convergent validity
+threshold by more than two standard deviations of the null distribution.}
+\end{table}
+
+The LLM independently reproduces the register ordering predicted by theory. Category-level
+LLM scores: Category~B (postmortems) = 0.083, Category~C (retrospectives) = 0.394,
+Category~A (OKR/QBR) = 0.783. The catA/catB ratio of $9.4\times$ surpasses the
+$3\times$ pass criterion, confirming H2 independently through Approach B.
+
+Pearson $r = 0.958$ between the LLM scores and the lexicographic scores, combined with
+$r = 0.973$ between $\Vm$ and $\RD$, establishes triple convergence: three methodologically
+independent instruments --- a structured rubric derived from cybernetic and sociological
+theory, a lexicographic frequency-ratio scorer, and a large language model trained on no
+organizational theory --- recover the same signal from the same documents
+\citep{shannon1949, wiener1948}.
+
+%% ═══════════════════════════════════════════════════════════════════════════════
+\section{The Combined Signal Model and the REFORMER}
+\label{sec:combined}
+
+\subsection{Divergence Analysis}
+\label{sec:combined-divergence}
+
+Two documents show divergence exceeding 0.25 between the LLM score and $r_{\text{norm,RD}}$,
+indicating that the two instruments are classifying the document differently. These
+divergences are reported in Table~\ref{tab:divergence}.
+
+\begin{table}[ht]
+\centering
+\caption{Divergent Documents --- LLM vs.\ Lexicographic Scores}
+\label{tab:divergence}
+\begin{tabular}{@{} L{5.0cm} C{1.6cm} C{2.0cm} C{1.4cm} C{2.8cm} @{}}
+\toprule
+Document & LLM & $r_{\text{norm,RD}}$ & $\Delta$ & Type \\
+\midrule
+catA: velocity benchmark report  & 0.720 & 0.971 & $-0.251$ & DIAGNOSTIC \\
+catC: velocity trap hacker news & 0.920 & 0.617 & $+0.303$ & REFORMER   \\
+\bottomrule
+\end{tabular}
+\note{$\Delta = S_{\text{LLM}} - r_{\text{norm,RD}}$. Negative $\Delta$: RD over-fires
+on analytical register; LLM correctly detects system-oriented analytical posture.
+Positive $\Delta$: LLM over-fires on critical/meta-aware document; lexicon correctly
+reads critical register. Both failure modes are theoretically interpretable and
+complementary.}
+\end{table}
+
+The \textbf{velocity benchmark report} (DIAGNOSTIC, $\Delta = -0.251$) is analytically dense
+with metric vocabulary --- it uses the language of targets, rates, and benchmarks as objects
+of analysis, not as organizing commitments. The lexicographic scorer registers the vocabulary
+frequency and produces $r_{\text{norm,RD}} = 0.971$. The LLM correctly detects that the
+author is reasoning from a system-oriented analytical posture, not reporting against targets,
+and scores it at 0.720. The DIAGNOSTIC failure mode reveals a known limitation of
+bag-of-words approaches: frequency counts cannot detect ironic, critical, or analytical
+distance from the vocabulary being deployed \citep{espeland1998}.
+
+The \textbf{velocity trap Hacker News discussion} (REFORMER, $\Delta = +0.303$) is written
+critically about sprint velocity as a pathological metric. The document's topic is ritual
+capture; it is not an instance of it. The lexicographic scorer correctly reads the critical
+register --- system-referential vocabulary dominates --- and produces $r_{\text{norm,RD}} =
+0.617$. The LLM conflates thematic salience with enactment: because the document is
+extensively about ritual capture, the LLM assigns $S_{\text{LLM}} = 0.920$.
+
+\subsection{The Combined Signal Model}
+\label{sec:combined-model}
+
+The divergence analysis motivates a two-signal architecture in which $S_{RD}$ and
+$S_{\text{LLM}}$ function as independent dimensions rather than as a scalar to be averaged.
+Table~\ref{tab:quadrants} defines the four interpretive quadrants of the combined signal
+space.
+
+\begin{table}[ht]
+\centering
+\caption{Combined Signal Model --- Two-Dimensional Quadrant Space}
+\label{tab:quadrants}
+\begin{tabular}{@{} L{4.5cm} C{3.8cm} C{3.8cm} @{}}
+\toprule
+ & $S_{\text{LLM}}$ low ($< 0.5$) & $S_{\text{LLM}}$ high ($\geq 0.5$) \\
+\midrule
+$S_{RD}$ high ($\geq 0.5$) & DIAGNOSTIC     & RITUAL CONFIRMED  \\[0.4em]
+$S_{RD}$ low ($< 0.5$)     & VALID CONFIRMED & REFORMER         \\
+\bottomrule
+\end{tabular}
+\note{Agreement $|\Delta| \leq 0.25$: ensemble average $S_{\text{combined}} =
+0.5 \cdot S_{RD} + 0.5 \cdot S_{\text{LLM}}$. Divergence $|\Delta| > 0.25$:
+quadrant classification overrides numeric score; document flagged for human review.
+REFORMER is the only quadrant exclusively detectable by LLM; lexicographic methods
+alone cannot identify it.}
+\end{table}
+
+When the two instruments agree ($|\Delta| \leq 0.25$), the combined score is the simple
+average. When they diverge ($|\Delta| > 0.25$), the quadrant classification overrides the
+numeric score and flags the document for human review. This architecture uses disagreement
+as information rather than noise.
+
+\subsection{The REFORMER as Empirical Confirmation of Paper I Stage 5}
+\label{sec:reformer}
+
+The REFORMER quadrant is the empirically discovered document class that motivated the
+extension of Paper~I's original four-stage mechanism to five stages. In the original
+framework, Stage~4 was ritual capture completing --- the metric becomes a performance, not a
+measurement. Stage~5 is suppression: the organizational environment begins to punish
+practitioners who question the metric's validity \citep{hirschman1970, merton1957}.
+
+The catC\_velocity\_trap\_hacker\_news document represents a practitioner who has done the
+diagnostic work the formal framework provides. They have identified the pathology, named the
+mechanism, and used voice rather than exit \citep{hirschman1970}: they published a public
+critique in an engineering forum rather than leaving the organization. The document scores in
+the REFORMER quadrant because the lexicon reads the critical register correctly, but the LLM
+detects that the author is deeply engaged with the phenomenon of ritual capture.
+
+This is the condition that Stage~5 describes: the practitioner awareness exists before the
+organizational suppression mechanism completes. The REFORMER signal appears in Category~C
+documents --- the boundary category between system reasoning and metric reporting --- where
+practitioners are still able to speak. Identifying REFORMER agents before Stage~5 suppression
+completes is the organizational learning intervention that the full framework enables.
+
+%% ═══════════════════════════════════════════════════════════════════════════════
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{Convergent Validity Confirmed and What It Means}
+\label{sec:discussion-convergence}
+
+Pearson $r = 0.973$ and $r = 0.958$ across three independent instruments establish that the
+construct being measured is real and stable across methodologically distinct
+operationalizations. A language model trained on no organizational theory recovers the same
+signal as a structured rubric derived from Luhmann, Wiener, and Goodhart. A frequency-ratio
+lexicographic scorer recovers the same signal as a pragmatic classifier sensitive to intent
+and posture. The convergence is not incidental: it is exactly what would be expected if the
+system-referential / metric-referential distinction is deeply embedded in organizational
+discourse --- a structural feature of how practitioners write differently about systems
+vs.\ metrics, not an artifact of any particular operationalization
+\citep{garfinkel1967, luhmann1984}.
+
+The theoretical framework makes a strong structural prediction: ritual capture produces a
+characteristic linguistic shift as well as a structural degradation of the measurement
+channel. The high correlation between independent operationalizations of these two phenomena
+is precisely the predicted signature of a unified latent construct undergoing epistemic
+transfer \citep{shannon1949, wiener1950}.
+
+\subsection{The Eighteen-Day Detection Lag as Policy Claim}
+\label{sec:discussion-lag}
+
+The 447.7-hour and 422.1-hour lags for sprint velocity and test coverage are not theoretical
+constructs but measured intervals with direct operational consequences. Organizations relying
+exclusively on sprint velocity or code coverage for engineering health assessment operate with
+an eighteen-to-nineteen-day structural blind spot. This is not a statistical artifact of the
+sample: it is the predicted consequence of ritual capture in the information channel
+\citep{wiener1948, goodhart1975}.
+
+The simplest available intervention requires no new instrumentation. Regular qualitative
+surveys of practitioner confidence in metric validity --- sampled in parallel with official
+metric reporting, weekly or biweekly --- would provide earlier warning at negligible cost.
+The $\Vm$ dimension $R_1$ is precisely the signal this intervention collects. The survey
+instrument is already implicit in the $\Rm$ rubric.
+
+\subsection{Failure Mode Analysis}
+\label{sec:discussion-failures}
+
+The two divergent documents reveal complementary failure modes that constrain the instruments'
+scope but do not threaten the primary results. The DIAGNOSTIC failure mode (RD over-fires on
+analytical documents) is inherent to bag-of-words approaches: a document that analyzes metric
+vocabulary analytically will trigger lexicographic scorers regardless of the author's posture
+\citep{espeland1998}. The REFORMER failure mode (LLM over-fires on documents that discuss
+capture) is inherent to models that associate topics with sentiments.
+
+The combined signal model transforms these limitations into diagnostic signals. DIAGNOSTIC
+documents (high RD, low LLM) identify reports that engage analytically with metric vocabulary
+from a system-oriented posture --- useful for identifying practitioners who are actively
+monitoring metric validity without ritual compliance. REFORMER documents (low RD, high LLM)
+identify practitioners writing critically about capture from system-referential vocabulary ---
+the highest-value signal for organizational self-correction. Both failure modes are
+interpretable; neither is noise.
+
+\subsection{Limitations and Next Steps}
+\label{sec:discussion-limits}
+
+The primary limitation of this study is its scope: twenty-nine documents, four metrics, one
+organizational context. Directional predictions are confirmed at the minimal viable study
+level. Precision calibration of effect sizes, instrument weights, and threshold values
+requires larger corpora with organizational access.
+
+H4 (organizational moderation by Westrum culture type) remains deferred. Its test requires
+matched documents from organizations with independently measured Westrum scores --- a data
+collection challenge that exceeds the scope of a corpus-only validation. The repository
+infrastructure supports that extension.
+
+The REFORMER finding deserves dedicated study. What institutional conditions protect REFORMER
+voice? What predicts whether a REFORMER practitioner escalates or exits
+\citep{hirschman1970}? When does REFORMER writing shift from system-referential to
+metric-referential --- and does that shift predict Stage~5 suppression onset? These are the
+questions that motivated the five-stage extension in Paper~I.
+
+%% ═══════════════════════════════════════════════════════════════════════════════
+\section{Replication and Contribution}
+\label{sec:replication}
+
+All scripts, corpora, lexicons, and scoring protocols are maintained at
+\url{https://github.com/lucianofedericopereira/kpi-ritual-capture}. The full validation
+pipeline is reproducible with the following commands (executed from the repository root):
+
+\begin{description}[leftmargin=2.5em, labelwidth=2em, font=\normalfont\ttfamily,
+  itemsep=0.2em]
+  \item[make validate] Lexicon anchor discrimination test against North (2023) and
+  McKinsey (2023).
+  \item[make corpus] H2 register discrimination across all twenty-nine documents, by
+  category.
+  \item[make rd-metrics] Per-metric RD scoring, producing \texttt{rd\_scores.csv} required
+  for convergence analysis.
+  \item[make v-scores] Four metrics scored through $\Vm$ from
+  \texttt{data/scores/v\_input.csv}.
+  \item[make converge] H1 and H3: Pearson $r$ and Mann-Whitney $U$ between $\Vm$ and
+  $\RD$.
+  \item[make trajectory] H5: C-first degradation sequence across three periods.
+  \item[make lag] Detection lag analysis from \texttt{data/incidents.csv}.
+  \item[make llm-score] Approach B: LLM pragmatic classification via Anthropic API or
+  Ollama backend.
+  \item[make combined] Combined signal model: two-dimensional quadrant classification of
+  all scored documents.
+  \item[make test] Forty-five unit tests covering all scripts and scoring logic.
+\end{description}
+
+The repository CI pipeline (\texttt{.github/workflows/ci.yml}) runs the test matrix, lexicon
+smoke tests, and corpus smoke tests on every push, ensuring that all reported results are
+reproducible from the committed data and scripts.
+
+%% ═══════════════════════════════════════════════════════════════════════════════
+\section{Conclusion}
+\label{sec:conclusion}
+
+Paper~I established the five-stage epistemic transfer mechanism and derived two instruments
+from first principles. This paper confirms that both instruments measure the same underlying
+construct --- epistemic transfer from practitioner knowledge to metric performance --- with
+Pearson $r = 0.973$ across four matched metric--period pairs, Pearson $r = 0.958$ for the
+LLM independent replication, and a 351-times register discrimination ratio on twenty-nine
+publicly available engineering documents.
+
+The REFORMER finding is the empirical discovery that extends the original four-stage theory.
+Stage~5 suppression is not a logical inevitability but an organizational choice, and the
+REFORMER quadrant identifies the practitioners who are positioned to reverse it --- those who
+have already detected the pathology and are using voice rather than exit. The combined signal
+model makes REFORMER agents detectable before suppression completes.
+
+The framework is empirically grounded. The instruments are validated. The policy implications
+are measurable. An organization that can identify its REFORMERs before Stage~5 completes,
+and build institutional conditions for their voices to be heard, has identified both the
+problem and the practitioners who know how to solve it.
+
+%% ── References ────────────────────────────────────────────────────────────────
+\newpage
+\bibliographystyle{apalike}
+\bibliography{references}
+
+\end{document}

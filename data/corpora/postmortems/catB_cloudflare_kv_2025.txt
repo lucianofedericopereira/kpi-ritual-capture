@@ -1,0 +1,61 @@
+Cloudflare Workers KV Storage Outage — June 12, 2025
+Source: Cloudflare Engineering Blog (public)
+
+SUMMARY
+
+On June 12, 2025, Cloudflare experienced a 2-hour 28-minute outage affecting Workers KV, Access, WARP, Gateway, the Cloudflare Dashboard, Stream, Pages, Workers AI, and multiple other services. The root cause was a failure in the third-party cloud storage infrastructure backing Workers KV's central data store. This was not a security event; no data was lost.
+
+WHAT HAPPENED
+
+Workers KV is architected as a "coreless" service designed to eliminate single points of failure across Cloudflare's global locations. Despite this design intent, the service retained a dependency on a central data store that serves as the source of truth for data consistency across locations. When the third-party provider backing this central store experienced an outage, Workers KV cold reads and all writes failed globally.
+
+Cloudflare had been in the process of re-architecting Workers KV to migrate its backend to R2 storage, having already removed one previous storage provider. The third-party failure occurred during this migration window, when the architectural transition was incomplete.
+
+TIMELINE
+
+17:52 UTC: WARP team observes new client registration failures.
+18:05 UTC: Access team alerts on error rate increase; SLOs begin degrading.
+18:06 UTC: Multiple service teams consolidate their alerts into single incident; escalated to P1.
+18:21 UTC: Escalated to P0 severity.
+18:43 UTC: Access team begins exploring datastore migration options (unsuccessful).
+19:09 UTC: Gateway begins gracefully degrading identity/posture rule enforcement.
+19:32 UTC: Access and Device Posture drop requests to reduce load on degraded datastore.
+20:23 UTC: Third-party storage infrastructure begins recovering.
+20:25 UTC: Access and Device Posture restore KV connectivity.
+20:28 UTC: Service Level Objectives return to normal across affected services; incident ends.
+
+IMPACT SCOPE
+
+The outage cascaded to a large number of Cloudflare services because Workers KV is a shared dependency in the service graph. This is the distinguishing characteristic of this incident: the failure mode was not confined to KV itself but propagated to every service that depended on it for identity, configuration, or state.
+
+Service impacts:
+- Workers KV: 90.22% request failure rate (cold reads and all writes)
+- Access: 100% failure for identity-based login flows
+- WARP: New client registrations blocked (existing sessions maintained)
+- Gateway: Identity-based DNS queries failed; fallback to non-identity routing
+- Dashboard: User login unavailable; existing sessions preserved
+- Stream: 90%+ error rate for video playlist retrieval
+- Pages: 100% build failure during incident window
+- Workers AI: All inference requests failed
+- Cache Reserve: Increased origin traffic; <0.05% of cacheable requests affected
+- Vectorize: 75% query failure; 100% insert/upsert/delete failure
+
+ARCHITECTURAL ANALYSIS
+
+The incident reveals a specific failure mode in the coreless architecture: the design successfully eliminates single points of failure in the data plane but does not address single points of failure in the consistency layer. A service that is globally distributed but requires a central consistency store has a different resilience profile depending on whether the bottleneck is the distribution layer (addressed by coreless design) or the consistency layer (not addressed).
+
+The root cause of the extended impact duration is that the central datastore was a shared dependency for multiple critical services without independent fallback paths. Access, WARP, and Gateway all require KV for their identity resolution paths. When KV became unavailable, these services had no graceful degradation path that preserved security properties while maintaining availability.
+
+CORRECTIVE ACTIONS
+
+1. Advance work to eliminate dependency on any single storage provider for Workers KV. The architectural migration to R2 must be completed without a window of reduced redundancy.
+
+2. Implement product-level resilience for individual services: Access, WARP, and Gateway must be redesigned to withstand a complete KV outage without full service failure. This includes evaluating read-through caching, stale data acceptance policies, and fail-open versus fail-closed trade-offs for each service.
+
+3. Create tooling for progressive namespace recovery during incidents, enabling partial restoration without waiting for full datastore recovery.
+
+4. Review all services for undisclosed KV dependencies and add them to the incident dependency model.
+
+ACCOUNTABILITY NOTE
+
+Cloudflare stated: "While the proximate cause for this outage was a third-party vendor failure, we are ultimately responsible for our chosen dependencies." This reflects the principle that resilience architecture must model third-party failures as expected failure modes rather than exceptional events. A dependency on a single external provider for a critical consistency layer is a fragile coupling that does not meet the resilience standard appropriate for the service's criticality.

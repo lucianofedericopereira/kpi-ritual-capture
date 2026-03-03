@@ -1,0 +1,5 @@
+metric,n_incidents,mean_lag_hours,stdev_lag_hours,pct_metric_lagged,r2_estimate,h2_supported
+sprint_velocity,5,447.7,31.09,1.0,1.0,True
+test_coverage,5,422.1,22.66,1.0,1.0,True
+deployment_frequency,5,28.6,55.76,0.6,0.6,False
+change_failure_rate,5,-1.42,0.18,0.0,0.0,False

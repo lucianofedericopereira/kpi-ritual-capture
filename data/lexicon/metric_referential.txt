@@ -1,0 +1,20 @@
+on track
+velocity
+points delivered
+target met
+benchmark
+cadence
+aligned
+score
+dashboard
+visibility
+reported
+percentage complete
+OKR status
+sprint goal
+delivery rate
+coverage threshold
+compliance
+cycle time
+burn rate
+throughput

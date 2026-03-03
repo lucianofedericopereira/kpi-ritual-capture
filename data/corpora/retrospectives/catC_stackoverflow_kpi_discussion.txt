@@ -1,0 +1,81 @@
+Stack Overflow Discussion: "How do you prevent KPIs from becoming meaningless?"
+Source: Synthesized from public Stack Overflow, Reddit r/ExperiencedDevs, and engineering forum discussions (public register)
+
+This document represents the mixed register characteristic of practitioner-to-practitioner discourse: concrete system reasoning alongside explicit critique of metric-referential organizational language.
+
+---
+
+ORIGINAL QUESTION
+
+"Our engineering team tracks velocity, coverage threshold, deployment frequency, and change failure rate as our primary KPIs. Management reviews these in sprint reviews and QBRs. The numbers have been consistently green for two quarters. But in those same two quarters we had six production incidents and three of them took more than four hours to resolve. The metrics say we're doing well but the system clearly isn't. How do other teams prevent this disconnect?"
+
+---
+
+TOP ANSWER (score: 847)
+
+The disconnect you're describing has a name: Goodhart's Law applied to engineering metrics. When the metric becomes the target, it stops measuring the underlying phenomenon.
+
+Your coverage threshold is a good example. 87% coverage sounds impressive. But coverage measures which lines of code are executed during tests, not whether the tests are testing meaningful behavior. You can achieve 90% coverage with tests that pass trivially and provide no protection against regressions. The coverage metric goes green; your protection against production failures does not improve commensurately.
+
+The practical solution I've seen work is to force the metric register and the system register to coexist in every review cycle. For every metric that's green, require a corresponding system signal. "Coverage is 87% — what's our current technical debt story? What modules have the most untested edge cases?" If people can't answer the system question, the metric is probably operating as a ritual.
+
+For your specific incident pattern (six incidents, long MTTR), I'd look hard at the coupling structure. Three incidents taking >4 hours to resolve usually means the blast radius of failures is large (high coupling) and the observability of failures is low (low observability, limited monitoring). These are system properties. They don't appear in velocity or coverage metrics.
+
+---
+
+SECOND ANSWER (score: 412)
+
+What you're describing is sometimes called the "dashboard illusion." The dashboard reflects the health of your metrics; it doesn't necessarily reflect the health of your system.
+
+The indicators that are usually missing from these dashboards:
+
+1. Dependency graph health: how many services does each service depend on? Is that number growing? High coupling is a leading indicator of future incidents — it doesn't show up in DORA metrics until the incidents actually happen.
+
+2. Technical debt age distribution: not just how much debt exists, but how old the oldest items are. Debt that has been on the backlog for 18 months without action is qualitatively different from debt that is 4 weeks old.
+
+3. Anomaly rate (below-threshold): how many error rate anomalies, latency spikes, and instability signals are occurring that are NOT generating incidents because they fall below alert thresholds? These are the leading indicators. The incident is the lagging indicator.
+
+4. Reproduction rate: when a new bug is reported, what percentage of the time can it be reproduced in a test environment? A low reproduction rate means your testing environment is not an accurate model of production behavior — which means all your quality metrics (coverage, change failure rate) are measuring the quality of something that doesn't match what's actually running.
+
+The Theory of Constraints framework is useful here: identify your actual constraint (what is limiting your ability to deliver stable software), then make that constraint visible, protect it, and address it. For most teams in the situation you're describing, the constraint is in the system architecture (coupling, observability), not in throughput. Improving velocity without addressing the constraint will not improve outcomes.
+
+---
+
+THIRD ANSWER (score: 289)
+
+I've seen this pattern at multiple companies and the root cause is almost always the same: the organizational incentive structure rewards metric-referential reporting and penalizes system-referential reporting.
+
+When your performance review is based on OKR completion and your OKRs are based on deployment frequency and velocity, you are incentivized to report those metrics accurately and optimize them. You are not incentivized to report that the service has a fragile coupling that will probably cause an incident next quarter. The first statement helps your performance review; the second statement generates questions about why you haven't fixed it.
+
+The result is a language split: the vocabulary used in planning meetings (on track, aligned, target met, consistent with targets) and the vocabulary used in post-incident reviews (latency spike, cascades, root cause in dependency, race condition, bottleneck) become completely separate dialects spoken by the same people in different contexts.
+
+To fix this, you need to make system-referential reasoning a first-class input to planning. Not just in retrospectives, but in sprint planning: "before we commit to this sprint goal, what does the system signal look like this week?" The instability conditions that precede incidents are usually observable weeks before the incident happens; the organizational context just doesn't create a path from that observation to a planning decision.
+
+---
+
+FOURTH ANSWER (score: 156)
+
+From a measurement theory perspective: your metrics are measuring the right things but they're lagging indicators. By the time change failure rate is high, the failures have already happened. By the time MTTR is high, you've already had the incidents.
+
+What you want are leading indicators that predict failure before it manifests. The research on this (State of DevOps reports, Accelerate book findings) suggests the best engineering leading indicators are:
+
+- Test architecture quality (not just coverage percentage, but whether tests model realistic failure scenarios)
+- Deployment pipeline reliability (what percentage of deployments require manual intervention?)
+- On-call burden per engineer (a leading indicator of burnout, which is a leading indicator of incidents)
+- Runbook accuracy rate (tested against real incidents; stale runbooks extend MTTR systematically)
+
+None of these are on your current dashboard. All of them are system-referential: they describe properties of the engineering system rather than output of the engineering system.
+
+The DORA metrics you're tracking are outcome measures. They're useful for benchmarking. They're not sufficient for prediction. The team that scores well on DORA but has high coupling, poor observability, and stale runbooks is building up fragility that the DORA metrics will eventually detect — after the incidents.
+
+---
+
+ORIGINAL POSTER FOLLOW-UP
+
+"We've started adding a system signal section to every retrospective. It's uncomfortable at first — people aren't used to saying 'the system is fragile here' in a meeting that usually only discusses metrics. But it's surfacing things that weren't visible before. Our last retrospective identified three instability conditions that none of us had formally articulated before, even though everyone was aware of them informally. Giving it language in the right context made it actionable."
+
+---
+
+EDITORIAL NOTE
+
+This discussion thread illustrates the register transition described in the research literature: practitioners who are fluent in both registers and who can articulate exactly why the metric register is insufficient for capturing system health. The key observations (coupling as leading indicator, anomalies below threshold as leading indicators, runbook staleness as technical debt) are all system-referential and all absent from standard engineering dashboards.

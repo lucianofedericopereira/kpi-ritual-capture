@@ -1,0 +1,89 @@
+Measuring Developer Productivity: Engineering Metrics Framework
+Source: Synthetic — representative engineering productivity reporting (public register)
+
+INTRODUCTION
+
+Measuring developer productivity requires a multi-dimensional framework that captures output, quality, and efficiency at the system, team, and individual levels. This document describes the metrics framework used to track engineering effectiveness and its relationship to our OKR reporting cycle.
+
+PRODUCTIVITY METRIC CATEGORIES
+
+DORA Metrics (Outcome-focused)
+These metrics measure the outcomes of the engineering delivery system. They are the primary metrics reported in the QBR dashboard.
+
+- Deployment frequency: how often code is deployed to production
+  Current: 2.8/week | Target: 4/week | Status: BELOW TARGET
+- Lead time for changes: time from code commit to production deployment
+  Current: 26h | Target: 24h | Status: ON TRACK (within 8% of target)
+- Change failure rate: percentage of deployments causing production failures
+  Current: 3.8% | Target: <5% | Status: TARGET MET
+- Mean time to recovery: time to restore service after production incident
+  Current: 52min | Target: 60min | Status: TARGET MET
+
+SPACE Metrics (Optimization-focused)
+These metrics measure whether the engineering organization is optimized for productivity.
+
+- Satisfaction: Developer satisfaction score from quarterly survey
+  Current: 7.2/10 | Q2 baseline: 6.8/10 | Target: 7.5/10 | Trend: IMPROVING
+- Performance: Contribution analysis via backlog tools (Jira normalization)
+  Alignment: 84% of developers meeting output benchmarks | Target: 90%
+- Activity: Inner loop vs. outer loop time distribution
+  Current: 58% inner loop | Target: 70% inner loop | Status: BELOW TARGET
+- Communication/Collaboration: Code review velocity (average time to review)
+  Current: 6.2 hours | Target: 4 hours | Status: BELOW TARGET
+- Efficiency/Flow: Interruptions per developer per day
+  Current: 3.1 | Target: <2 | Status: BELOW TARGET
+
+Opportunity Metrics (Improvement-focused)
+- Inner/outer loop time: detailed breakdown of where developer time is spent
+  As the data shows, 42% of developer time is in outer loop (CI/CD, deployment, reviews)
+  Industry benchmark for high-performing organizations: 30% outer loop
+- Developer Velocity Index (DVI) benchmark: survey-based organizational assessment
+  Current DVI score: 62nd percentile vs. industry benchmark dataset
+  Target: 75th percentile | Status: BELOW TARGET
+- Contribution analysis: normalized backlog contribution by team and individual
+  As reported in the Q3 dashboard, contribution variance across teams is 2.3x (high outlier: platform team)
+
+ENGINEERING TEAM SCORECARD
+
+Team | Velocity (pts/sprint) | Coverage | DORA Band | DVI Pct | Status
+Platform Eng. | 51 | 91% | High | 71st | GREEN
+Backend Svcs | 45 | 88% | High | 68th | GREEN
+Mobile Eng. | 38 | 84% | Medium | 54th | YELLOW
+Data Eng. | 29 | 79% | Medium | 47th | YELLOW
+Security Eng. | 22 | 93% | High | 79th | GREEN
+Infrastructure | 18 | 85% | Medium | 61st | GREEN
+
+Status definitions:
+- GREEN: on track or above target across all primary metrics
+- YELLOW: one or more primary metrics below target, improvement plan in place
+- RED: significant deviation from benchmark; escalation required
+
+Per our indicators, two teams are in YELLOW status this quarter. Both have submitted Q4 improvement plans aligned with the company OKRs. As per our KPIs, yellow status triggers a bi-weekly check-in between team lead and engineering VP.
+
+INDIVIDUAL PRODUCTIVITY MEASUREMENT
+
+Individual developer productivity is assessed using contribution analysis (normalized for task complexity via Jira story point weighting) rather than raw output metrics. This approach avoids the common pitfall of measuring lines of code or commit count, which are easily gamed and do not correlate with value delivery.
+
+Contribution analysis results:
+- 73% of developers: within 1 standard deviation of team mean contribution
+- 18% of developers: high contributors (>1 SD above mean; identified for mentoring and growth)
+- 9% of developers: below-expected contribution (in coaching plans)
+
+Talent capability score distribution (target: diamond shape):
+- Expert level: 12% | High-intermediate: 31% | Intermediate: 38% | Developing: 19%
+The distribution is consistent with industry benchmarks for an organization of this size and tenure profile.
+
+VELOCITY vs. THROUGHPUT vs. VALUE
+
+The dashboard shows velocity (story points per sprint) as a secondary metric. Per our OKRs, velocity is an internal team throughput measure, not a primary success indicator. The correlation between velocity and value delivery is 0.61 (Pearson r) across our teams — meaningful but not high enough to use as a standalone measure.
+
+A team with high velocity and low coverage threshold compliance is not a high-performing team — it is a team accumulating technical debt at high speed. The composite scorecard weighs velocity, coverage, change failure rate, and satisfaction to produce an overall team health score.
+
+REPORTING CADENCE
+
+- Daily: automated dashboard updates for DORA metrics, coverage threshold
+- Sprint review: velocity, delivery rate, coverage, impediment log
+- Monthly: DVI survey, contribution analysis, satisfaction survey
+- QBR: full scorecard, benchmark comparison, OKR scoring, Q+1 targets
+
+As per our tracking, the dashboard serves as the single source of truth for all engineering performance metrics. All QBR reporting is derived from the dashboard; manual input is not permitted for metrics that can be automatically computed.

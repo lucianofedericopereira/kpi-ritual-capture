@@ -1,0 +1,102 @@
+Engineering Leadership Dashboard — Monthly Snapshot
+Source: Synthetic — representative leadership dashboard format (public register)
+
+ENGINEERING LEADERSHIP METRICS DASHBOARD
+Period: October 2024 (Month 1 of Q4)
+Audience: C-Suite, Board Engineering Committee
+Prepared by: VP Engineering
+
+---
+
+TOP-LINE STATUS
+
+Overall engineering health: AMBER
+Primary concern: deployment frequency below OKR target (3.1/week vs 4/week)
+On track: quality, reliability, satisfaction metrics
+Action required: CI/CD pipeline investment decision (see Section 4)
+
+---
+
+SECTION 1: DELIVERY PERFORMANCE
+
+OKR Completion Trajectory (Q4 forecast)
+Objective 1 "Ship faster": projected score 0.58 (target 0.7)
+Objective 2 "Best place for engineers": projected score 0.71 (on track)
+Objective 3 "Hit reliability commitments": projected score 0.82 (on track)
+
+The dashboard shows Objective 1 as at risk. The primary driver is deployment frequency (KR1.1 at 0.3 score vs 0.7 target). Per our OKRs, this single key result is suppressing the overall objective score.
+
+Sprint Delivery Rate (trailing 3 sprints):
+Sprint 46: 91% | Sprint 47: 93% | Sprint 48 (partial): on track at 91%
+Rolling average: 92% — above the 90% benchmark
+
+Velocity (org-wide):
+October sprint 1: 38 pts average (target: 42)
+October sprint 2: 40 pts average (target: 42)
+Trend: improving; projected to reach target by Q4 Week 8
+
+---
+
+SECTION 2: QUALITY AND RELIABILITY
+
+Change Failure Rate: 3.5% (Elite DORA band; target met)
+MTTR: 47 minutes (High DORA band; within 60-minute target)
+Test Coverage Threshold: 88% (target: 90% — 2-point gap)
+Uptime SLA Compliance: 99.71% (target: 99.9% — below target)
+
+As the data shows, reliability metrics are our strongest area versus benchmark. The change failure rate at 3.5% represents a 61% improvement from Q3 2023 (8.9%). This is consistent with the multi-year investment in test automation and coverage threshold enforcement.
+
+SLA compliance at 99.71% is below the 99.9% target. Two service tiers are responsible for the gap; both have remediation plans under active execution. Projected Q4 attainment: 99.85% (improvement but still below target without additional investment).
+
+---
+
+SECTION 3: TEAM HEALTH
+
+Developer Satisfaction: 7.3/10 (target: 7.5; was 7.2 in Q3)
+Inner Loop Ratio: 59% (target: 70% — significant gap)
+Code Review Latency: 5.8h (target: 4h — below target; improving from 6.2h)
+Alert Volume per Engineer: 2.4/day (target: <2 — below target)
+
+Per our tracking, satisfaction is improving but inner loop time remains the most actionable metric. As reported in the DVI benchmark analysis, the primary outer loop time sinks are CI wait (38%), code review wait (29%), deployment process (18%), and meetings (15%).
+
+The CI/CD pipeline refactor addresses the #1 outer loop sink. The code review SLA initiative addresses #2. Together these should move inner loop ratio from 59% to approximately 67% by end of Q4 — still short of the 70% target but a significant improvement.
+
+Retention: 0 voluntary departures in October (YTD: 3 departures, 2.8% annual rate — below industry average of 13%)
+
+---
+
+SECTION 4: INVESTMENT DECISION REQUIRED
+
+CI/CD Pipeline Refactor — Resource Escalation Request
+
+Current status: 2-team initiative underway; build time reduced from 45min to 32min in 4 sprints
+Projected completion at current pace: Q1 2025 (too late for Q4 OKR)
+
+Option A: Maintain current pace
+- Build time at Q4 end: ~26 minutes
+- Deployment frequency at Q4 end: ~3.4/week (OKR score: ~0.6)
+- Cost: no additional investment
+
+Option B: Add 1 engineer-quarter (escalation request)
+- Build time at Q4 end: ~21 minutes (target: 20 minutes)
+- Deployment frequency at Q4 end: ~4.0/week (OKR score: ~0.9)
+- Cost: 1 engineer-quarter (~$45K all-in)
+- ROI: per DORA research, each 1 deployment/week improvement = ~2.4% productivity improvement. At current team size, this represents approximately $180K annually in productivity value.
+
+Recommendation: approve Option B. The ROI is clear per our indicators, and the Q4 OKR score impact justifies the investment. As per our KPIs, deployment frequency is the single metric with the highest leverage on overall engineering productivity.
+
+---
+
+SECTION 5: BENCHMARK POSITION
+
+Metric | Our Status | Industry p50 | Industry p75
+Deployment frequency | 3.1/wk | 3.4/wk | 5.2/wk
+Lead time | 26h | 28h | 18h
+Change failure rate | 3.5% | 6.2% | 3.1%
+MTTR | 47min | 55min | 28min
+Satisfaction | 7.3/10 | 7.0/10 | 7.8/10
+Coverage threshold | 88% | 82% | 91%
+
+Our metrics indicate above-p50 performance on 5 of 6 tracked benchmarks. We are near p50 on deployment frequency and above p50 on all quality metrics. The gap to p75 on deployment frequency and MTTR represents the primary opportunity for Q4 investment.
+
+As reported to the board in Q2, our strategic positioning is reliability-first. This is visible in the benchmark data: we outperform on quality metrics and underperform on speed metrics. The Q4 OKRs are designed to close the speed gap without sacrificing the quality position we have built.

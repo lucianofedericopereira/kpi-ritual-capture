@@ -1,0 +1,101 @@
+DORA Metrics Dashboard Report — Q3 Engineering Performance
+Source: Synthetic — representative DORA reporting format (public register)
+
+DORA METRICS QUARTERLY SUMMARY
+Reporting period: Q3 2024
+Organization: Engineering — All Teams
+Dashboard last updated: [end of quarter]
+
+---
+
+OVERVIEW
+
+As per our KPIs, Q3 marks the second consecutive quarter of improvement across all four DORA metrics. The scorecard indicates Elite or High performer status on two of four metrics, with Medium performer status on the remaining two.
+
+DORA categorizes organizations into four performance bands: Elite, High, Medium, Low. Our metrics indicate year-over-year improvement across the board.
+
+---
+
+METRIC 1: DEPLOYMENT FREQUENCY
+
+Current: 2.8 deployments per week (team average)
+Q2 baseline: 2.1 deployments per week
+Target: 4+ deployments per week (Elite threshold)
+DORA band: Medium (1–7 per week = High; <1 per week = Medium boundary)
+
+OKR status: Company KR1 — score 0.45 (below target; 4/week target not yet met)
+
+The dashboard shows deployment frequency trending upward but below the Q3 OKR target. Per our tracking, the three highest-velocity teams (Platform, Backend, Mobile) average 3.4 deployments per week; the two lowest-frequency teams (Data, Infrastructure) average 1.1 per week and pull the overall metric below the OKR target.
+
+As reported in the sprint review cycle, the deployment pipeline build time bottleneck (avg 45 min) is the primary inhibitor to increasing deployment frequency for teams currently below the Elite benchmark.
+
+---
+
+METRIC 2: LEAD TIME FOR CHANGES
+
+Current: 26 hours (P50 across all teams)
+Q2 baseline: 38 hours
+Target: <24 hours (High performer threshold)
+DORA band: High (1 day–1 week = High; <1 day = Elite)
+
+OKR status: Company KR2 — score 0.72 (on track; 26h vs 24h target)
+
+Our velocity shows positive momentum. Lead time improvement from 38h to 26h is consistent with the CI/CD tooling investments made in Q1. The remaining 2-hour gap to the 24-hour target is attributed to manual approval gates in the deployment workflow. Automation of these gates is scheduled for Q4.
+
+Coverage threshold: All teams with lead time >24h have active improvement plans aligned with the Q3 OKR.
+
+---
+
+METRIC 3: CHANGE FAILURE RATE
+
+Current: 3.8%
+Q2 baseline: 6.2%
+Target: <5% (High performer threshold is <15%; Elite is <5%)
+DORA band: Elite (target met ahead of schedule; Q3 target was <5%)
+
+OKR status: Company KR — target met; score 0.9
+
+The change failure rate improvement is consistent with the investment in automated testing and coverage threshold enforcement from Q2. As the data shows, the correlation between coverage threshold compliance and change failure rate is the most clearly trackable leading indicator in our quality metrics.
+
+Metrics indicate that teams with >85% test coverage average 2.9% change failure rate, while teams below 85% coverage average 6.7% — a 2.3x difference, aligned with DORA research benchmarks on coverage and reliability.
+
+---
+
+METRIC 4: MEAN TIME TO RECOVERY (MTTR)
+
+Current: 52 minutes (P50 for SEV-1/SEV-2 incidents)
+Q2 baseline: 74 minutes
+Target: <60 minutes (High performer threshold)
+DORA band: High (target met)
+
+OKR status: Score 0.87
+
+MTTR improvement is primarily attributable to two initiatives:
+1. Runbook automation reducing manual recovery steps
+2. On-call rotation improvements reducing time-to-acknowledge from 18 minutes to 8 minutes
+
+As per our OKRs, the MTTR metric is the strongest performer against Q3 targets. The scorecard indicates this metric is now at the benchmark for organizations of similar scale in the DORA research dataset.
+
+---
+
+YEAR-OVER-YEAR BENCHMARK COMPARISON
+
+Metric | Q3 2023 | Q3 2024 | DORA Band | vs. Benchmark
+Deployment freq | 1.4/week | 2.8/week | Medium→High | Below industry p50
+Lead time | 58h | 26h | Medium→High | At industry p50
+Change failure rate | 8.9% | 3.8% | Medium→Elite | Above industry p50
+MTTR | 118 min | 52 min | Low→High | At industry p50
+
+Numbers show consistent improvement. Our metrics reflect a two-year trajectory of investment in engineering effectiveness. Consistent with targets set in the annual plan, all four DORA metrics have improved band classification since Q3 2023.
+
+---
+
+Q4 TARGETS
+
+Per our indicators, Q4 focus areas are:
+1. Deployment frequency: current 2.8, target 4.0 (Elite threshold) — requires CI/CD pipeline refactor
+2. Lead time: current 26h, target <24h — requires manual approval gate automation
+3. Change failure rate: current 3.8% — maintain Elite status; no regression target
+4. MTTR: current 52 min, target <30 min (Elite) — requires runbook automation expansion
+
+Budget request: Two engineer-quarters for CI/CD pipeline refactor (deployment frequency + lead time improvement). ROI model: each 1 deployment/week improvement generates approximately 2.4% productivity improvement per DORA research benchmark.

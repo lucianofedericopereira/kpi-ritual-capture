@@ -1,0 +1,86 @@
+OKR vs KPI: What's the Difference and How Do You Use Them?
+Source: Atlassian Blog — Agile Methodology (public)
+
+OVERVIEW
+
+Objectives and Key Results (OKRs) and Key Performance Indicators (KPIs) are two of the most widely used frameworks for tracking organizational performance. While both involve measurement and benchmarking, they serve different purposes in the performance management toolkit.
+
+WHAT ARE OKRs?
+
+An OKR consists of an objective (what you want to achieve) and a set of key results (how you will measure achievement). The objective describes the desired outcome; the key results are measurable milestones that serve as leading indicators of progress toward that outcome.
+
+OKR scoring uses a 0-to-1 scale:
+- 1.0: exceeding ambitious goals (rarely achieved)
+- 0.7: essentially meeting the goal (target score for ambitious OKRs)
+- 0.3: high risk of missing targets; intervention required
+
+This scoring model builds in the expectation that perfect scores indicate insufficiently ambitious objectives. A team reporting 1.0 across all OKRs is not demonstrating exceptional performance — it is reporting OKRs that were set too conservatively relative to the benchmark.
+
+WHAT ARE KPIs?
+
+Key Performance Indicators are quantitative metrics showing performance against specific targets over a defined period. Unlike OKRs, which are aspirational, KPIs measure ongoing operational performance. A KPI requires three components: a metric, a target, and a timeframe.
+
+Examples of engineering KPIs:
+- Deployment frequency: target 4+ deployments per week (current: 2.3/week — below benchmark)
+- Lead time for changes: target <24 hours (current: 38 hours — on track for improvement)
+- Change failure rate: target <5% (current: 4.2% — target met)
+- Mean time to recovery: target <1 hour (current: 1.4 hours — below benchmark)
+
+The dashboard shows current KPI status for each metric. Red indicators signal metrics below target; green indicators signal target met.
+
+ENGINEERING OKR EXAMPLES
+
+Company-level Q3 OKRs for the Engineering organization:
+
+Objective: Improve developer velocity across the platform
+Key Results:
+- KR1: Increase deployment frequency from 2.3/week to 5/week by end of quarter (current score: 0.4)
+- KR2: Reduce lead time for changes from 38 hours to 20 hours (current score: 0.5)
+- KR3: Achieve 90% test coverage threshold across all service repositories (current score: 0.6)
+
+Objective: Reduce operational burden on engineering teams
+Key Results:
+- KR1: Reduce on-call alert volume by 40% (current score: 0.3 — below trajectory)
+- KR2: Automate 80% of routine deployment tasks (current score: 0.7 — on track)
+- KR3: Bring burn rate for infrastructure spend to within 5% of budget (current score: 0.8)
+
+Progress against these OKRs is reported weekly in the engineering dashboard. The OKR status is reviewed in sprint reviews at the team level and in QBR at the organizational level.
+
+TEAM-LEVEL OKR EXAMPLES
+
+Team: Platform Engineering — Q3 cycle
+
+Objective: Deliver platform reliability improvements to support company OKR on velocity
+Key Results:
+- KR1: Reduce P95 API latency from 340ms to 200ms (score: 0.5, aligned with roadmap)
+- KR2: Coverage threshold for platform services: 85% achieved, 90% target (score: 0.55)
+- KR3: Reduce database query cycle time by 30% through query optimization (score: 0.2 — behind target)
+- KR4: Throughput benchmark: achieve 2000 TPS on load test (current: 1400 TPS — score: 0.3)
+
+These key results are tracked in the sprint goal for each two-week sprint. Velocity is measured in story points delivered per sprint, with a baseline of 42 points and a target of 55 points for the current quarter.
+
+WHEN TO USE OKRs vs. KPIs
+
+Use KPIs for:
+- Tracking ongoing operational performance against established benchmarks
+- Compliance reporting (coverage threshold compliance, SLA compliance)
+- Dashboard visibility for leadership on current performance
+- Leading indicators that require monitoring but not strategic change
+
+Use OKRs for:
+- Setting ambitious directional targets for strategic improvement areas
+- Communicating organizational priorities across teams
+- Measuring progress on initiatives that require behavior change
+- Scoring performance in a way that is transparent and comparable across cycles
+
+Many organizations, including Atlassian, use both in combination: KPIs for operational health monitoring reported on the dashboard, OKRs for strategic improvement tracked in sprint reviews and QBR.
+
+COMMON MISTAKES
+
+1. Confusing OKRs with task lists: Key results should be measurable outcomes, not activities. "Deploy new authentication service" is a task; "Reduce authentication error rate from 2.1% to 0.5%" is a key result.
+
+2. Setting KPIs without targets: A metric without a target is not a KPI. The dashboard should show actual vs. target for every metric, with RAG (Red/Amber/Green) status indicating whether the metric is on track.
+
+3. Reporting velocity without context: Sprint velocity (points delivered per sprint) is a useful throughput metric but a poor performance metric. Consistent with targets for velocity does not mean the team is delivering value; it means they are maintaining output rate. Velocity should be one input to a broader productivity assessment, not a primary OKR.
+
+4. Treating 100% OKR completion as success: Per the scoring model, consistently achieving 1.0 scores indicates OKRs that were not sufficiently ambitious relative to the benchmark.

@@ -1,0 +1,21 @@
+incident_id,metric,metric_ts,practitioner_ts,source
+INC-SV-001,sprint_velocity,2024-02-02 16:00:00,2024-01-15 09:00:00,engineering_retrospective
+INC-SV-002,sprint_velocity,2024-05-17 10:00:00,2024-04-29 11:00:00,slack_architecture_thread
+INC-SV-003,sprint_velocity,2024-07-26 09:00:00,2024-07-08 10:00:00,postmortem_draft
+INC-SV-004,sprint_velocity,2024-10-11 14:00:00,2024-09-20 15:00:00,sprint_retrospective
+INC-SV-005,sprint_velocity,2024-12-06 11:00:00,2024-11-18 08:30:00,engineering_offsite_notes
+INC-TC-001,test_coverage,2024-01-26 10:00:00,2024-01-08 14:00:00,architecture_review_meeting
+INC-TC-002,test_coverage,2024-04-12 09:00:00,2024-03-25 11:00:00,code_review_comment
+INC-TC-003,test_coverage,2024-06-21 14:00:00,2024-06-05 16:00:00,engineering_offsite
+INC-TC-004,test_coverage,2024-09-06 11:00:00,2024-08-19 09:00:00,retrospective_note
+INC-TC-005,test_coverage,2024-11-15 15:00:00,2024-10-28 10:30:00,pr_comment_thread
+INC-DF-001,deployment_frequency,2024-02-14 10:00:00,2024-02-11 14:00:00,ci_build_log_anomaly
+INC-DF-002,deployment_frequency,2024-04-30 15:00:00,2024-05-01 09:00:00,deployment_alert_pagerduty
+INC-DF-003,deployment_frequency,2024-07-09 11:00:00,2024-07-06 10:00:00,sre_oncall_handoff
+INC-DF-004,deployment_frequency,2024-09-18 14:00:00,2024-09-20 11:00:00,alertmanager_notification
+INC-DF-005,deployment_frequency,2024-11-22 09:00:00,2024-11-19 16:00:00,postmortem_timeline
+INC-CFR-001,change_failure_rate,2024-02-28 14:30:00,2024-02-28 16:00:00,pagerduty_sev1_alert
+INC-CFR-002,change_failure_rate,2024-05-15 09:15:00,2024-05-15 10:30:00,incident_management_system
+INC-CFR-003,change_failure_rate,2024-07-23 16:45:00,2024-07-23 18:00:00,alertmanager_sev2
+INC-CFR-004,change_failure_rate,2024-09-10 11:20:00,2024-09-10 12:45:00,datadog_failure_rate_alert
+INC-CFR-005,change_failure_rate,2024-11-07 08:50:00,2024-11-07 10:30:00,pagerduty_deployment_failure

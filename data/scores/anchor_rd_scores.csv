@@ -1,0 +1,3 @@
+document,metric,period,category,system_referential_tokens,metric_referential_tokens,ritual_signal_tokens,rd_raw,r_normalized
+anchor_mckinsey.txt,mckinsey_anchor,anchor_test,unknown,0,14,0,14000.0,0.9999285765302478
+anchor_north_review.txt,mckinsey_anchor,anchor_test,unknown,4,2,0,0.4998750312421894,0.33327778703549404

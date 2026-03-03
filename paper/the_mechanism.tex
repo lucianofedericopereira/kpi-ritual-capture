@@ -1,0 +1,1194 @@
+%% the_mechanism.tex — Paper I of III: The Mechanism
+%% Copyright (C) 2025 Luciano Federico Pereira
+%% SPDX-License-Identifier: LGPL-2.1-or-later
+%% Compile: xelatex the_mechanism.tex && bibtex the_mechanism && xelatex the_mechanism.tex && xelatex the_mechanism.tex
+
+\documentclass[11pt,a4paper]{article}
+
+%% ── Fonts (XeLaTeX) ──────────────────────────────────────────────────────────
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{DejaVu Serif}
+\setmonofont{DejaVu Sans Mono}[Scale=0.85]
+\setsansfont{DejaVu Sans}
+
+%% ── Page geometry ────────────────────────────────────────────────────────────
+\usepackage[margin=2.5cm]{geometry}
+
+%% ── Math ─────────────────────────────────────────────────────────────────────
+\usepackage{amsmath}
+
+%% ── Graphics ─────────────────────────────────────────────────────────────────
+\usepackage{graphicx}
+
+%% ── Tables ───────────────────────────────────────────────────────────────────
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+
+%% ── Typography ───────────────────────────────────────────────────────────────
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{setspace}
+
+%% ── Structure ────────────────────────────────────────────────────────────────
+\usepackage{titlesec}
+\usepackage{abstract}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+
+%% ── Bibliography ─────────────────────────────────────────────────────────────
+\usepackage[round,authoryear]{natbib}
+
+%% ── Hyperlinks ───────────────────────────────────────────────────────────────
+\usepackage[hidelinks]{hyperref}
+
+%% ── Overflow tolerance ───────────────────────────────────────────────────────
+\setlength{\emergencystretch}{3em}
+
+%% ── Widow/orphan control ─────────────────────────────────────────────────────
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+
+%% ── Math macros ──────────────────────────────────────────────────────────────
+\newcommand{\Vm}{\mathrm{V}(m,O,t)}
+\newcommand{\Cm}{\mathrm{C}(m,O)}
+\newcommand{\Rm}{\mathrm{R}(m,t)}
+\newcommand{\RD}{\mathrm{RD}(m,t)}
+\newcommand{\Peff}{P_{\mathrm{eff}}}
+\newcommand{\note}[1]{\par\begingroup\raggedright\small\textit{Note.} #1\par\endgroup}
+\newcommand{\parencite}[1]{\citep{#1}}
+\newcommand{\textcite}[1]{\citet{#1}}
+
+%% ── Section spacing ──────────────────────────────────────────────────────────
+\titlespacing*{\section}{0pt}{2ex plus .5ex minus .2ex}{0.8ex plus .2ex}
+\titlespacing*{\subsection}{0pt}{1.5ex plus .4ex minus .2ex}{0.5ex plus .1ex}
+
+%% ─────────────────────────────────────────────────────────────────────────────
+%% TITLE BLOCK
+%% ─────────────────────────────────────────────────────────────────────────────
+
+\title{Referential Displacement and Ritual Capture in Organizational KPIs:
+A Five-Stage Unified Framework for Measuring Epistemic Transfer,
+KPI Validity Degradation, and Organizational Reform Capacity%
+\thanks{Paper I of III. Companion: \emph{Referential Displacement and Ritual Capture
+in Organizational KPIs: Empirical Validation of the Dual-Method Framework} (Paper II).
+Repository: \url{https://github.com/lucianofedericopereira/kpi-ritual-capture}.}}
+\author{Luciano Federico Pereira\\
+\small Independent Researcher \quad \small ORCID:
+\href{https://orcid.org/0009-0002-4591-6568}{0009-0002-4591-6568}}
+\date{2026}
+
+%% ─────────────────────────────────────────────────────────────────────────────
+\begin{document}
+\maketitle
+
+%% ─────────────────────────────────────────────────────────────────────────────
+%% ABSTRACT
+%% ─────────────────────────────────────────────────────────────────────────────
+
+\begin{abstract}
+\noindent
+Organizations that measure knowledge work with Key Performance Indicators
+systematically transfer epistemic authority from practitioners with direct
+system knowledge to administrators who can only access official representations
+of it. This paper formalizes that process as a five-stage mechanism ---
+positional blindness, legibility compression, channel degradation, ritual
+capture, reform resistance --- synthesizing thirteen theoretical traditions
+across eighty years of scholarship. It derives two computable instruments from
+the mechanism: $\Vm$, a structured metric validity score grounded in information
+theory and cybernetics, and $\RD$, a linguistically computable proxy for ritual
+capture derived from the ratio of metric-referential to system-referential
+language in organizational documents. The paper extends the original four-stage
+account by adding Stage~5 --- Reform Resistance --- grounded in
+\citet{hirschman1970}'s exit/voice/loyalty framework and \citet{bourdieu1984}'s
+theory of field heterodoxy. This extension is motivated by the empirical
+discovery in Paper~II of the REFORMER agent class: practitioners who have
+already detected ritual capture and can be identified from organizational
+documents before Stage~5 suppression completes. The theoretical implication is
+that any organization that can identify its REFORMERs before they exit or become
+cynics has identified the practitioners with the tacit knowledge and motivation
+required to reverse epistemic transfer. The formal model is validated in Paper
+II: Pearson $r(\mathrm{V},\mathrm{RD}) = 0.973$, Spearman $\rho = 0.800$,
+Mann-Whitney $U = 0$ (large effect), with triple convergence confirmed against
+LLM pragmatic classification at $r = 0.958$.
+
+\smallskip\noindent
+\textbf{Keywords:} epistemic transfer; ritual capture; KPI validity; referential
+displacement; V(m,O,t); reform resistance; REFORMER agent; combined signal
+model; organizational cybernetics; metric nominalism
+\end{abstract}
+
+\bigskip
+
+%% ─────────────────────────────────────────────────────────────────────────────
+\section{Introduction: The Epistemic Transfer Problem}
+%% ─────────────────────────────────────────────────────────────────────────────
+
+Organizations that wish to manage knowledge work face a structural problem that
+cannot be solved by better measurement design. The people who design and
+administer Key Performance Indicators are, by definition, not the people doing
+the work the indicators are meant to represent. This is not a contingent failure
+of attention or skill. It is a positional consequence. The measuring layer does
+not know what it is measuring because knowing what it is measuring would require
+being inside the practice it is measuring --- and being inside that practice is
+precisely what the measuring role forecloses.
+
+The consequence unfolds through what this paper formalizes as \emph{epistemic
+transfer}: when measurement formalizes knowledge work, it does not represent
+pre-existing activity neutrally but creates a new layer of representation with
+its own gravitational logic. Once a metric exists, practitioners learn to
+optimize for it. Documentation migrates toward metric-referential language.
+Decisions that once turned on system-state reasoning begin to turn on target
+proximity. The knowledge that originally motivated the metric --- the
+practitioner's direct acquaintance with system behavior --- is progressively
+displaced from the institutional record and from the decision-making chain.
+
+The endpoint of this process is what this paper terms \emph{ritual capture}: the
+state in which a metric continues to be performed, tracked, and reported after
+it has ceased to carry reliable information about the system it was designed to
+represent. The metric retains its social function --- it continues to satisfy
+the legitimating demands of management layers, auditors, and external
+stakeholders --- while its epistemic function has collapsed.
+
+This paper makes five contributions to the understanding of that process.
+
+\textbf{First}, it extends the mechanism from four stages to five by adding
+Reform Resistance as an analytically distinct terminal stage, grounded in
+\citeauthor{hirschman1970}'s (\citeyear{hirschman1970}) exit/voice/loyalty
+framework and \citeauthor{bourdieu1984}'s (\citeyear{bourdieu1984}) theory of
+field heterodoxy.
+
+\textbf{Second}, it grounds the structured validity instrument $\Vm$ formally in
+\citeauthor{shannon1949}'s (\citeyear{shannon1949}) information theory and
+\citeauthor{wiener1948}'s (\citeyear{wiener1948}) cybernetics, deriving the
+channel integrity component from first principles rather than stipulating it.
+
+\textbf{Third}, it derives the linguistically computable proxy $\RD$ from the
+distinction between system-referential and metric-referential registers in
+organizational documents, connecting the formula to the theoretical traditions
+that explain why the register shift occurs.
+
+\textbf{Fourth}, it introduces the combined signal model --- a two-dimensional
+quadrant space in which the RD instrument and an LLM pragmatic classifier
+produce independent estimates whose agreement and divergence carry distinct
+diagnostic meaning.
+
+\textbf{Fifth}, it introduces \emph{metric nominalism} as the appropriate
+structural response to the mechanism: the formal institutional acknowledgment
+that metrics are names for target ranges, not measurements of system properties,
+and that metric validity has a lifecycle requiring periodic revalidation.
+
+The remainder of the paper proceeds as follows. Section~\ref{sec:mechanism}
+synthesizes thirteen theoretical traditions across five stages. Section~\ref{sec:evidence}
+reviews empirical evidence from industry surveys and corpus analysis read through
+the mechanism. Section~\ref{sec:V} derives and interprets $\Vm$.
+Section~\ref{sec:RD} derives and interprets $\RD$.
+Section~\ref{sec:combined} presents the combined signal model and the
+REFORMER quadrant. Section~\ref{sec:reformer} develops a theory of internal
+reform capacity and the REFORMER agent class. Section~\ref{sec:examples}
+applies both instruments to four DevOps metrics. Section~\ref{sec:nominalism}
+develops metric nominalism as a structural response. Section~\ref{sec:conclusion}
+concludes.
+
+%% ─────────────────────────────────────────────────────────────────────────────
+\section{The Unified Mechanism: Thirteen Traditions, Five Stages}
+\label{sec:mechanism}
+%% ─────────────────────────────────────────────────────────────────────────────
+
+The pathology this paper analyzes has been studied independently across at least
+thirteen theoretical traditions spanning eighty years of social science,
+organizational theory, information science, and cybernetics. What has been
+lacking is a unified account that connects these traditions into a single
+mechanism with computable instruments. Table~\ref{tab:synthesis} provides the
+synthesis.
+
+\begin{table}[p]
+\centering
+\caption{Theoretical Synthesis: Thirteen Traditions Mapped to Five Stages}
+\label{tab:synthesis}
+\footnotesize
+\begin{tabular}{L{2.6cm} L{2.6cm} C{1.2cm} L{4.4cm} L{2.6cm}}
+\toprule
+\textbf{Tradition} & \textbf{Scholar(s)} & \textbf{Stage} &
+\textbf{Core contribution} & \textbf{Key concept} \\
+\midrule
+Field theory          & \citet{bourdieu1984}    & 1 & Tacit knowledge produced only through participation; inaccessible to external observers & Doxa \\[3pt]
+Ethnomethodology      & \citet{garfinkel1967}   & 1 & Practical action depends on seen-but-unnoticed background knowledge & Background expectancies \\[3pt]
+Legibility            & \citet{scott1998}       & 2 & Authorities simplify complex local realities to make them administratively legible & High-modernist simplification \\[3pt]
+Systems theory        & \citet{luhmann1984}     & 2 & Social systems achieve operative closure; process only what their own coding scheme can represent & Operative closure \\[3pt]
+Information theory    & \citet{shannon1949}     & 3 & Channel capacity is finite; encoding for administrative transmission loses information & Mutual information \\[3pt]
+Cybernetics           & \citet{wiener1948}      & 3 & Feedback loops degrade when the signal is a representation of a representation & Second-order feedback \\[3pt]
+Goodhart's Law        & \citet{goodhart1975}    & 3 & Any observed statistical regularity collapses once pressure is placed upon it for control & Regulatory collapse \\[3pt]
+Knowledge problem     & \citet{hayek1945}       & 3 & Knowledge is dispersed and local; centralization cannot aggregate it without loss & Dispersed knowledge \\[3pt]
+Manifest/latent functions & \citet{merton1957}  & 4 & Manifest functions (stated purpose) vs.\ latent functions (legitimation, compliance) & Latent function \\[3pt]
+Accountability        & \citet{garfinkel1967}   & 4 & Actions are made accountable through their representation, not their execution & Accountable performance \\[3pt]
+Metric fixation       & \citet{muller2018}      & 4 & Replacement of judgment by measurement as an organizational end in itself & Metric fixation \\[3pt]
+Exit/voice/loyalty    & \citet{hirschman1970}   & 5 & When conditions deteriorate, capable practitioners exit rather than voice & Voice suppression \\[3pt]
+Field heterodoxy      & \citet{bourdieu1984}    & 5 & Heterodox challenge to field doxa from inside the field & Heterodox signal \\
+\bottomrule
+\end{tabular}
+\note{The addition of Stage~5 and the Hirschman and Bourdieu heterodoxy entries
+reflects the REFORMER finding from Paper~II.}
+\end{table}
+
+\subsection{Stage 1 --- Positional Blindness}
+
+\citet{bourdieu1984} argues that each social field produces a \emph{doxa}: a
+body of practical knowledge that is generated through participation in that
+field and that cannot be transmitted to observers positioned outside it. The
+software engineer's understanding of a distributed system --- how it fails, what
+kinds of degradation are reversible, where the real performance constraints are
+--- is doxic in this sense. It is not written down in a form accessible to
+management, not because practitioners are withholding it, but because the
+knowledge only exists as a competence constituted by practice. It cannot survive
+the encoding required to transmit it through an administrative channel.
+
+\citet{garfinkel1967} adds the complementary observation that practical action
+depends on \emph{seen-but-unnoticed background knowledge}: the vast array of
+shared assumptions, contextual interpretations, and tacit orientations that
+participants take for granted but that constitute the actual texture of work.
+These background expectations are not articulable as rules or procedures; they
+are the pre-reflective ground on which competent practice stands.
+
+A KPI designer positioned outside the field of practice cannot access the doxa.
+The metric they design captures legible proxies for the underlying activity ---
+counts, rates, thresholds --- not the knowledge itself. Stage~1 is the original
+epistemic gap, the necessary starting condition for everything that follows.
+
+\subsection{Stage 2 --- Legibility Compression}
+
+\citet{scott1998} demonstrates that centralized authorities systematically
+simplify complex local realities to make them legible to administrative systems.
+The simplification is not incidental but constitutive: the categories of the
+administrative system determine what can be seen. What cannot be fitted into
+those categories does not appear in the administrative record and therefore, from
+the perspective of the administrative system, does not exist.
+
+\citet{luhmann1984} provides the systems-theoretic account of the same process.
+Social systems achieve operative closure: they process communications through
+their own coding scheme and can only respond to inputs that have been encoded in
+a form the system can process. The management system's coding scheme is the
+metric. It can process information about target proximity, trend direction, and
+benchmark comparison. It cannot process information that has not been encoded in
+metric form.
+
+Every formalization excludes. The excluded content is precisely the tacit
+knowledge that constitutes Stage~1's doxa. Legibility compression is therefore
+not a design flaw to be corrected but a structural consequence of the positional
+relation between the measuring system and the system being measured.
+
+\subsection{Stage 3 --- Channel Degradation}
+
+Three traditions converge on Stage~3.
+
+\citet{goodhart1975} observes that any statistical regularity that has been
+observed will tend to collapse once pressure is placed upon it for control
+purposes. When a metric becomes a target, the behavior of the system being
+measured changes: practitioners learn what the metric responds to and begin to
+optimize for metric outcomes rather than the underlying state the metric was
+designed to track. The statistical correlation between metric and system state
+that originally motivated the metric dissolves.
+
+\citet{hayek1945} argues that the knowledge relevant to economic coordination is
+dispersed across millions of individual actors and is inherently local, tacit,
+and situation-specific. Centralized systems cannot aggregate this knowledge
+without losing the features that make it valuable. The same argument applies to
+knowledge work: the knowledge relevant to software system health is distributed
+across practitioners and cannot be transmitted upward through a metric channel
+without the loss that constitutes Stage~2.
+
+\citet{shannon1949} provides the formal framework. A communication channel has
+finite capacity. When a signal is encoded for administrative transmission, the
+encoding process necessarily discards information that cannot be represented in
+the channel's format. \citet{wiener1948} extends this: when the signal being fed
+back through a control loop is a representation of a representation --- a metric
+about a metric, a report about a dashboard --- the mutual information between the
+signal and the underlying system state degrades with each layer of
+representation.
+
+Channel degradation is the accumulation of these three processes: the behavioral
+response to targets (Goodhart), the structural loss in transmission (Shannon),
+and the compounding degradation through layers of representation (Wiener).
+
+\subsection{Stage 4 --- Ritual Capture}
+
+\citet{merton1957} distinguishes manifest functions (the stated purposes of a
+social institution) from latent functions (its actual social consequences,
+unrecognized by participants). A metric's manifest function is to inform
+decisions about system state. Its latent functions include legitimating
+management decisions, demonstrating compliance to external auditors, providing
+career protection for those who meet targets, and sustaining the appearance of
+rational control.
+
+When the manifest function fails --- when the metric no longer tracks what it
+was designed to track --- the latent functions can sustain the metric's social
+life indefinitely. The metric continues to be produced, tracked, and reported
+not because it informs decisions but because it performs legitimacy.
+
+\citet{garfinkel1967}'s account of accountability reinforces this: organizational
+actions are made accountable through their representation, not their execution.
+Practitioners learn that what matters is not what they do but how they can
+account for what they do in terms the management system can process. The
+performance shifts from system work to metric work.
+
+\citet{muller2018} documents the consequences of this shift as \emph{metric
+fixation}: the organizational replacement of judgment by measurement as an end
+in itself. Metric fixation is not a pathological exception but the stable
+equilibrium of Stage~4.
+
+Ritual capture is the state in which only the latent function remains: the metric
+produces output, is reviewed in meetings, appears in dashboards, and triggers
+organizational responses --- but the output is decoupled from the state of the
+system it was designed to represent.
+
+\subsection{Stage 5 --- Reform Resistance}
+
+The four-stage account predicted complete epistemic transfer as the stable
+endpoint of the mechanism. Paper~II revealed a complication: a class of
+practitioners is detectable in organizational language corpora who have already
+diagnosed ritual capture and are transmitting heterodox signals through
+available channels. This finding requires a fifth stage that explains what
+happens to these practitioners.
+
+\citet{hirschman1970}'s framework identifies three responses available to
+participants when the quality of an organization deteriorates: \emph{exit}
+(leave), \emph{voice} (attempt to reform from within), and \emph{loyalty}
+(remain without attempting to change). Hirschman's central paradox is that the
+practitioners most capable of productive voice --- those with the deepest
+knowledge of what is going wrong, the strongest evidence for the heterodox
+diagnosis, and the most credible reform proposals --- are typically those with
+the most portable skills and the lowest cost of exit. They are therefore the
+practitioners who face the weakest incentive to remain and voice.
+
+\citeauthor{bourdieu1984}'s (\citeyear{bourdieu1984}) theory of field heterodoxy
+provides the structural complement. A heterodox challenge is a challenge to a
+field's doxa from inside the field --- from a participant who has sufficient
+investment in the field to have acquired its doxa but who uses that doxa to
+question the field's own assumptions. The REFORMER discovered in Paper~II is a
+heterodox practitioner in precisely this sense: they have sufficient doxa to
+detect the decoupling between metric and system state, and they have chosen voice
+over exit by transmitting that diagnosis through an available channel.
+
+Stage~5 is the organizational mechanism that transforms REFORMERs into exiters
+or cynics. When a practitioner transmits a heterodox signal --- a postmortem
+that attributes a failure to metric optimization rather than technical debt, a
+retrospective that names the gap between velocity numbers and actual throughput
+--- the operative closure of Stage~2 classifies it as noise. The signal is not
+suppressed through explicit censorship but through structural non-responsiveness:
+it does not fit the coding scheme, so it does not generate a response. The
+practitioner learns that voice is not productive. They exit, fall silent, or
+become cynics who retain the diagnostic knowledge but abandon the belief that
+voice is possible.
+
+%% ─────────────────────────────────────────────────────────────────────────────
+\section{Empirical Evidence Read Through the Mechanism}
+\label{sec:evidence}
+%% ─────────────────────────────────────────────────────────────────────────────
+
+The mechanism synthesized in Section~\ref{sec:mechanism} makes testable
+predictions about the distribution of observable phenomena across organizations
+that measure knowledge work with KPIs. The following subsections read four
+bodies of evidence through the mechanism. Data draw primarily on the 2023--2024
+DORA State of DevOps Reports \citep{dora2023,dora2024}, Haystack Analytics
+\citep{haystack2021}, JetBrains \citep{jetbrains2023}, Gallup \citep{gallup2023},
+Deloitte \citep{deloitte2023}, and the corpus analysis from Paper~II.
+
+\subsection{Stages 1--2: Developer Burnout as Positional Cost}
+
+If Stage~1 is correct that doxic knowledge cannot be transmitted to the
+measuring layer, practitioners who hold that knowledge should experience a
+distinctive form of occupational stress: not the stress of incompetence, but the
+stress of competence that cannot be exercised or communicated within the
+institutional frame.
+
+The burnout statistics are consistent with this prediction. \citet{haystack2021}
+reports that eighty-three percent of developers report work-related burnout.
+\citet{jetbrains2023} reports seventy-three percent report career burnout.
+\citet{gallup2023} finds that burned-out employees are two and a half times more
+likely to seek alternative employment.
+
+The pattern is consistent with Stage~1: the positional cost of holding doxa
+in an organization whose measurement system cannot access it. Practitioners who
+know what is actually happening and cannot communicate that knowledge through
+official channels experience that gap as a structural feature of their position,
+not as a personal failure.
+
+\subsection{Stage 3: DORA Performance Cluster Contraction}
+
+The 2024 DORA report \citep{dora2024} documents an anomaly in the distribution
+of DevOps performance across organizations. The high-performance cluster
+contracted from thirty-one percent to twenty-two percent of respondents in a
+single year. The low-performance cluster expanded correspondingly. For the first
+time in the DORA longitudinal series, the medium-performance cluster did not
+serve as a pathway to the high-performance tier: organizations were not
+graduating from medium to high, but sliding from medium to low.
+
+This is the population-level signature of Stage~3 channel degradation. If
+Goodhartian pressure is applied broadly enough across an industry --- if the same
+DevOps metrics are adopted as targets across thousands of organizations
+simultaneously --- the metrics will cease to function as channels for learning
+and become channels for gaming across the industry simultaneously. The
+performance distribution bifurcates rather than progresses.
+
+\subsection{Stage 4: AI Tooling Adoption Anomaly}
+
+The 2024 DORA report \citep{dora2024} records that for the second consecutive
+year, AI tooling adoption correlated with worsened delivery performance across
+adopting organizations. Throughput declined one and a half percent and stability
+declined seven and two-tenths percent in AI-adoption teams.
+
+This is the signature pattern of ritual capture applied to a practice rather
+than a metric. AI tooling adoption functioned as a compliance performance ---
+demonstrating organizational modernity to investors, boards, and management
+layers --- rather than as a capability improvement. The latent function of
+adoption (signaling) displaced its manifest function (improving delivery). The
+operational consequence was negative.
+
+\subsection{Stage 5: McKinsey as Reform Resistance Case Study}
+
+The McKinsey developer productivity controversy of 2023 displays all five stages
+of the mechanism simultaneously, with the Stage~5 dynamics unusually visible
+because the events played out in public channels.
+
+Stages~1 through~4 are present in the McKinsey framework's design, as analyzed
+by \citet{north2023} and \citet{orosz2023}: a positionally external framework
+\citep[Stage~1]{bourdieu1984} that compresses the complexity of software
+contribution into legible scores \citep[Stage~2]{scott1998}, creating
+Goodhartian pressure that degrades the channel \citep[Stage~3]{goodhart1975},
+and producing a measurement apparatus whose latent legitimating function
+\citep[Stage~4]{merton1957} outlasts its epistemic validity.
+
+Stage~5 is visible in the organized institutional response to North and Orosz
+and Beck: the documented attempt to suppress the heterodox signal through
+authority assertion rather than argument. \citet{north2023} and
+\citet{orosz2023} are classic REFORMER documents. They are written from inside
+the field of practice, with sufficient doxa to identify the decoupling, and they
+transmit the heterodox signal through a public channel (professional blog,
+newsletter) after the internal channel failed. Paper~II confirms this in the
+corpus: the North (2023) document scores at $r_{\mathrm{norm}} \approx 0.00$
+on the RD instrument --- pure system-referential language from a practitioner
+with complete doxa.
+
+%% ─────────────────────────────────────────────────────────────────────────────
+\section{The Formal Model: V(\emph{m},\emph{O},\emph{t})}
+\label{sec:V}
+%% ─────────────────────────────────────────────────────────────────────────────
+
+\subsection{Grounding in Information Theory}
+
+A KPI is formally a communication channel. It transmits a signal about system
+state $S$ to the management layer $M$. Shannon's mutual information
+$I(S; M)$ is the natural formal measure of the channel's informational content:
+the degree to which the signal received at $M$ reduces uncertainty about $S$.
+
+Ritual capture is, in information-theoretic terms, the condition in which
+$I(S; M)$ approaches zero while the channel continues to transmit. The metric
+produces output --- numbers appear on dashboards, reports are filed, targets are
+met or missed --- but the output carries negligible information about system
+state $S$. The channel is active but informationally empty.
+
+$\Vm$ is designed to estimate $I(S; M)$ from observable organizational
+variables without requiring direct access to the true state $S$. It decomposes
+into two factors: channel integrity $\Cm$, which estimates the information
+preservation capacity of the metric channel, and residual capture $\Rm$, which
+estimates the degree to which the channel has already been colonized by the
+latent function.
+
+\subsection{Channel Integrity C(\emph{m},\emph{O})}
+
+Channel integrity captures the degree to which the metric output reliably
+reflects system state after accounting for gaming susceptibility, incentive
+pressure, response latency, and aggregation loss.
+
+The channel integrity formula is:
+
+\begin{equation}
+\Peff(m,O) = P(m) \cdot (2 - O)
+\label{eq:peff}
+\end{equation}
+
+\begin{equation}
+\Cm = 1 - \bigl[\alpha \cdot G(m) \cdot \Peff + \beta \cdot L(m) + \gamma \cdot A(m)\bigr]
+\label{eq:channel}
+\end{equation}
+
+\noindent with $\alpha = 0.55$, $\beta = 0.25$, $\gamma = 0.20$, where:
+\begin{itemize}
+\item $G(m) \in [0,1]$: gaming susceptibility of metric $m$ --- how easily
+  practitioners can improve the metric's output without improving the underlying
+  system state \citep{goodhart1975,campbell1976};
+\item $L(m) \in [0,1]$: detection lag --- the normalized delay between a change
+  in system state and the corresponding change in metric output
+  \citep{wiener1948};
+\item $A(m) \in [0,1]$: aggregation loss --- the information lost when
+  individual-level observations are aggregated into a single metric value
+  \citep{shannon1949,espeland1998};
+\item $P(m) \in [0,1]$: incentive pressure --- the organizational pressure
+  applied to the metric as a target \citep{goodhart1975,strathern1997};
+\item $O \in [0,1]$: Westrum organizational culture score, where $O = 1.0$
+  denotes a generative culture and $O = 0.0$ denotes a pathological culture
+  \citep{westrum2004}.
+\end{itemize}
+
+The $G \times \Peff$ interaction term is multiplicative, reflecting the Goodhartian
+insight that gaming susceptibility is only operationally lethal under incentive
+pressure: a highly gameable metric in a generative organization with no incentive
+pressure causes minimal channel degradation. The culture adjustment
+$\Peff = P \cdot (2 - O)$ implements this: a generative organization with $O = 1.0$
+experiences effective pressure equal to nominal pressure; a pathological
+organization with $O = 0.0$ experiences double the nominal pressure, because
+pathological cultures amplify the consequences of metric pressure through
+fear-based compliance.
+
+The weight structure ($\alpha = 0.55$) reflects the dominant role of the
+Goodhartian interaction: gaming under pressure is the primary channel degradation
+mechanism, as documented across all traditions reviewed in
+Section~\ref{sec:mechanism}. Latency ($\beta = 0.25$) and aggregation loss
+($\gamma = 0.20$) contribute as structural background conditions \citep{weick1995}.
+
+\subsection{Ritual Capture R(\emph{m},\emph{t})}
+
+The ritual capture component $\Rm$ estimates the degree to which the metric's
+channel has been colonized by the latent function at time $t$. It is composed
+from three sub-dimensions:
+
+\begin{equation}
+\Rm = 1 - \frac{R_1 + R_2 + R_3}{3}
+\label{eq:capture}
+\end{equation}
+
+where:
+\begin{itemize}
+\item $R_1 \in [0,1]$: \emph{practitioner predictability gap} --- the degree to
+  which practitioners can predict metric outputs without reference to underlying
+  system state. $R_1 = 1.0$ indicates no predictability gap (metric outputs are
+  surprising, informationally rich); $R_1 = 0.0$ indicates full predictability
+  (practitioners know the number before looking, because it is gamed);
+\item $R_2 \in [0,1]$: \emph{detection lag} --- the normalized time delay
+  between a real system event (incident, degradation, improvement) and the
+  corresponding change in metric output. $R_2 = 1.0$ indicates immediate
+  detection; $R_2 = 0.0$ indicates that the metric is chronically late, as
+  confirmed empirically in Paper~II for high-capture metrics (eighteen to
+  nineteen day lags) versus the change failure rate control ($-1.4$ hours,
+  metric-led);
+\item $R_3 \in [0,1]$: \emph{documentation displacement} --- the degree to
+  which documents associated with the metric have shifted from system-referential
+  to metric-referential register. $R_3 = 1.0$ indicates no displacement;
+  $R_3 = 0.0$ indicates complete displacement, which the RD instrument quantifies
+  directly.
+\end{itemize}
+
+Each sub-dimension is scored on the convention that 1.0 is best (no capture) and
+0.0 is worst (full capture). $\Rm$ is then the complement of their mean: a high
+$\Rm$ indicates high residual capture, a low $\Rm$ indicates the metric is
+functioning without significant ritual colonization. The C-first, R-lagging
+degradation sequence predicted by the mechanism --- channel integrity declines
+first as gaming substitution accumulates; ritual capture rises as a lagging
+consequence --- is confirmed in Paper~II's trajectory analysis
+(Section~\ref{sec:examples}).
+
+\subsection{The Quadrant Space and V(\emph{m},\emph{O},\emph{t})}
+
+The validity score combines both components:
+
+\begin{equation}
+\Vm = \Cm \cdot (1 - \Rm)
+\label{eq:validity}
+\end{equation}
+
+The $C \times (1 - R)$ structure means that high validity requires both high
+channel integrity and low ritual capture. A metric can have high channel
+integrity (the channel is structurally sound) but high ritual capture (the
+channel is carrying the wrong signal); the $\Vm$ score will be low in both
+cases.
+
+Table~\ref{tab:quadrant} shows the quadrant space defined by the $C$ and $R$
+components.
+
+\begin{table}[htbp]
+\centering
+\caption{The $C \times R$ Quadrant Space}
+\label{tab:quadrant}
+\small
+\begin{tabular}{L{1.8cm} C{1.5cm} C{1.5cm} C{1.5cm} L{3.0cm} L{3.5cm}}
+\toprule
+\textbf{Quadrant} & \textbf{$C$ range} & \textbf{$R$ range} &
+\textbf{$V$ range} & \textbf{Interpretation} & \textbf{Organizational response} \\
+\midrule
+VALID     & ${\geq}0.7$ & ${\leq}0.3$ & ${>}0.70$    & Metric functioning as designed & Monitor \\[4pt]
+DEGRADED  & ${<}0.7$    & ${\leq}0.3$ & $0.40$--$0.70$ & Channel degrading; gaming beginning & Diagnose $G \times P$ interaction \\[4pt]
+CAPTURED  & ${\geq}0.7$ & ${>}0.3$    & $0.20$--$0.40$ & Ritual without channel decay; documentation displaced & Audit measurement practices \\[4pt]
+RITUAL    & ${<}0.7$    & ${>}0.3$    & ${<}0.40$    & Full ritual capture; epistemic transfer complete & Replace or decommission \\
+\bottomrule
+\end{tabular}
+\note{Threshold values reflect the weight structure of Equation~\ref{eq:channel}
+and the empirical discrimination confirmed in Paper~II.}
+\end{table}
+
+%% ─────────────────────────────────────────────────────────────────────────────
+\section{The Linguistic Model: RD(\emph{m},\emph{t})}
+\label{sec:RD}
+%% ─────────────────────────────────────────────────────────────────────────────
+
+\subsection{Theoretical Grounding}
+
+Ritual capture leaves detectable traces in organizational language before it
+surfaces in official metric scores or practitioner surveys. The theoretical
+argument follows from the mechanism. When practitioners stop believing that a
+metric tracks what it purports to track, they stop writing about the underlying
+system in documents associated with that metric. The language of system-state
+reasoning --- technical vocabulary, causal attribution, failure mode analysis ---
+declines. The language of metric-tracking --- target proximity, compliance
+confirmation, benchmark comparison --- increases.
+
+This is the linguistic signature of epistemic transfer: the metric-referential
+register displaces the system-referential one. \citet{garfinkel1967}'s
+ethnomethodological account explains why: practitioners make their actions
+accountable through the language available to them in their institutional
+context. As the institutional context shifts from system reasoning to metric
+compliance, the language of accountability follows. \citet{luhmann1984}'s
+operative closure account explains the mechanism of displacement: the management
+system can only process communications encoded in its own coding scheme. System-
+referential language is progressively excluded because it does not fit the code.
+
+The RD instrument exploits this displacement as a measurement signal. If
+organizational documents associated with metric $m$ at time $t$ show a high
+ratio of metric-referential to system-referential vocabulary, the instrument
+infers high ritual capture. The inference is grounded in the mechanism, not
+merely in the statistical pattern.
+
+\subsection{The Seed Lexicon}
+
+Table~\ref{tab:lexicon} shows the three registers of the RD lexicon and their
+theoretical interpretation.
+
+\begin{table}[htbp]
+\centering
+\caption{The $\RD$ Seed Lexicon}
+\label{tab:lexicon}
+\small
+\begin{tabular}{L{2.8cm} L{6.0cm} L{4.5cm}}
+\toprule
+\textbf{Register} & \textbf{Example terms} & \textbf{Sociological interpretation} \\
+\midrule
+System-referential (25 terms) &
+cascades, failure mode, root cause, race condition, error rate, technical debt,
+latency spike, retry storm, memory leak, backpressure &
+\citet{garfinkel1967}: seen-but-unnoticed technical knowledge; doxic vocabulary
+of field participants \\[6pt]
+Metric-referential (20 terms) &
+on track, points delivered, target met, benchmark, OKR status, burn rate,
+velocity trend, sprint goal, coverage threshold, delivery cadence &
+\citet{luhmann1984}: operative closure coding; vocabulary legible to the
+management system's coding scheme \\[6pt]
+Ritual-signal (20 terms) &
+as per our KPIs, the dashboard shows, consistent with targets, hitting our
+numbers, in line with forecasts, the metrics confirm &
+\citet{merton1957}: latent function performance; language that performs
+compliance without transmitting system-state information \\
+\bottomrule
+\end{tabular}
+\note{Lexicon v1.1 contains twenty-five system-referential, twenty
+metric-referential, and twenty ritual-signal terms. The 351$\times$ discrimination
+ratio and near-zero anchor score for the \citet{north2023} document confirm that
+the lexicon captures the predicted register shift.}
+\end{table}
+
+\subsection{The RD(\emph{m},\emph{t}) Formula}
+
+Let $d$ denote a document in the corpus associated with metric $m$ at period
+$t$. The raw referential displacement for document $d$ is:
+
+\begin{equation}
+\mathrm{RD}(d) = \frac{(\text{metric-referential tokens}) + (\text{ritual-signal tokens})}{(\text{system-referential tokens}) + \varepsilon}
+\label{eq:rd_doc}
+\end{equation}
+
+\noindent with $\varepsilon = 0.001$ to prevent division by zero in pure
+system-referential documents (such as the \citealt{north2023} anchor, which
+contains zero metric-referential tokens).
+
+The metric-level score aggregates over the document corpus:
+
+\begin{equation}
+\RD = \overline{\mathrm{RD}(d)} \quad \text{across documents for metric } m \text{ at period } t
+\label{eq:rd_metric}
+\end{equation}
+
+Because $\RD$ is unbounded from above (pure ritual documents have very high
+raw scores), a normalized form maps to $[0,1]$ for comparability with $\Vm$:
+
+\begin{equation}
+r_{\mathrm{norm}}(m,t) = 1 - \frac{1}{1 + \RD}
+\label{eq:rnorm}
+\end{equation}
+
+The normalization is monotone increasing in $\RD$: $r_{\mathrm{norm}} = 0$
+when $\RD = 0$ (pure system-referential document) and $r_{\mathrm{norm}}
+\to 1$ as $\RD \to \infty$. The North (2023) anchor document produces
+$\RD \approx 0.000$ and $r_{\mathrm{norm}} \approx 0.000$; the McKinsey (2023)
+framework document produces $\RD \approx 14{,}000$ and
+$r_{\mathrm{norm}} \approx 1.000$.
+
+\subsection{Document Collection Protocol}
+
+The RD instrument requires documents to be classified into three categories
+based on their production context:
+
+\textbf{Category A} (metric report documents): sprint reviews, OKR updates,
+quarterly business review decks, dashboard commentary. High RD expected. Category~A
+documents confirm Stage~4 ritual capture when they score high; they are not
+diagnostically informative about Stage~3 degradation because they are produced
+within the metric-referential frame by design.
+
+\textbf{Category B} (system reasoning documents): postmortems, architectural
+decision records, incident reports. Low RD expected. Rising RD in Category~B
+documents is the strongest available ritual capture signal: it indicates that
+even practitioners writing about system failures have adopted the metric-
+referential register, meaning the register shift has penetrated to the production
+context that should be most resistant to it.
+
+\textbf{Category C} (mixed documents): retrospectives, planning sessions, team
+health checks. Variable RD; most sensitive diagnostically. REFORMER signals
+appear in Category~C documents: practitioners using system-referential language
+in a context that the management system expects to produce metric-referential
+output are transmitting a heterodox signal, whether or not they intend to.
+
+%% ─────────────────────────────────────────────────────────────────────────────
+\section{The Combined Signal Model and the REFORMER}
+\label{sec:combined}
+%% ─────────────────────────────────────────────────────────────────────────────
+
+\subsection{Theoretical Motivation}
+
+The RD instrument and the LLM pragmatic classifier produce independent estimates
+of ritual capture via different analytical paths. The RD instrument is
+lexicographic: it counts vocabulary frequencies. The LLM pragmatic classifier
+assesses what the author is doing with the language --- the illocutionary force
+of the document rather than its lexical surface. These two paths will agree for
+most documents and diverge for diagnostically significant minority cases.
+
+Two divergence patterns have theoretical meaning.
+
+\emph{DIAGNOSTIC} divergence occurs when RD is high but LLM is low: a document
+uses metric-referential vocabulary in an analytically critical mode. The
+practitioner is writing about metrics --- using metric vocabulary --- but from a
+stance of critical distance rather than compliance performance. The RD lexicon
+fires on the vocabulary without capturing the pragmatic stance.
+
+\emph{REFORMER} divergence occurs when LLM is high but RD is low: a practitioner
+is writing critically about ritual capture using system-referential language.
+The document is about the gap between metric and system state, written from the
+perspective of someone who can see the gap. The LLM classifier detects the topic
+and pragmatic orientation; the RD lexicon does not fire because the language is
+system-referential, not metric-referential.
+
+\subsection{Signal Space Definition}
+
+Let $S_{\mathrm{RD}} = r_{\mathrm{norm}}(m,t)$ and
+$S_{\mathrm{LLM}} \in [0,1]$ denote the normalized ritual capture scores from
+the two instruments. Table~\ref{tab:combined} defines the quadrant space.
+
+\begin{table}[htbp]
+\centering
+\caption{Combined Signal Model: Two-Dimensional Quadrant Space}
+\label{tab:combined}
+\small
+\begin{tabular}{L{2.2cm} C{2.2cm} C{2.2cm} L{5.0cm}}
+\toprule
+\textbf{Quadrant} & \textbf{$S_{\mathrm{RD}}$} & \textbf{$S_{\mathrm{LLM}}$} &
+\textbf{Interpretation and action} \\
+\midrule
+RITUAL CONFIRMED & High & High & Both instruments agree on capture. Strong signal; act on $\Vm$ score. \\[4pt]
+DIAGNOSTIC       & High & Low  & RD fires on metric vocabulary in analytical context. Audit document purpose; likely false positive in RD. \\[4pt]
+REFORMER         & Low  & High & Practitioner detecting capture in system-referential language. REFORMER signal; initiate human review. \\[4pt]
+VALID CONFIRMED  & Low  & Low  & Both instruments agree on validity. Monitor. \\
+\bottomrule
+\end{tabular}
+\note{High/low threshold: $S > 0.50$ is high; $S \leq 0.50$ is low. Calibrate
+to corpus distribution in deployment.}
+\end{table}
+
+When the absolute difference $|\Delta| = |S_{\mathrm{RD}} - S_{\mathrm{LLM}}|
+\leq 0.25$ (instruments agree), the ensemble signal is:
+
+\begin{equation}
+S_{\mathrm{combined}} = \tfrac{1}{2} S_{\mathrm{RD}} + \tfrac{1}{2} S_{\mathrm{LLM}}
+\label{eq:combined}
+\end{equation}
+
+When $|\Delta| > 0.25$ (instruments diverge), the quadrant classification
+overrides the numeric score. The divergence itself is the primary signal: it
+means the two instruments are detecting different things in the same document,
+and human review is required to determine which is correct. The REFORMER
+quadrant is particularly important: it is the only quadrant that contains
+signals that the RD instrument cannot detect alone.
+
+Paper~II confirms the combined signal model at $r(\mathrm{LLM},\mathrm{RD})
+= 0.958$, Spearman $\rho = 0.844$ across twenty-nine documents, with the
+REFORMER quadrant populated by exactly the documents theoretically predicted to
+fall there.
+
+%% ─────────────────────────────────────────────────────────────────────────────
+\section{The REFORMER: A Theory of Internal Reform Capacity}
+\label{sec:reformer}
+%% ─────────────────────────────────────────────────────────────────────────────
+
+\subsection{Definition}
+
+A REFORMER is a practitioner who simultaneously satisfies three structural
+conditions:
+
+\begin{enumerate}
+\item \textbf{Sufficient doxa}: the practitioner has acquired field-specific
+  tacit knowledge through genuine participation in the field of practice. They
+  have enough doxa to detect the decoupling between metric and system state ---
+  to notice that the number no longer tracks the thing.
+
+\item \textbf{Voice over exit}: the practitioner has chosen internal reform
+  attempt rather than departure. They remain in the organization and transmit
+  the heterodox signal through an available channel rather than exiting.
+
+\item \textbf{Access to a channel}: the practitioner has access to a channel
+  through which the heterodox signal can be transmitted --- internal (a
+  retrospective, a postmortem, an architectural decision record) or external
+  (a blog post, a professional forum, a technical newsletter).
+\end{enumerate}
+
+All three conditions are necessary. A practitioner with sufficient doxa who has
+exited is a former REFORMER (an exiter). A practitioner with sufficient doxa who
+has chosen silence is a cynic. A practitioner who has chosen voice but lacks
+sufficient doxa is an advocate without evidence. Only the conjunction of all
+three defines the REFORMER.
+
+\subsection{What Distinguishes the REFORMER from Adjacent Classes}
+
+The REFORMER occupies a specific position in the organizational ecology of
+epistemic transfer that distinguishes it from superficially similar roles.
+
+\textbf{The burned-out practitioner} experiences epistemic transfer as personal
+suffering --- as the gap between what they know and what the organization can
+hear. But the burned-out practitioner has not necessarily formulated a heterodox
+signal. They have diagnosed their own condition, not the organizational
+mechanism. Many burned-out practitioners become REFORMERs; many do not
+\citep{gallup2023}.
+
+\textbf{The cynic} has diagnosed the organizational pathology and has concluded
+that voice is not productive. The cynic shares the REFORMER's diagnostic
+capacity but has abandoned the commitment to voice. Cynics are former REFORMERs
+at Stage~5's second waypoint: they tried voice, were not heard, and withdrew.
+Their retained doxa represents latent organizational recovery capacity that
+Stage~5 has rendered temporarily inaccessible.
+
+\textbf{The exiter} is the REFORMER after Stage~5 suppression completes. They
+chose voice, were not heard, and left. Their departure removes the organization's
+recovery capacity along with their doxa. The Hirschman paradox
+\citep{hirschman1970} predicts that exiters will be disproportionately the
+most capable REFORMERs: the strongest doxa, the most credible heterodox signal,
+the most portable skills, the lowest cost of exit.
+
+\textbf{The whistleblower} is a REFORMER who has bypassed internal channels and
+transmitted the heterodox signal externally to an audience with institutional
+power. \citet{north2023} and \citet{orosz2023} are whistleblower documents: they
+took the heterodox signal about the McKinsey framework to a public professional
+audience after internal channels failed.
+
+\subsection{The REFORMER's Trajectory Under Stage 5 Pressure}
+
+When a REFORMER transmits a heterodox signal through an internal channel, the
+operative closure of Stage~2 classifies it as noise. The signal does not fit
+the management system's coding scheme; it therefore does not generate an
+organizational response. The REFORMER experiences the absence of response.
+
+Three trajectories are then available \citep{hirschman1970}:
+
+\begin{enumerate}
+\item \textbf{Persistence}: the REFORMER continues to transmit the same signal
+  through the same channel, hoping that repetition will eventually generate a
+  response. Persistence is costly in social capital and psychic resources; it
+  is the trajectory most likely to end in burnout and eventual exit.
+
+\item \textbf{Escalation and externalization}: the REFORMER changes channel ---
+  escalates to a higher internal channel or externalizes to a professional
+  community. Externalization is what converts an internal REFORMER into a
+  whistleblower. It is also what makes the REFORMER signal detectable in
+  Category~C corpus documents that reach public audiences.
+
+\item \textbf{Withdrawal}: the REFORMER stops transmitting the heterodox signal.
+  They become a cynic. The doxa is retained; the commitment to voice is
+  abandoned.
+\end{enumerate}
+
+The organizational consequence of Stage~5 is non-linear. Each REFORMER who
+exits or becomes a cynic raises the suppression threshold for the next REFORMER:
+the organization becomes progressively less capable of hearing heterodox signals
+because the practitioners most capable of transmitting them are no longer
+present. The practitioners who remain are increasingly those with low exit
+options --- lower doxa, lower portable skills, higher dependence on the
+organization's legitimating function. The organization's epistemic condition
+degrades faster as Stage~5 progresses than Stage~3 and Stage~4 alone would
+predict, because Stage~5 removes the practitioners who could halt the process.
+
+\subsection{Detectability and Recovery}
+
+The theoretical claim this paper advances is that REFORMER signals are detectable
+in organizational language before Stage~5 suppression completes. A practitioner
+who has diagnosed ritual capture will write about it, however obliquely: in a
+retrospective that names the gap between velocity numbers and actual team
+throughput, in a postmortem that attributes a failure to metric optimization
+rather than technical causes, in a planning session that questions whether the
+sprint goal reflects anything real about delivery capacity.
+
+Paper~II confirms this claim empirically. The \texttt{catC\_velocity\_trap}
+document scores in the REFORMER quadrant: $S_{\mathrm{LLM}} = 0.920$,
+$r_{\mathrm{norm}} = 0.617$. The LLM classifier detects the pragmatic stance
+of critical diagnosis; the RD instrument fires at intermediate level because
+the document discusses metrics while using a mix of system-referential and
+metric-referential vocabulary.
+
+The recovery implication is direct. An organization that can identify its
+REFORMERs before Stage~5 suppression completes has identified the practitioners
+with the doxa-level knowledge and the institutional motivation to reverse
+epistemic transfer. They are not the noisiest voices in the organization ---
+they are typically among the quieter ones, writing carefully in the spaces
+that the management system's coding scheme does not closely monitor. But they
+are the most epistemically valuable practitioners the organization has, precisely
+because they are among the few who can see both the metric layer and the system
+layer simultaneously.
+
+%% ─────────────────────────────────────────────────────────────────────────────
+\section{Worked Examples: V(\emph{m},\emph{O},\emph{t}) and RD(\emph{m},\emph{t}) Applied}
+\label{sec:examples}
+%% ─────────────────────────────────────────────────────────────────────────────
+
+Table~\ref{tab:examples} applies both instruments to the four DevOps metrics
+analyzed in Paper~II, using the scored component values from the Paper~II
+dataset at the $t_1$ (mid-capture) period.
+
+\begin{table}[htbp]
+\centering
+\caption{Four Metrics: Component Scores, Validity, and RD Convergence}
+\label{tab:examples}
+\small
+\begin{tabular}{L{2.4cm} C{0.5cm} C{0.5cm} C{0.5cm} C{0.5cm} C{0.5cm} C{0.9cm} C{0.9cm} C{1.0cm} C{1.4cm} C{1.0cm}}
+\toprule
+\textbf{Metric} & $G$ & $L$ & $A$ & $P$ & $O$ &
+$\Cm$ & $\Rm$ & $\Vm$ & \textbf{Quadrant} & $r_{\mathrm{norm}}$ \\
+\midrule
+Sprint velocity        & 0.85 & 0.70 & 0.45 & 0.90 & 0.60 & 0.388 & 0.767 & 0.091 & RITUAL   & 0.890 \\
+Code coverage          & 0.75 & 0.65 & 0.55 & 0.85 & 0.60 & 0.443 & 0.747 & 0.112 & RITUAL   & 0.890 \\
+Deployment frequency   & 0.55 & 0.45 & 0.35 & 0.75 & 0.60 & 0.560 & 0.547 & 0.254 & CAPTURED & 0.410 \\
+Change failure rate    & 0.20 & 0.25 & 0.15 & 0.30 & 0.60 & 0.865 & 0.133 & 0.749 & VALID    & 0.031 \\
+\bottomrule
+\end{tabular}
+\note{$r_{\mathrm{norm}}$ values from Paper~II corpus analysis (twenty-nine
+documents, Lexicon v1.1). $O = 0.60$ reflects a borderline generative-to-
+bureaucratic culture in the scored team context. Component values scored at
+period $t_1$ (mid-capture).}
+\end{table}
+
+\subsection{Sprint Velocity --- RITUAL Confirmed}
+
+Sprint velocity scores $V = 0.091$ and $r_{\mathrm{norm}} = 0.890$: both
+instruments classify it as RITUAL. The primary driver is high gaming
+susceptibility ($G = 0.85$) under strong incentive pressure ($P = 0.90$),
+producing an effective pressure of $\Peff = 0.90 \times (2 - 0.60) = 1.26$,
+which exhausts most of the channel integrity budget before latency and
+aggregation are counted.
+
+Paper~II's lag detection analysis confirms the classification: sprint velocity
+shows a mean detection lag of $+447.7$ hours across the five incidents analyzed,
+with one hundred percent of incidents showing metric-lagged detection. The
+metric was systematically late to every real system event by more than eighteen
+days. This is the operational consequence of a RITUAL-classified metric: the
+organization is using a signal that has lost informational contact with the
+system it purports to track. The trajectory analysis confirms the C-first
+degradation sequence: channel integrity declined $\Delta C = -0.573$ while
+ritual capture rose $\Delta R = +0.180$ across the observed trajectory, consistent
+with Goodhartian gaming accumulating first and ritual colonization following as
+a lagging consequence.
+
+\subsection{Code Coverage --- RITUAL Confirmed}
+
+Code coverage scores $V = 0.112$ and $r_{\mathrm{norm}} = 0.890$: same RITUAL
+classification as sprint velocity through a slightly different component
+profile. Gaming susceptibility is slightly lower ($G = 0.75$) but aggregation
+loss is higher ($A = 0.55$), reflecting the particular weakness of aggregate
+coverage percentages as a proxy for test quality: a codebase can reach ninety
+percent coverage with tests that assert nothing meaningful. Paper~II confirms a
+$+422.1$-hour detection lag, one hundred percent metric-lagged, structurally
+indistinguishable from sprint velocity.
+
+The trajectory analysis shows $\Delta C = -0.559$ and $\Delta R = +0.194$,
+confirming the C-first degradation sequence. Code coverage is arguably the more
+structurally fragile of the two RITUAL metrics because aggregation loss is
+constitutive rather than contingent: the coverage percentage discards the
+information about test quality that would make it diagnostic.
+
+\subsection{McKinsey Contribution Analysis Score --- RITUAL at Near-Zero Validity}
+
+The McKinsey Contribution Analysis Score \citep{mckinsey2023} is included as an
+external anchor for the upper bound of the RITUAL classification. Component
+estimation yields $V \approx 0.040$ at typical organizational deployment
+conditions, placing it well within the RITUAL quadrant with essentially no
+residual validity. The $\mathrm{RD}_{\mathrm{raw}} \approx 14{,}000$ for the
+McKinsey framework document confirms: this is the purest metric-referential
+document in the corpus, a document that contains virtually no system-referential
+vocabulary because it is not written by or for practitioners with system doxa.
+
+The McKinsey document is not a measurement of system state. It is a measurement
+of measurement activity --- a meta-metric whose manifest function is to produce
+legible contribution scores and whose latent function is to legitimize
+engineering headcount decisions to a management layer that has no other basis
+for evaluating individual engineering contribution. The document confirms Stage~4:
+the metric exists to perform the latent function; the manifest function was never
+achievable at the positional distance from which the framework was designed.
+
+\subsection{DORA Change Failure Rate --- VALID, Diagnostic Control}
+
+Change failure rate scores $V = 0.749$ and $r_{\mathrm{norm}} = 0.031$: both
+instruments classify it as VALID. The component profile shows why: low gaming
+susceptibility ($G = 0.20$), because failures are difficult to hide from the
+practitioners who experience them; low incentive pressure ($P = 0.30$), because
+organizations rarely set targets for failure rates in the way they set velocity
+or coverage targets; and low aggregation loss ($A = 0.15$), because the failure
+signal aggregates cleanly.
+
+Paper~II's lag detection analysis confirms the VALID classification through a
+structurally distinct pattern: change failure rate shows a mean detection lag of
+$-1.4$ hours --- the metric \emph{leads} incident detection rather than lagging
+it. This is what a valid diagnostic metric looks like: it detects real system
+events before the events have fully propagated to practitioner awareness. The
+paper~II trajectory analysis correctly classifies change failure rate as STABLE,
+confirming the instrument discriminates rather than uniformly condemning all
+measured metrics.
+
+%% ─────────────────────────────────────────────────────────────────────────────
+\section{Metric Nominalism as Structural Response}
+\label{sec:nominalism}
+%% ─────────────────────────────────────────────────────────────────────────────
+
+The five-stage mechanism establishes that KPI ritual capture is not a correctable
+measurement design error. It is a structural property of centralized measurement
+of complex knowledge work. The mechanism is not triggered by bad metric choices
+or poorly designed targets. It is triggered by the positional relation between
+the measuring layer and the practice being measured --- a relation that is
+constitutive of what it means to have a centralized measurement system.
+
+This diagnosis has implications for what an adequate organizational response
+looks like. The standard response to metric failure is metric redesign: replace
+the gameable metric with a less gameable one, reduce incentive pressure, improve
+data quality. These responses are improvements but they are not structural
+responses. They address Stage~3 channel degradation without addressing Stage~1
+positional blindness. The new metric will enter the same mechanism.
+
+\emph{Metric nominalism} is the structural response the mechanism requires. It
+is the formal institutional acknowledgment that metrics are names for target
+ranges, not measurements of system properties. A metric nominalist organization
+does not believe that its sprint velocity score represents the team's actual
+delivery capacity. It believes that it represents the team's performance on a
+target range called ``sprint velocity,'' and it treats the score as one signal
+among many that requires interpretation by practitioners with system doxa before
+it can inform decisions.
+
+Three institutional conditions metric nominalism requires:
+
+\begin{enumerate}
+\item \textbf{Interpretive authority}: authority over the interpretation of metric
+  outputs must be held by practitioners with direct system knowledge, not by
+  administrators who access the system only through metric representations.
+  This reverses the epistemic transfer: interpretation flows from practitioners
+  to metrics, not from metrics to decisions \citep{weick1995}.
+
+\item \textbf{Learning, not compliance}: measurement systems must be designed and
+  used for learning about system state, not for compliance performance. The
+  critical distinction is the direction of accountability: compliance-oriented
+  measurement holds practitioners accountable to metrics; learning-oriented
+  measurement holds metrics accountable to practitioners \citep{muller2018}.
+
+\item \textbf{Validity lifecycle management}: formal institutional acknowledgment
+  that metric validity is not a property but a lifecycle state. Metrics must be
+  periodically revalidated against system-state evidence, and metrics that fail
+  revalidation must be retired. The $\Vm$ and $\RD$ instruments provide the
+  machinery for revalidation.
+\end{enumerate}
+
+The Paper~II empirical findings add a fourth condition implied by the first
+three: \textbf{REFORMER protection}. The first condition --- interpretive
+authority held by practitioners with direct system knowledge --- requires
+institutional mechanisms for protecting REFORMER voice from Stage~5 suppression.
+A REFORMER whose heterodox signal is suppressed cannot exercise interpretive
+authority. An organization that protects REFORMER voice is an organization that
+keeps its epistemic recovery capacity operational.
+
+A metric that has completed the five-stage epistemic transfer process is not a
+tool for learning about a system. It is a liability: it consumes organizational
+attention, drives optimization for its own outputs, and produces confident
+misinformation about system state. The cost of confident misinformation scales
+with the degree to which decisions depend on the metric. For metrics that drive
+hiring, performance evaluation, architectural investment, or strategic planning,
+the cost can be organizational.
+
+An organization that has completed Stage~5 has not merely lost a metric. It has
+removed the practitioners with the knowledge to correct the error, because those
+practitioners are the ones whose doxa was sufficiently developed to detect it.
+The organization has optimized away its own epistemic recovery capacity.
+
+%% ─────────────────────────────────────────────────────────────────────────────
+\section{Conclusion}
+\label{sec:conclusion}
+%% ─────────────────────────────────────────────────────────────────────────────
+
+\citet{huizinga1919} used the image of autumn to describe the exhaustion of a
+civilization's animating impulse: not a sudden collapse but a slow draining of
+vitality from forms that continue to exist and be performed long after the life
+has gone out of them. The image translates precisely to KPI ritual capture.
+Autumn is not a state but a direction of travel with a predictable destination
+and, as this paper has shown, a computable rate of approach.
+
+The five-stage mechanism traces the trajectory from the first positional
+blindness --- the KPI designer who cannot access the doxa --- to the completed
+epistemic transfer, in which the metric continues to be performed while the
+knowledge it was designed to track has been systematically displaced from the
+organizational record and the decision-making chain. Thirteen theoretical
+traditions, developed independently across eighty years of scholarship, converge
+on this mechanism. They converge because they are tracking the same structural
+property of centralized knowledge measurement from different disciplinary angles.
+
+The REFORMER is the theoretical figure this paper adds to the account: not a
+marginal actor in the mechanism but its recovery term. The REFORMER is the
+practitioner who has both the doxa to see the autumn and the commitment to voice
+to say so. They are not difficult to find --- they are writing in the spaces the
+management system's coding scheme does not closely monitor --- but they are
+difficult to hear within a system whose operative closure was designed to process
+a different kind of signal.
+
+Three results from the worked examples define the practical stakes. Sprint
+velocity and code coverage both classify as RITUAL with eighteen-to-nineteen-day
+operational blind spots: the organizations relying on these metrics for delivery
+management are operating with a signal that has been informationally dark for
+more than two weeks before any incident surfaces. Change failure rate classifies
+as VALID, confirming that the instrument discriminates rather than uniformly
+condemning all organizational metrics. The McKinsey framework document classifies
+at near-zero validity, providing an upper anchor for the RITUAL quadrant that
+confirms the instrument's range.
+
+The combined signal model locates REFORMERs before Stage~5 suppression completes.
+That is not a peripheral capability of the framework. It is what the framework
+is for: not to describe the autumn more precisely, but to identify the moment
+before it becomes irreversible --- and the practitioners who still know where the
+door is.
+
+%% ─────────────────────────────────────────────────────────────────────────────
+%% REFERENCES
+%% ─────────────────────────────────────────────────────────────────────────────
+
+\bibliographystyle{apalike}
+\bibliography{references}
+
+\end{document}

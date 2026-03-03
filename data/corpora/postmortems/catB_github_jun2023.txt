@@ -1,0 +1,67 @@
+GitHub Availability Report: June 2023
+Source: GitHub Engineering Blog (public)
+
+SUMMARY
+
+GitHub experienced two availability incidents in June 2023. The first involved worker pool starvation caused by a large repository with unusual data characteristics. The second involved a network configuration error exposed during a live failover test.
+
+---
+
+INCIDENT 1: June 7, 2023
+Duration: 16:11–18:39 UTC (2 hours 28 minutes)
+
+IMPACT
+- GitHub Actions workflow runs experienced delays up to 55 minutes
+- Webhook processing delayed by similar magnitude
+- Pull requests did not accurately reflect new commits during degradation window
+- Error rate for affected operations elevated throughout incident
+
+ROOT CAUSE
+
+A customer performed a large number of pushes to a repository with a specific data shape that triggered throttling behavior in the Git backend. The throttling caused jobs in the internal queue to execute slowly. As these slow-running jobs accumulated, the worker pool became saturated, creating a bottleneck that starved normal-priority processing for other repositories.
+
+This is a class of instability caused by coupling between queue depth, worker pool capacity, and throttle behavior: when throttling slows individual jobs rather than shedding them, the worker pool accumulates blocked jobs rather than rejecting work at the threshold. The root cause is a mismatch between the throttling mechanism's failure mode assumption (that slow jobs will complete within acceptable time) and the actual emergent behavior (slow jobs occupying workers indefinitely).
+
+DETECTION
+
+Monitoring systems issued alerts 19 minutes after the degradation began. The lag between anomaly onset and detection reflects that the bottleneck developed gradually rather than triggering immediate error rate thresholds.
+
+RESOLUTION
+
+Engineers identified the problematic customer's activity pattern, temporarily disabled it, and allowed the worker pool to drain and recover naturally. No data loss occurred; delayed jobs completed after recovery.
+
+CORRECTIVE ACTIONS
+
+1. Updated Git backend throttling behavior to fail faster — shedding work rather than blocking workers when the bottleneck threshold is reached.
+2. Reduced Git client timeouts to prevent slow jobs from occupying workers for extended periods.
+3. Added monitoring for worker pool saturation as a leading indicator of this failure mode.
+
+---
+
+INCIDENT 2: June 29, 2023
+Duration: 17:39–18:11 UTC (32 minutes)
+Primary impact: North America, particularly US East Coast and South America
+
+IMPACT
+Approximately 32-minute service disruption affecting a significant portion of GitHub's user base in affected geographic regions. The incident was not caused by external attack or security event.
+
+ROOT CAUSE
+
+During a live failover test of a secondary Internet edge facility (a test that had been completed successfully in January), engineers exposed a network path configuration error that had been introduced since the previous test. The misconfiguration prevented proper traffic routing through the primary facility when the secondary attempted to fail back, inadvertently triggering a production outage during a controlled test.
+
+The root cause reflects a technical debt accumulation pattern: configuration drift between the test that validated the failover (January) and the test that exposed the regression (June). Changes made to network path configuration between the two tests were not validated against failover scenarios.
+
+DETECTION AND RECOVERY
+
+The anomaly was detected within minutes of impact onset. Primary facility was restored within 2 minutes of the root cause being identified. Extended recovery period of approximately 28 minutes was required for traffic rebalancing across the affected regions.
+
+CONTRIBUTING FACTORS
+
+The incident reveals a testing gap: live failover tests validated the transition from primary to secondary but did not adequately test the return path. The failure mode was not observable during the outward failover, only during the return.
+
+CORRECTIVE ACTIONS
+
+1. Addressed gaps in both configuration management and failover testing procedures.
+2. Implemented validation of network path configurations against failover scenarios as part of change review.
+3. Added return-path testing to live failover test protocols.
+4. Reduced the scope of changes permitted between validated failover test cycles.
